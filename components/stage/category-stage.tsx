@@ -118,7 +118,10 @@ export function CategoryStage() {
               aria-hidden
               className="absolute inset-x-[-0.18em] top-[0.46em] h-[0.58em] -rotate-[1.4deg] rounded-[1px] bg-sticker-yellow"
             />
-            <span className="relative">UESTC COMMUNITY LIBRARY</span>
+            <span className="relative">UESTC Byte Lib</span>
+          </span>
+          <span className="mt-2 block font-sans text-sm font-medium tracking-normal text-foreground/70 normal-case">
+            成电人的电子图书馆
           </span>
         </h1>
       </div>

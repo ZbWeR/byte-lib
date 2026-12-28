@@ -57,7 +57,18 @@ export function CategoryStageCard({
   const classes = accentClasses[category.accent]
   const enterDelay = Math.min(t.abs, 2) * 60
 
-  const onCardClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const onShellClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (active) {
+      return
+    }
+    const target = event.target as HTMLElement | null
+    if (target?.closest("a")) {
+      return
+    }
+    onActivate()
+  }
+
+  const onCategoryNavClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (active || event.metaKey || event.ctrlKey || event.shiftKey) {
       return
     }
@@ -88,10 +99,10 @@ export function CategoryStageCard({
         } as CSSProperties
       }
     >
-      <Link
-        href={categoryPath(category.slug)}
-        aria-label={`进入 ${category.name} 分类`}
-        onClick={onCardClick}
+      <div
+        role="group"
+        aria-label={`${category.name} 分类卡片`}
+        onClick={onShellClick}
         style={
           {
             animationDelay: `${enterDelay}ms`,
@@ -100,41 +111,48 @@ export function CategoryStageCard({
           } as CSSProperties
         }
         className={cn(
-          "relative flex min-h-full w-full animate-in flex-col rounded-[28px] sticker bg-card px-5 py-5 text-left duration-500 fade-in-0 outline-none [animation-fill-mode:backwards] slide-in-from-bottom-3 focus-visible:ring-2 focus-visible:ring-ring",
+          "relative flex min-h-full w-full animate-in cursor-pointer flex-col rounded-[28px] sticker bg-card px-5 py-5 text-left duration-500 fade-in-0 outline-none [animation-fill-mode:backwards] slide-in-from-bottom-3",
           !reducedMotion &&
             "transition-[border-color,box-shadow] duration-[480ms] [transition-timing-function:var(--ease-soft)]",
           classes.sticker
         )}
       >
-        <div className="flex items-start justify-between gap-3">
-          <div
-            className={cn(
-              "grid size-10 place-items-center rounded-2xl border-2 border-white shadow-[0_0_0_2px_var(--sticker-ink)]",
-              classes.mono,
-              classes.text
-            )}
-          >
-            <HugeiconsIcon
-              icon={categoryIcon(category.slug)}
-              strokeWidth={2}
-              className="size-4"
-            />
+        <Link
+          href={categoryPath(category.slug)}
+          aria-label={`进入 ${category.name} 分类`}
+          onClick={onCategoryNavClick}
+          className="rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div
+              className={cn(
+                "grid size-10 place-items-center rounded-2xl border-2 border-white shadow-[0_0_0_2px_var(--sticker-ink)]",
+                classes.mono,
+                classes.text
+              )}
+            >
+              <HugeiconsIcon
+                icon={categoryIcon(category.slug)}
+                strokeWidth={2}
+                className="size-4"
+              />
+            </div>
+            <p className="rounded-full sticker-chip px-2 py-0.5 font-heading text-xs font-semibold text-foreground tabular-nums">
+              <span className="font-mono">{totalCount}</span>
+              {" 篇文档"}
+            </p>
           </div>
-          <p className="rounded-full sticker-chip px-2 py-0.5 font-heading text-xs font-semibold text-foreground tabular-nums">
-            <span className="font-mono">{totalCount}</span>
-            {" 篇文档"}
-          </p>
-        </div>
 
-        <p className="mt-4 font-heading text-xs font-semibold tracking-[0.16em] text-sticker-blue uppercase">
-          {category.nameEn}
-        </p>
-        <h2 className="mt-1.5 font-heading text-3xl leading-[1.15] font-semibold tracking-tight">
-          {category.name}
-        </h2>
-        <p className="mt-2 leading-relaxed text-foreground/75">
-          {category.tagline}
-        </p>
+          <p className="mt-4 font-heading text-xs font-semibold tracking-[0.16em] text-sticker-blue uppercase">
+            {category.nameEn}
+          </p>
+          <h2 className="mt-1.5 font-heading text-3xl leading-[1.15] font-semibold tracking-tight">
+            {category.name}
+          </h2>
+          <p className="mt-2 leading-relaxed text-foreground/75">
+            {category.tagline}
+          </p>
+        </Link>
 
         <Separator className="mt-4 h-0.5 rounded-full bg-sticker-ink/15" />
 
@@ -150,16 +168,20 @@ export function CategoryStageCard({
                   classes.dot
                 )}
               />
-              <span className="truncate font-medium text-foreground">
+              <Link
+                href={categoryPath(category.slug, link.id)}
+                className="min-w-0 truncate font-medium text-foreground outline-none hover:underline hover:decoration-2 hover:underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring"
+                onClick={(event) => event.stopPropagation()}
+              >
                 {link.displayTitle ?? link.title}
-              </span>
+              </Link>
             </li>
           ))}
           {previewLinks.length === 0 ? (
             <li className="text-sm text-muted-foreground">暂无公开文档</li>
           ) : null}
         </ul>
-      </Link>
+      </div>
       <span
         aria-hidden
         className="pointer-events-none absolute -inset-3 z-20 rounded-[40px] bg-background"

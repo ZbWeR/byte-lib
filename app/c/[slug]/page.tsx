@@ -3,11 +3,16 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import { CategoryDetail } from "@/components/category/category-detail"
+import { CategoryDetailWithFocus } from "@/components/category/category-focus"
+import { JsonLd } from "@/components/json-ld"
 import {
   ALL_CATEGORY_SLUG,
   categories,
   resolveCategory,
 } from "@/lib/data/library"
+import { categoryJsonLd } from "@/lib/json-ld"
+import { categoryPath } from "@/lib/paths"
+import { buildPageMetadata } from "@/lib/seo"
 
 export const dynamicParams = false
 
@@ -28,10 +33,11 @@ export async function generateMetadata({
   if (!category) {
     return { title: "未收录" }
   }
-  return {
+  return buildPageMetadata({
     title: category.name,
     description: category.description,
-  }
+    path: categoryPath(slug),
+  })
 }
 
 export default async function CategoryPage({
@@ -44,9 +50,18 @@ export default async function CategoryPage({
     notFound()
   }
 
+  const jsonLd = categoryJsonLd(slug)
+
   return (
-    <Suspense>
-      <CategoryDetail slug={slug} />
-    </Suspense>
+    <>
+      {jsonLd ? <JsonLd data={jsonLd} /> : null}
+      {/*
+        Full-content Suspense fallback keeps document titles/blurbs/links in the
+        prerendered HTML. useSearchParams lives only in the focus child.
+      */}
+      <Suspense fallback={<CategoryDetail slug={slug} />}>
+        <CategoryDetailWithFocus slug={slug} />
+      </Suspense>
+    </>
   )
 }

@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { useEffect, useMemo, useState } from "react"
@@ -21,6 +20,8 @@ import { categoryPath, HOME_PATH } from "@/lib/paths"
 
 type CategoryDetailProps = {
   slug: string
+  /** Optional `?focus=` doc id; provided by Suspense child so SSG keeps full HTML. */
+  focus?: string | null
 }
 
 function LinkGrid({
@@ -46,10 +47,8 @@ function LinkGrid({
   )
 }
 
-export function CategoryDetail({ slug }: CategoryDetailProps) {
+export function CategoryDetail({ slug, focus = null }: CategoryDetailProps) {
   const category = resolveCategory(slug)
-  const searchParams = useSearchParams()
-  const focus = searchParams.get("focus")
   const [expiredFocus, setExpiredFocus] = useState<string | null>(null)
   const highlighted = focus && expiredFocus !== focus ? focus : null
   const isAll = isAllCategorySlug(slug)

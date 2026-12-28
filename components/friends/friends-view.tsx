@@ -124,6 +124,9 @@ export function FriendsView() {
           FRIENDS
         </p>
         <h1 className="font-heading text-4xl tracking-tight">友情链接</h1>
+        <p className="max-w-2xl text-base leading-relaxed text-foreground/75">
+          {SITE_NAME} 是同学志愿维护的成电复习文档入口；这一页放同类开源知识站，也写清交换友链的方式。
+        </p>
         <p className="font-heading text-xs font-semibold tracking-[0.14em] text-sticker-pink uppercase">
           <span className="tabular-nums">{friends.length}</span> 个站点
         </p>
