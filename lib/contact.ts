@@ -9,4 +9,4 @@ export const SITE_NAME = "UESTC Byte Lib"
 export const SITE_TAGLINE = "成电人的电子图书馆"
 export const SITE_URL = "https://www.iuestc.com/"
 export const SITE_BLURB =
-  "成电人的电子图书馆。按学院收录同学自己整理的期末复习文档。"
+  "成电人的电子图书馆。按学院收录同学自己整理的期末复习文档。文档正文在飞书，本站负责分类、简介与检索入口。"
