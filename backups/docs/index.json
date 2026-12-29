@@ -1,0 +1,37 @@
+{
+  "format": "feishu-docs-ai-markdown",
+  "pureText": true,
+  "docCount": 3,
+  "docs": [
+    {
+      "id": "JFCzwAPUViWH6IkjCywc2VYVnVf",
+      "title": "系统工程导论（李云霞）",
+      "collegeSlug": "automation",
+      "path": "automation/JFCzwAPUViWH6IkjCywc2VYVnVf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/JFCzwAPUViWH6IkjCywc2VYVnVf",
+      "objToken": "FCpEd0EngoWzMZx6VTvcsBeNnqb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AntrwPcXuiFYkekK9WUcjVV1nPd",
+      "title": "计算机病毒",
+      "collegeSlug": "cs",
+      "path": "cs/AntrwPcXuiFYkekK9WUcjVV1nPd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AntrwPcXuiFYkekK9WUcjVV1nPd",
+      "objToken": "FoUad1fdSoEzMpxYm3ocEdEpnac",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ARc8w5F5qiSmllk8NqFc2TEGn9d",
+      "title": "操作系统（评论待补充）",
+      "collegeSlug": "cs",
+      "path": "cs/ARc8w5F5qiSmllk8NqFc2TEGn9d.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ARc8w5F5qiSmllk8NqFc2TEGn9d",
+      "objToken": "Qw8Cdn37ro5KeTxwO8EcxTFgnWd",
+      "source": "catalog",
+      "status": "ok"
+    }
+  ]
+}

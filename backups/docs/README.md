@@ -6,7 +6,7 @@
 - 路径：`<college-slug>/<docId>.md`
 - frontmatter 为确定性字段（无 `syncedAt`），内容不变则 git 无 diff
 - 稳定媒体链接保留为 `https://feishu.cn/file/<token>`
-- 清单：`index.json`（首次全量备份后生成）
+- 清单：`index.json`
 
 本地或 CI 刷新：
 
