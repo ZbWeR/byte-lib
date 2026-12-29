@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "next dev",
     "sync:wiki": "node scripts/sync-wiki.mjs",
+    "backup:docs": "node scripts/backup-docs.mjs",
+    "test": "node --test scripts/**/*.test.mjs",
     "build": "node scripts/sync-wiki.mjs && next build",
     "start": "next start",
     "lint": "eslint",

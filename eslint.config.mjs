@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".vercel/**",
+    // Plain-text Feishu backups — not part of the Next.js app.
+    "backups/**",
   ]),
 ]);
 
