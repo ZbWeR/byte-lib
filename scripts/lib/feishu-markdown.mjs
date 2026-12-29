@@ -9,6 +9,9 @@
 const PLACEHOLDER_PREFIX = "\uE000FEISHU_PROTECT_"
 const PLACEHOLDER_SUFFIX = "\uE001"
 
+/** Full-width ideographic space often left by Word/PPT paste. */
+const FULLWIDTH_SPACE = "\u3000"
+
 /**
  * Protect regions that must not be rewritten (fenced code, display math).
  * @param {string} text
@@ -176,6 +179,154 @@ function rewriteTags(text) {
 }
 
 /**
+ * True for Markdown list item lines (unordered / ordered), including nested.
+ * @param {string} line
+ */
+export function isListItemLine(line) {
+  return /^\s*(?:[-*+]|\d+[.)])\s+/.test(line)
+}
+
+/**
+ * True for blockquote lines.
+ * @param {string} line
+ */
+export function isBlockquoteLine(line) {
+  return /^\s*>/.test(line)
+}
+
+/**
+ * Strip accidental leading whitespace on prose lines so Word/PPT-pasted
+ * Chinese paragraphs are not rendered as indented code blocks.
+ *
+ * Preserves: fenced code (caller should protect), nested list indentation,
+ * and blockquotes. Targets 4+ ASCII spaces and/or leading full-width spaces.
+ *
+ * @param {string} text
+ */
+export function stripAccidentalProseIndent(text) {
+  const lines = String(text).split("\n")
+  return lines
+    .map((line) => {
+      if (!line) return line
+      if (isListItemLine(line) || isBlockquoteLine(line)) return line
+
+      const hasFullwidthLead = line.startsWith(FULLWIDTH_SPACE)
+      const asciiIndent = /^ */.exec(line)?.[0].length ?? 0
+      if (!hasFullwidthLead && asciiIndent < 4) return line
+
+      // Drop leading ASCII + full-width spaces only (keep tabs out of scope).
+      return line.replace(/^[ \u3000]+/, "")
+    })
+    .join("\n")
+}
+
+/**
+ * Remove blank lines that only sit between adjacent list items.
+ * Keeps blank lines that separate lists from surrounding prose / headings.
+ * @param {string} text
+ */
+export function tightenLooseLists(text) {
+  const lines = String(text).split("\n")
+  /** @type {string[]} */
+  const out = []
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i]
+    if (line === "" && out.length > 0 && isListItemLine(out[out.length - 1])) {
+      let j = i
+      while (j < lines.length && lines[j] === "") j += 1
+      if (j < lines.length && isListItemLine(lines[j])) {
+        // Skip the blank gap; next iteration starts at the following list item.
+        i = j - 1
+        continue
+      }
+    }
+    out.push(line)
+  }
+
+  return out.join("\n")
+}
+
+/**
+ * Count Markdown image embeds (`![...](...)`), typically Feishu file URLs.
+ * @param {string} markdown
+ */
+export function countMarkdownImages(markdown) {
+  const matches = String(markdown).match(/!\[[^\]]*]\([^)]+\)/g)
+  return matches ? matches.length : 0
+}
+
+/**
+ * Count images that point at feishu.cn/file/ tokens.
+ * @param {string} markdown
+ */
+export function countFeishuFileImages(markdown) {
+  const matches = String(markdown).match(
+    /!\[[^\]]*]\(https?:\/\/[^)\s]*feishu\.cn\/file\/[^)]+\)/gi
+  )
+  return matches ? matches.length : 0
+}
+
+/**
+ * Build a URL-safe slug from heading text (keeps CJK).
+ * @param {string} text
+ * @param {Map<string, number>} [seen]
+ */
+export function slugifyHeading(text, seen = new Map()) {
+  const base =
+    text
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[!\[\]\(\)]/g, "")
+      .replace(/[*_`~]/g, "")
+      .replace(/[^\p{L}\p{N}\u3400-\u9fff]+/gu, "-")
+      .replace(/^-+|-+$/g, "") || "section"
+
+  const count = seen.get(base) ?? 0
+  seen.set(base, count + 1)
+  return count === 0 ? base : `${base}-${count}`
+}
+
+/**
+ * Extract structured headings from Markdown (skips fenced code / math).
+ * @param {string} markdown
+ * @param {{ maxLevel?: number, maxCount?: number }} [options]
+ * @returns {Array<{ level: number, text: string, slug: string }>}
+ */
+export function extractHeadings(markdown, options = {}) {
+  const maxLevel = options.maxLevel ?? 3
+  const maxCount = options.maxCount ?? 200
+  const { text: protectedText, slots } = protectRegions(String(markdown))
+  const seen = new Map()
+  /** @type {Array<{ level: number, text: string, slug: string }>} */
+  const headings = []
+
+  for (const line of protectedText.split("\n")) {
+    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line)
+    if (!match) continue
+    const level = match[1].length
+    if (level > maxLevel) continue
+    // Ignore placeholder-only lines that somehow survived.
+    if (match[2].includes(PLACEHOLDER_PREFIX)) continue
+    const raw = restoreRegions(match[2], slots)
+      .replace(/\s+#+\s*$/, "")
+      .replace(/\\([\\`*_{}\[\]()#+\-.!])/g, "$1")
+      .replace(/[*_`]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+    if (!raw) continue
+    headings.push({
+      level,
+      text: raw,
+      slug: slugifyHeading(raw, seen),
+    })
+    if (headings.length >= maxCount) break
+  }
+
+  return headings
+}
+
+/**
  * Collapse excessive blank lines and tidy whitespace around headings.
  * @param {string} text
  */
@@ -204,8 +355,34 @@ export function normalizeFeishuMarkdown(input) {
 
   const { text: protectedText, slots } = protectRegions(raw)
   const rewritten = rewriteTags(protectedText)
-  const restored = restoreRegions(rewritten, slots)
+  const indented = stripAccidentalProseIndent(rewritten)
+  const tightened = tightenLooseLists(indented)
+  const restored = restoreRegions(tightened, slots)
   return tidyWhitespace(restored)
+}
+
+/**
+ * Replace broken external Feishu image embeds with a single note, or strip them.
+ * Keeps non-Feishu images untouched. Used for site plain-text previews.
+ *
+ * @param {string} markdown
+ * @param {{ placeholder?: boolean }} [options]
+ * @returns {{ markdown: string, imageCount: number }}
+ */
+export function stripFeishuImagesForPreview(markdown, options = {}) {
+  const placeholder = options.placeholder !== false
+  const source = String(markdown)
+  const imageCount = countFeishuFileImages(source)
+  let out = source.replace(
+    /!\[[^\]]*]\(https?:\/\/[^)\s]*feishu\.cn\/file\/[^)]+\)[ \t]*/gi,
+    ""
+  )
+  out = tidyWhitespace(out)
+  if (placeholder && imageCount > 0) {
+    const note = `> 含 ${imageCount} 张配图/公式截图，请前往飞书查看完整图文版。\n\n`
+    out = `${note}${out}`
+  }
+  return { markdown: out, imageCount }
 }
 
 /**
@@ -252,6 +429,44 @@ export function buildFrontmatter(meta) {
 }
 
 /**
+ * Split a backup file into frontmatter fields + body.
+ * @param {string} source
+ * @returns {{ meta: Record<string, string>, body: string }}
+ */
+export function parseBackupDocument(source) {
+  const text = String(source).replace(/^\uFEFF/, "")
+  if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) {
+    return { meta: {}, body: text }
+  }
+  const end = text.indexOf("\n---", 4)
+  if (end === -1) {
+    return { meta: {}, body: text }
+  }
+  const rawFm = text.slice(4, end)
+  let body = text.slice(end + 4)
+  if (body.startsWith("\n")) body = body.slice(1)
+
+  /** @type {Record<string, string>} */
+  const meta = {}
+  for (const line of rawFm.split(/\r?\n/)) {
+    if (!line.trim() || line.trimStart().startsWith("#")) continue
+    const colon = line.indexOf(":")
+    if (colon === -1) continue
+    const key = line.slice(0, colon).trim()
+    let value = line.slice(colon + 1).trim()
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\")
+    }
+    meta[key] = value
+  }
+
+  return { meta, body }
+}
+
+/**
  * Compose a full backup Markdown document.
  * @param {string} markdown
  * @param {Parameters<typeof buildFrontmatter>[0]} meta
@@ -268,4 +483,42 @@ export function composeBackupMarkdown(markdown, meta) {
     ""
   )
   return `${buildFrontmatter(meta)}\n${deduped}`.replace(/\n{3,}/g, "\n\n")
+}
+
+/**
+ * Re-apply the current normalizer to an existing backup file's body,
+ * keeping the original frontmatter fields.
+ * @param {string} source
+ */
+export function renormalizeBackupDocument(source) {
+  const { meta, body } = parseBackupDocument(source)
+  if (!meta.id || !meta.title || !meta.college) {
+    // Not a structured backup — normalize whole file as body.
+    return normalizeFeishuMarkdown(source)
+  }
+  return composeBackupMarkdown(body, {
+    title: meta.title,
+    id: meta.id,
+    collegeSlug: meta.college,
+    collegeName: meta.collegeName,
+    wikiUrl: meta.wikiUrl,
+    objToken: meta.objToken,
+    objType: meta.objType,
+    source: meta.source,
+  })
+}
+
+/**
+ * Collect image + heading stats for a backup body (or full document).
+ * @param {string} markdown
+ */
+export function backupBodyStats(markdown) {
+  const { body } = parseBackupDocument(markdown)
+  const source = body || String(markdown)
+  const headings = extractHeadings(source, { maxLevel: 2, maxCount: 500 })
+  return {
+    imageCount: countMarkdownImages(source),
+    headingCount: headings.length,
+    headings,
+  }
 }

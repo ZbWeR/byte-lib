@@ -11,7 +11,9 @@
       "wikiUrl": "https://my.feishu.cn/wiki/JFCzwAPUViWH6IkjCywc2VYVnVf",
       "objToken": "FCpEd0EngoWzMZx6VTvcsBeNnqb",
       "source": "catalog",
-      "status": "ok"
+      "status": "ok",
+      "imageCount": 117,
+      "headingCount": 43
     },
     {
       "id": "AntrwPcXuiFYkekK9WUcjVV1nPd",
@@ -21,7 +23,9 @@
       "wikiUrl": "https://my.feishu.cn/wiki/AntrwPcXuiFYkekK9WUcjVV1nPd",
       "objToken": "FoUad1fdSoEzMpxYm3ocEdEpnac",
       "source": "catalog",
-      "status": "ok"
+      "status": "ok",
+      "imageCount": 168,
+      "headingCount": 68
     },
     {
       "id": "ARc8w5F5qiSmllk8NqFc2TEGn9d",
@@ -31,7 +35,9 @@
       "wikiUrl": "https://my.feishu.cn/wiki/ARc8w5F5qiSmllk8NqFc2TEGn9d",
       "objToken": "Qw8Cdn37ro5KeTxwO8EcxTFgnWd",
       "source": "catalog",
-      "status": "ok"
+      "status": "ok",
+      "imageCount": 68,
+      "headingCount": 48
     }
   ]
 }

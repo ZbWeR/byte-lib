@@ -12,6 +12,11 @@ export function categoryPath(slug: string, focus?: string) {
   return `${path}?focus=${encodeURIComponent(focus)}`
 }
 
+/** Per-document landing page (TOC + plain-text preview + Feishu CTA). */
+export function docPath(id: string) {
+  return `/d/${id}`
+}
+
 export function glossaryPath(term?: string) {
   if (!term) {
     return "/glossary"

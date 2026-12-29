@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 
 import {
   categoryMarkdown,
+  docMarkdown,
   friendsMarkdown,
   homeMarkdown,
   notFoundMarkdown,
@@ -30,6 +31,14 @@ function markdownForPath(pathname: string) {
   if (pathname.startsWith("/c/")) {
     const slug = pathname.slice(3)
     const body = categoryMarkdown(slug)
+    if (body) {
+      return { body, status: 200 }
+    }
+    return { body: notFoundMarkdown(pathname), status: 404 }
+  }
+  if (pathname.startsWith("/d/")) {
+    const id = pathname.slice(3)
+    const body = docMarkdown(id)
     if (body) {
       return { body, status: 200 }
     }

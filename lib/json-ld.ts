@@ -1,3 +1,4 @@
+import type { DocPageModel } from "@/lib/data/backups"
 import { catalogStats } from "@/lib/data/catalog"
 import {
   ALL_CATEGORY_SLUG,
@@ -6,7 +7,7 @@ import {
   resolveCategory,
 } from "@/lib/data/library"
 import type { LibraryLink } from "@/lib/data/types"
-import { categoryPath, FRIENDS_PATH, HOME_PATH } from "@/lib/paths"
+import { categoryPath, docPath, FRIENDS_PATH, HOME_PATH } from "@/lib/paths"
 import {
   absoluteUrl,
   defaultDescription,
@@ -124,6 +125,77 @@ export function friendsJsonLd() {
     description: `${SITE_NAME} 的友情链接与交换说明。`,
     isPartOf: { "@id": `${absoluteUrl("/")}#website` },
     about: organizationJsonLd(),
+  }
+}
+
+export function docJsonLd(model: DocPageModel) {
+  const { link, backup } = model
+  const title = link.displayTitle ?? link.title
+  const pageUrl = absoluteUrl(docPath(link.id))
+  const categoryUrl = absoluteUrl(categoryPath(link.categorySlug))
+  const description =
+    link.description ||
+    `${link.collegeName ?? ""} 期末复习笔记`.trim() ||
+    defaultDescription()
+
+  const learningResource: Record<string, unknown> = {
+    "@type": ["LearningResource", "Article"],
+    "@id": `${pageUrl}#resource`,
+    name: title,
+    headline: title,
+    description,
+    url: pageUrl,
+    inLanguage: "zh-CN",
+    isPartOf: categoryUrl,
+    identifier: link.id,
+    learningResourceType: "复习笔记",
+    provider: { "@id": `${absoluteUrl("/")}#organization` },
+    sameAs: [link.url],
+  }
+
+  if (link.updatedAt) {
+    learningResource.dateModified = link.updatedAt
+  }
+  if (link.createdAt) {
+    learningResource.datePublished = link.createdAt
+  }
+  if (backup && backup.outline.length > 0) {
+    learningResource.about = backup.outline
+      .filter((h) => h.level === 1)
+      .slice(0, 12)
+      .map((h) => h.text)
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      learningResource,
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "首页",
+            item: absoluteUrl(HOME_PATH),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: link.collegeName ?? link.categorySlug,
+            item: categoryUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
   }
 }
 
