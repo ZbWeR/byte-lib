@@ -87,7 +87,9 @@ jobs:
           if [ ${#ARGS[@]} -eq 0 ]; then
             pnpm backup:docs
           else
-            pnpm backup:docs -- "${ARGS[@]}"
+            # Pass flags directly; do not insert a literal "--" (the script
+            # also ignores a standalone "--" for local npm/pnpm convenience).
+            pnpm backup:docs "${ARGS[@]}"
           fi
 
       - name: Commit and push backups

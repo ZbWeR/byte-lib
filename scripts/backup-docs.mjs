@@ -27,7 +27,7 @@ import {
   writeFileSync,
 } from "node:fs"
 import { dirname, join, relative } from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 import { composeBackupMarkdown } from "./lib/feishu-markdown.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -44,7 +44,7 @@ const WIKI_URL_BASE = "https://my.feishu.cn/wiki/"
 const DEFAULT_CONCURRENCY = 2
 const REQUEST_GAP_MS = 220
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   /** @type {{ limit: number | null, docIds: Set<string>, dryRun: boolean, concurrency: number }} */
   const options = {
     limit: null,
@@ -55,6 +55,10 @@ function parseArgs(argv) {
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
+    // npm/pnpm may forward a standalone "--" separator; ignore it.
+    if (arg === "--") {
+      continue
+    }
     if (arg === "--dry-run") {
       options.dryRun = true
       continue
@@ -568,7 +572,13 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  const message = error instanceof Error ? error.message : String(error)
-  fail(message.replace(/Bearer\s+\S+/gi, "Bearer [redacted]"))
-})
+const isDirectRun =
+  process.argv[1] != null &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+
+if (isDirectRun) {
+  main().catch((error) => {
+    const message = error instanceof Error ? error.message : String(error)
+    fail(message.replace(/Bearer\s+\S+/gi, "Bearer [redacted]"))
+  })
+}
