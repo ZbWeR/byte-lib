@@ -33,7 +33,11 @@ jobs:
 
       - name: Sync wiki catalog
         env:
-          CATALOG_SYNC_REQUIRED: ${{ secrets.FEISHU_APP_ID != '' && '1' || '0' }}
+          # Backup Feishu Docs shares FEISHU_APP_ID/SECRET, but that app may only
+          # have docs_ai scopes — not wiki:wiki:readonly. Never hard-require a live
+          # wiki sync in CI; fall back to the committed catalog.json on 99991672.
+          CATALOG_SYNC_REQUIRED: "0"
+          CATALOG_ALLOW_STALE: "1"
         run: pnpm sync:wiki
 
       - name: Test

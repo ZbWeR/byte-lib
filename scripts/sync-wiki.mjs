@@ -13,7 +13,9 @@
  * 2. FEISHU_TENANT_ACCESS_TOKEN
  * 3. FEISHU_APP_ID + FEISHU_APP_SECRET（换 tenant_access_token）
  *
- * 没有可用凭证时：若已有 catalog.json 且未设 CATALOG_SYNC_REQUIRED=1，则沿用旧文件并警告。
+ * 没有可用凭证或同步失败（含 99991672 缺 wiki 权限）时：若已有 catalog.json，
+ * 且未严格要求同步（CATALOG_SYNC_REQUIRED≠1，或已设 CATALOG_ALLOW_STALE=1），
+ * 则沿用旧文件并警告，退出码 0。
  *
  * 卡片简介不在本脚本里生成：知识空间文档的 desc 写在 lib/data/doc-desc.json，
  * 站外投稿写在 lib/data/contributions.json，由 catalog.ts 按文档 id 合并。
@@ -646,11 +648,27 @@ async function main() {
   writeCatalog(catalog)
 }
 
+/**
+ * Permission / scope denials (e.g. 99991672 missing wiki:wiki:readonly).
+ * @param {string} message
+ */
+function isPermissionDenied(message) {
+  return /99991672|Access denied|scopes? is required|尚未开通所需的应用身份权限/i.test(
+    message
+  )
+}
+
 main().catch((error) => {
   const message = error instanceof Error ? error.message : String(error)
-  if (existsSync(OUT_FILE) && allowStale && !syncRequired) {
-    log(`sync-wiki: ${message}`)
-    keepExistingCatalog("同步失败")
+  // Same gate as keepExistingCatalog: fall back unless sync is strictly
+  // required without an explicit stale override. CATALOG_SYNC_REQUIRED=0 alone
+  // is enough to keep the committed catalog on 99991672.
+  if (existsSync(OUT_FILE) && (!syncRequired || allowStale)) {
+    keepExistingCatalog(
+      isPermissionDenied(message)
+        ? `同步失败（飞书权限不足）：${message}`
+        : `同步失败：${message}`
+    )
     return
   }
   fail(message)
