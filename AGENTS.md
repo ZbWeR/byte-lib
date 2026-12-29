@@ -12,6 +12,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - `lib/data/doc-desc.json` holds card blurbs for wiki-space documents. Contribution blurbs live on the contribution entry itself.
 - `lib/data/catalog.ts` merges the two sources at build time. If a contribution id later appears in the wiki catalog, show it once (wiki fields win; contribution `desc` / `collegeSlug` still apply). Duplicate contribution ids or unknown `collegeSlug` fail the build.
 
+# Feishu plain-text backups
+
+- `pnpm backup:docs` (`scripts/backup-docs.mjs`) fetches Markdown via Feishu `docs_ai` (`format=markdown`) and writes `backups/docs/<college-slug>/<docId>.md`.
+- Pure text only: do not download images or attachments; keep `https://feishu.cn/file/<token>` links.
+- Frontmatter is deterministic (no `syncedAt`) so unchanged docs produce zero git diff.
+- Tag downgrade lives in `scripts/lib/feishu-markdown.mjs`; unit tests in `scripts/feishu-markdown.test.mjs`.
+- Weekly GitHub Action: `.github/workflows/backup-feishu-docs.yml` (needs `FEISHU_APP_ID` / `FEISHU_APP_SECRET`).
+
 # Preview, don't record
 
 Do not proactively run end-to-end browser walkthroughs, computer-use sessions, or screen recordings to verify UI. These are too slow for this repo.

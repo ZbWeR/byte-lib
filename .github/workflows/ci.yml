@@ -36,6 +36,9 @@ jobs:
           CATALOG_SYNC_REQUIRED: ${{ secrets.FEISHU_APP_ID != '' && '1' || '0' }}
         run: pnpm sync:wiki
 
+      - name: Test
+        run: pnpm test
+
       - name: Typecheck
         run: pnpm typecheck
 

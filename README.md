@@ -103,12 +103,33 @@ pnpm dev
 其它命令：
 
 ```bash
-pnpm sync:wiki   # 从飞书知识空间刷新 catalog.json，并给投稿补统计快照
-pnpm build       # 先同步目录，再生产构建
-pnpm typecheck   # tsc --noEmit
-pnpm lint        # eslint
-pnpm format      # prettier --write
+pnpm sync:wiki    # 从飞书知识空间刷新 catalog.json，并给投稿补统计快照
+pnpm backup:docs  # 用 docs_ai 拉取纯文本 Markdown 备份到 backups/docs/
+pnpm test         # 跑 scripts 下的 node:test 单元测试
+pnpm build        # 先同步目录，再生产构建
+pnpm typecheck    # tsc --noEmit
+pnpm lint         # eslint
+pnpm format       # prettier --write
 ```
+
+### 飞书文档纯文本备份
+
+`pnpm backup:docs` 调用飞书官方 `docs_ai` 接口（`POST /open-apis/docs_ai/v1/documents/{objToken}/fetch`，`format=markdown`），把知识空间文档和投稿写成 `backups/docs/<college-slug>/<docId>.md`。只保留纯文本与稳定的 `https://feishu.cn/file/<token>` 链接，不下载图片或附件；Feishu XML 标签会降级成可读 Markdown。frontmatter 不含 `syncedAt`，内容不变时 git diff 为零。
+
+需要与 `sync:wiki` 相同的凭证：`FEISHU_APP_ID` + `FEISHU_APP_SECRET`（或 `FEISHU_TENANT_ACCESS_TOKEN`）。
+
+GitHub Actions 工作流 [Backup Feishu Docs](.github/workflows/backup-feishu-docs.yml) 每周日 20:00 UTC（周一 04:00 UTC+8）跑全量备份，也可在 Actions 页手动触发（可填 `limit` / `doc` 做试跑）。仓库 Secrets 需配置：
+
+- `FEISHU_APP_ID`
+- `FEISHU_APP_SECRET`
+
+变更只写在 `backups/` 时，commit 带 `[skip ci]`，避免空跑 CI。若希望 Vercel 也跳过仅备份变更的部署，可在项目设置里加 Ignore Build Step，例如：
+
+```bash
+git diff --quiet HEAD^ HEAD -- . ':!backups' ':!.github/workflows/backup-feishu-docs.yml'
+```
+
+（exit 0 = 跳过构建；有其它路径变更时该命令非 0，Vercel 会继续构建。）
 
 站点是 Next.js 16 App Router + React 19 + Tailwind CSS v4，UI 用 shadcn/ui（底层 Base UI），部署在 Vercel。唯一的服务端代码是两个取头像和站点图标的代理，挂了也只会让图标退化成字母图章。更细的目录结构和数据约定写在 `AGENTS.md` 和 `lib/data/types.ts` 里。
 
