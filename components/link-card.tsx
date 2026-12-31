@@ -61,7 +61,7 @@ export function LinkCard({ link, accent, highlighted }: LinkCardProps) {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="直接跳转飞书原文"
+                aria-label="跳转飞书原文"
                 className="relative z-10 mt-0.5 rounded-lg p-1 text-sticker-pink opacity-70 transition-all hover:translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               />
             }
@@ -73,7 +73,7 @@ export function LinkCard({ link, accent, highlighted }: LinkCardProps) {
             />
           </TooltipTrigger>
           <TooltipContent side="top" sideOffset={8}>
-            直接跳转飞书原文
+            跳转飞书原文
           </TooltipContent>
         </Tooltip>
       </div>
