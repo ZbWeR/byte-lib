@@ -68,17 +68,40 @@ export const SEARCH_INDEX_URL = "/search-index.json"
 
 export type SearchIndexStatus = "idle" | "loading" | "ready" | "error"
 
+export type SearchIndexSnapshot = {
+  status: SearchIndexStatus
+  index: SearchIndex | null
+}
+
 type CacheState =
   | { status: "idle"; index: null; error: null }
-  | { status: "loading"; index: null; error: null; promise: Promise<SearchIndex | null> }
+  | {
+      status: "loading"
+      index: null
+      error: null
+      promise: Promise<SearchIndex | null>
+    }
   | { status: "ready"; index: SearchIndex; error: null }
   | { status: "error"; index: null; error: unknown }
 
 let cache: CacheState = { status: "idle", index: null, error: null }
+/** Stable snapshot for useSyncExternalStore — must keep Object.is identity. */
+let snapshot: SearchIndexSnapshot = { status: "idle", index: null }
 const listeners = new Set<() => void>()
 
 function emit() {
   for (const listener of listeners) listener()
+}
+
+function setCache(next: CacheState) {
+  cache = next
+  // Only allocate a new snapshot object when status/index actually change.
+  // Returning a fresh `{ status, index }` from getSnapshot on every call makes
+  // useSyncExternalStore see a "changed" store every render → React #185.
+  if (snapshot.status !== next.status || snapshot.index !== next.index) {
+    snapshot = { status: next.status, index: next.index }
+  }
+  emit()
 }
 
 export function subscribeSearchIndex(listener: () => void) {
@@ -88,11 +111,8 @@ export function subscribeSearchIndex(listener: () => void) {
   }
 }
 
-export function getSearchIndexSnapshot(): {
-  status: SearchIndexStatus
-  index: SearchIndex | null
-} {
-  return { status: cache.status, index: cache.index }
+export function getSearchIndexSnapshot(): SearchIndexSnapshot {
+  return snapshot
 }
 
 export function getSearchIndexStatus(): SearchIndexStatus {
@@ -104,8 +124,7 @@ export function peekSearchIndex(): SearchIndex | null {
 }
 
 export function resetSearchIndexCache() {
-  cache = { status: "idle", index: null, error: null }
-  emit()
+  setCache({ status: "idle", index: null, error: null })
 }
 
 /**
@@ -136,18 +155,15 @@ export function loadSearchIndex(
       if (!data || !Array.isArray(data.docs)) {
         throw new Error("search index: invalid shape")
       }
-      cache = { status: "ready", index: data, error: null }
-      emit()
+      setCache({ status: "ready", index: data, error: null })
       return data
     } catch (error) {
-      cache = { status: "error", index: null, error }
-      emit()
+      setCache({ status: "error", index: null, error })
       return null
     }
   })()
 
-  cache = { status: "loading", index: null, error: null, promise }
-  emit()
+  setCache({ status: "loading", index: null, error: null, promise })
   return promise
 }
 
