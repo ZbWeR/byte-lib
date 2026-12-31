@@ -188,9 +188,9 @@ $$A_1×A_2×…×A_n =\{<a_1,a_2,…,a_n>|(a_i∈A_i)∧i∈\{1,2,3,…,n\}\}  $
 
 设 A，B 为两个非空集合，称 A×B 的任何子集 R 为从 A 到 B 的二元关系，简称
 
-             关系（Relation），记作 R：A→B；
+关系（Relation），记作 R：A→B；
 
-            如 A＝B，则称 R 为 A 上的二元关系，记作 R：A→A。
+如 A＝B，则称 R 为 A 上的二元关系，记作 R：A→A。
 
 若 $\langle x, y\rangle \in R$，则记为$xRy$，读作“x 对 y 有关系 R”；
 
@@ -344,27 +344,27 @@ $(R\circ S)^{-1}=S^{-1}\circ R^{-1}$
 
 设 R：A→B，S：A→B，则有
 
-    (1)  $(R∪S)^{-1}＝R^{-1}∪S^{-1}$;                          （分配性）
+(1)  $(R∪S)^{-1}＝R^{-1}∪S^{-1}$;                          （分配性）
 
-           $(R∩S)^{-1}＝R^{-1}∩S^{-1}$;
+$(R∩S)^{-1}＝R^{-1}∩S^{-1}$;
 
-           $(R-S)^{-1}＝R^{-1}-S^{-1}$;
+$(R-S)^{-1}＝R^{-1}-S^{-1}$;
 
-    (2)   $(R^{C})^{−1}＝(R^{−1})^C$ ;                                （可换性）
+(2)   $(R^{C})^{−1}＝(R^{−1})^C$ ;                                （可换性）
 
-            $(A×B)^{-1}＝(B×A)$; 　
+$(A×B)^{-1}＝(B×A)$; 　
 
-     (3)   $S\subseteq R \iff  S^{-1}\subseteq R^{-1}$.                      （单调性）
+(3)   $S\subseteq R \iff  S^{-1}\subseteq R^{-1}$.                      （单调性）
 
 ### 4.2.3 关系的幂
 
 设 R：A→A ，则 R 的 n 次幂，记为$R^n$，定义如下：
 
-        (1)$R^0＝I_A＝{<a,a>|a∈A}$;
+(1)$R^0＝I_A＝{<a,a>|a∈A}$;
 
-        (2) $R^1＝R$;
+(2) $R^1＝R$;
 
-        (3) $R^{n+1}＝R^n\circ R＝R\circ R^n$.
+(3) $R^{n+1}＝R^n\circ R＝R\circ R^n$.
 
 显然$R^n: A\rightarrow A$，且$R^m\circ R^n = R^{m+n},(R^m)^n =R^{mn}$。
 
@@ -388,9 +388,9 @@ $$\bigcup_{i=1}^{\infty} \mathbf{R}^{i}=\bigcup_{i=1}^{n} \mathbf{R}^{i}$$
 
 设 R 是非空集合 A 上的关系，
 
-      （1） 如果$∀x（x∈A→<x，x>∈R）=1$，那么称 R 在 A 上是自反的（Reflexive），或称 R 具有自反性（Reflexivity）；
+（1） 如果$∀x（x∈A→<x，x>∈R）=1$，那么称 R 在 A 上是自反的（Reflexive），或称 R 具有自反性（Reflexivity）；
 
-    （2）如果$∀ x（x∈A→<x，x>∉R）=1$，那么称 R 在 A 上是反自反的（Antireflexive），或称 R 具有反自反性（Antireflexivity）。
+（2）如果$∀ x（x∈A→<x，x>∉R）=1$，那么称 R 在 A 上是反自反的（Antireflexive），或称 R 具有反自反性（Antireflexivity）。
 
 ![](https://feishu.cn/file/J9nPblSYDoNjZPxcUF5cF9XvnWg)
 
@@ -651,7 +651,7 @@ $$R=\left(A_{1} \times A_{1}\right) \cup\left(A_{2} \times A_{2}\right) \cup \ld
 
 设 R 是非空集合 A 上的关系，如果 R 是自反的、反对称的和传递的，则称 R 是 A 上的偏序关系（Partial Order Relation），简称偏序，记为“≤”，读作“小于等于”，并将“<a，b>∈≤”记为 a≤b。
 
-    序偶<A，≤>称为偏序集（PartialOrder Set）。
+序偶<A，≤>称为偏序集（PartialOrder Set）。
 
 ![](https://feishu.cn/file/BacGblnAMoFdNFxfcigclzABnye)
 
@@ -922,7 +922,6 @@ $$\begin{equation}\left\{\begin{aligned}a_{ij}=1,   &若(v_i,v_j)\in E或<v_i
 
 - 每条边都是无向边（有向边）的图称为无向图（有向图），有一些边是有向边的图称为混合图
 - 按有无平行边分类
-
   - 平行边：在有向图中，若两结点之间有相同始点和终点的几条边，则这几条边为平行边；在无向图中，两结点之间的几条边称为平行边。
   - 两节点之间平行边的条数称为的重数，有平行边的图称为多重图
   - 非多重图称为**线图**，无环的线图称为简单图
@@ -941,7 +940,6 @@ $$\begin{equation}\left\{\begin{aligned}a_{ij}=1,   &若(v_i,v_j)\in E或<v_i
 **概念快速辨析**：
 
 1. 完全图：任意两个节点之间都有边
-
    1. 无向完全图边数： $\frac{n(n-1)}{2}$
    2. 有向完全图边数： $n(n-1)$
 2. 补图：完全图减去简单图
@@ -971,7 +969,6 @@ PPT 中具体概念：
 以结点$v$为终点的边数称为$v$的入度，记为$deg^-(v)$
 显然， $deg(v)=deg^+(v)+deg^-(v)$
 3. 图$G=<V,E>$，度数为$1$的结点称为悬挂结点，悬挂结点为端点的边称为悬挂边。
-
 - **握手定理： 图中结点度数的和等于边数的两倍，即** $\sum\limits_{v\in V} {deg(v)}=2|E|$
 - **图中度数为奇数的结点个数为偶数**
 - 有向图中各结点的出度之和等于入度之和等于边数， $\sum\limits_{v\in V} {deg ^+(v)}= \sum\limits_{v\in V} {deg^-(v)}=|E|.$
@@ -1264,11 +1261,9 @@ $$(k-1)\times i =t-1$$
 ### 欧拉图的判定
 
 - 无向图（**联通**）：
-
   1. ～ 具有一条欧拉通路，且仅有 0 或 2 个奇度数节点。
   2. ～ 具有一条欧拉**回路**，且度数均为偶数。
 - 有向图（**联通**）：
-
   1. ～ 具有一条欧拉通路，一个结点入度比出度大 1，另一个结点出度比入度大 1，其余入度等于出度。
   2. ～ 具有一条欧拉**回路**，且所有节点入度等于出度。
 

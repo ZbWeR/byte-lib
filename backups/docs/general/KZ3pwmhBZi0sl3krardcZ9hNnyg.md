@@ -21,7 +21,6 @@ source: catalog
 2. 熟习直线的方程及其几何意义：$\dfrac{x-x_0}{m}=\dfrac{y-y_0}{n}=\dfrac{z-z_0}{p}$（其中$(x_0,y_0,z_0)$代表直线上一定点，$(m,n,p)$代表直线的方向向量）
 3. 熟习平面的方程及其几何意义：$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$（其中$(x_0,y_0,z_0)$代表平面上一定点，$(A,B,C)$代表平面的法向量）
 4. 熟习以下常见曲面的图形与方程，以及其图形变化（几何图形可使用Geogebra或Desmos等辅助理解）
-
    1. 椭圆柱面$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（当$a=b$时为圆柱面）
    2. 椭圆锥面$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=z^2$（当$a=b$时为圆锥面）
    3. 旋转抛物面$x^2+y^2=2pz$
@@ -75,7 +74,7 @@ $$\forall \varepsilon >0,\exists \delta >0,\text{当}\sqrt{(x-x_0)^2+(y-y_0)^2}<
 
 $$f_{xx}(x,y)=\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial x}\right)=\frac{\partial ^2z}{\partial x^2}$$
 
-           $f_{xy}(x,y)=f_{yx}(x,y)=\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial y}\right)=\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial x}\right)=\frac{\partial ^2z}{\partial x \partial y}=\frac{\partial ^2z}{\partial y \partial x}$（二阶混合偏导数，且仅在$f_{xy}(x,y)$与$f_{yx}(x,y)$均连续时等号全部成立）
+$f_{xy}(x,y)=f_{yx}(x,y)=\frac{\partial}{\partial x}\left(\frac{\partial z}{\partial y}\right)=\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial x}\right)=\frac{\partial ^2z}{\partial x \partial y}=\frac{\partial ^2z}{\partial y \partial x}$（二阶混合偏导数，且仅在$f_{xy}(x,y)$与$f_{yx}(x,y)$均连续时等号全部成立）
 
 $$f_{yy}(x,y)=\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial y}\right)=\frac{\partial ^2z}{\partial y^2}$$
 
@@ -85,9 +84,7 @@ $$f_{yy}(x,y)=\frac{\partial}{\partial y}\left(\frac{\partial z}{\partial y}\rig
 
 1. 线性性质(1)： $\int_{(\Omega)}kf(M)\mathrm d \Omega = k\int_{(\Omega)}f(M)\mathrm d \Omega$， $k$为一常数
 2. 线性性质(2)：
-
 3. 对积分区域的可加性：如果
-
 1. 积分不等式
 
 ### 二重积分的计算

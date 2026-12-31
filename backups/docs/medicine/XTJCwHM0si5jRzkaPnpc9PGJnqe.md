@@ -940,11 +940,9 @@ Meaning
 ![](https://feishu.cn/file/XqD3bCoCBoe8UOx4m0bcFmRbnWb)
 - Potassium 钾离子
 - Sodium 钠离子
-
 - Glomerular filtration 肾小球滤过
 - Tubular reabsorption/secretion 肾小管重吸收/分泌
 - **Relative hormones**
-
   - aldosterone 醛固酮
   - Parathyroid hormone 甲状旁腺素
   - Antidiuretic hormone 抗利尿激素
@@ -1006,7 +1004,6 @@ kidney 肾脏,glomerulus 肾小球；ureter 输尿管；urinary bladder 膀胱�
 urine production 尿液生成；functions of the kidneys 肾脏的功能
 
 1. **Pathology**:
-
 - Kidney: glomerulonephritis 肾小球肾炎
 - interstitial nephritis 间质性肾炎
 - pyelonephritis 肾盂肾炎
@@ -1018,9 +1015,7 @@ urine production 尿液生成；functions of the kidneys 肾脏的功能
 - bladder cancer 膀胱癌
 - diabetes insipidus (Dl) 尿崩症
 - diabetes mellitus (DM)糖尿病
-
 1. **Procedures**:
-
 - Urinalysis 尿液分析
 - cystoscopy 膀胱镜检查
 - dialysis 透析
@@ -1048,7 +1043,6 @@ urine production 尿液生成；functions of the kidneys 肾脏的功能
 - Anus 肛门
 - Labia minora 小阴唇（单数：labium majus）
 - Labia majora 大阴唇（单数：labium minus）
-
 1. **internal genitalia内生殖器**
 
 ![](https://feishu.cn/file/LJWZbCSWmoUXG0xehBNcjCOfnzg)
@@ -1075,7 +1069,6 @@ urine production 尿液生成；functions of the kidneys 肾脏的功能
 - myometrium 子宫肌层
 - uterine serosa 子宫浆膜层
 - cervix 宫颈
-
 1. **The breast (Accessory organ)**
 
 ![](https://feishu.cn/file/XwYDbN6FDoQ2HuxZdQHcmxw3n1f)
@@ -1175,7 +1168,6 @@ lactose intolerance 乳糖不耐受 |
 ### （1）Gynecology（妇科）
 
 1. **Carcinoma of the cervix（宫颈癌）**
-
 - Pap test (宫颈涂片检查)
 
 ![](https://feishu.cn/file/LI3XbHz3DoNJatxj3A8cFPwXnye)
@@ -1193,7 +1185,6 @@ CIN 不典型增生
 ![](https://feishu.cn/file/QlMMb1dcioVjM6x84AXckdz3nfg)
 
 1. **Endometriosis（子宫内膜异位症）**
-
 - Symptoms:
 
 Dysmenorrhea 月经不调
@@ -1213,12 +1204,9 @@ Infertility 不孕
 - Subserosal 浆膜下的，指生长在浆膜层下方的位置
 - Intramural 壁内的，指生长在器官壁内的位置
 - Pedunculated cervical 宫颈有蒂的，特指生长在宫颈部位，并且有一个细长的连接部分的肿瘤或生长物
-
 1. **Ovarian carcinoma（卵巢恶性肿瘤）**
-
 - Serous cystic adenocarcinomas 浆液性囊腺癌
 - Mucinous cystic adenocarcinomas 粘液性囊腺癌
-
 1. **Pelvic inflammatory disease (盆腔炎,PID)**
 
 ![](https://feishu.cn/file/YlTcbZ90EoBmgax8u1nc4HjBnuc)
@@ -1226,7 +1214,6 @@ Infertility 不孕
 - tenderness and pain in the lower abdominal region 下腹部触痛和疼痛
 - Unpleasant smelling vaginal discharge 异味的阴道分泌物
 - Episodes of abnormal bleeding 异常出血发作
-
 1. **Carcinoma of the breast (乳腺癌)**
 
 Ductal carcinoma 导管癌
@@ -1255,7 +1242,6 @@ Leads to massive abdominal bleeding and death
 ![](https://feishu.cn/file/TijubuH4couG66xa0RIccUJun7Y)
 
 - Magnesium sulfate（硫酸镁）
-
 1. **Abruptio placentae（胎盘早剥）**
 
 ![](https://feishu.cn/file/F5pvbDUnwoLXMXxSU0ccpeKdnWe)
@@ -1482,16 +1468,13 @@ Summary：
 - Axon 轴突
 - Myelin sheath 髓鞘
 - Terminal end fibers 神经末梢纤维
-
 - Neurotransmitters（神经递质）
-
   - Acetylcholine 乙酰胆碱
   - Nor-epi-nephrine 去甲肾上腺素
   - Epi-nephrine 肾上腺素
   - Dopamine 多巴胺
   - Serotonin 血清素
   - Endorphins 内啡肽
-
 1. **Glial cells（胶质细胞）**
 
 gli/o —— glial cells
@@ -1503,7 +1486,6 @@ gli/o —— glial cells
 Astr/o —— star 星状
 
 - Astrocyte 星形胶质细胞
-
   - Transport water and salts between capillaries and neurons (在毛细血管和神经元之间传送水和无机盐)
   - BV：blood vessels 血管
   - FA：fibrous astrocytes
@@ -1511,7 +1493,6 @@ Astr/o —— star 星状
 Micro —— small 小
 
 - Microglial cell 小胶质细胞
-
   - As phagocytes, they protect neurons in response to inflammation
 - Ependymal cell 室管膜细胞
 
@@ -1526,7 +1507,6 @@ olig/o —— few or scanty 少
 dendr/o —— tree-like structure 树状
 
 - Oligodendroglial cell 少突胶质细胞
-
   - These cells form the myelin sheath in the CNS (在中枢神经系统参与髓鞘形成)
 
 ##  2、General structure of the nervous system
@@ -1536,7 +1516,6 @@ dendr/o —— tree-like structure 树状
 ![](https://feishu.cn/file/DudZb1FFOoKDioxcDB7c1c1vngg)
 
 - **Cerebrum 大脑皮层**
-
   - The largest section of the brain
   - Surface nerve cells, called cerebral cortex
   - Manages speech,vision, smell, movement,hearing, and thought
@@ -1544,39 +1523,29 @@ dendr/o —— tree-like structure 树状
 ![](https://feishu.cn/file/KaiYbKeA4oX37Lxa66GcLI5Wnyd)
 
 - **Cerebellum 小脑**
-
   - Coordinates voluntary movements
   - Maintains balance
 
 ![](https://feishu.cn/file/JumxbIgVMofke4x1FRRcJa8Yns6)
 
 - **Brainstem 脑干**
-
   - **Midbrain 中脑**脑干最上端的部分包含连接大脑和脑低部的通路
-
     - Uppermost portion of the brainstem
-
     - Contains pathways connecting the cerebrum with lower portions of brain
   - **Pons 脑桥**连接大小脑和脑的其余部分容纳面部和眼的神经
-
     - Bridges the cerebrum and cerebellum with the rest of the brain
-
     - Houses nerves for the face and eyes
   - **Medulla oblongata 延髓**从一侧到另一侧的神经连接大脑和脊髓调控血压、心率和呼吸系统
-
     - Nerve tracts from side to side
-
     - Connects the spinal cord to the brain
-
     - Regulates: blood vessels, heart, respiratory system
 
 ![](https://feishu.cn/file/ApmYb2w08oUKVyx7xXmc7CjFnbh)
-    ![](https://feishu.cn/file/VwEIbQREWoee15x3JVrc1PGrnhb)
+![](https://feishu.cn/file/VwEIbQREWoee15x3JVrc1PGrnhb)
 
 - 基于机体对化学刺激或其他刺激的反应控制呼吸肌
     - 心率过快时降低心率
     - 通过调节血管平滑肌张力以调节血压
-
 - **Basal ganglia 基底神经节**
 
 Ganglia: small clusters of nerve cell bodies 神经节团
@@ -1589,7 +1558,6 @@ Ganglia: small clusters of nerve cell bodies 神经节团
 Integrates and monitors impulses from skin(pain) 整合、监测来自皮肤的冲动
 
 - **Hypothalamus 下丘脑**
-
   - Controls body temperature, sleep, appetite, sexual desire, and emotions
   - Regulates release of hormones from the pituitary gland
   - Monitors sympathetic and parasympathetic nervous systems
@@ -1600,7 +1568,6 @@ Integrates and monitors impulses from skin(pain) 整合、监测来自皮肤的�
 - Frontal lobe 前额叶
 - Temporal lobe 颞叶
 - Parietal lobe 顶叶
-
 - **Meninges/Meninx（脑脊膜）**
 
 ![](https://feishu.cn/file/T8Wybvl6coX38yxcSVVcMyssnJh)
@@ -1614,13 +1581,11 @@ Integrates and monitors impulses from skin(pain) 整合、监测来自皮肤的�
 - Arachnoid 蛛网膜
 - Pia mater 软脑膜
 - Dural sinus 硬膜窦
-
 - **Cerebrospinal fluid (CSF) (脑脊液)**
 
 ![](https://feishu.cn/file/OWMkbZTqSoM7nPx8x9vc6XPpnJd)
 
 - 围绕脑和脊髓的膜内以及脑室内都含有脑脊液
-
 - **Blood Supply of the brain (脑的血供)**
 
 ![](https://feishu.cn/file/F0hTbye7xoNu4Ixi1eecVLyange)
@@ -1635,7 +1600,6 @@ Integrates and monitors impulses from skin(pain) 整合、监测来自皮肤的�
 - Left common carotid artery 左颈总动脉
 - Aorta 主动脉
 - Circle of Wills Wills 环
-
 - Blood Brain Barrier 血脑屏障
 
 ### （2）Central nervous system - Spinal cord
@@ -1921,7 +1885,6 @@ Anxiety, depression, and emotional disturbances
 自身免疫性神经肌肉疾病表现为随意肌无力
 
 - **A chronic autoimmune disorder一种慢性自身免疫性疾病：Antibodies block the ability of acetylcholine (neurotransmitter)to transmit the nervous impulse from nerve to muscle cell.抗体阻止乙酰胆碱（神经递质）传递神经冲动的能力，从神经细胞到肌肉细胞。**
-
 1. **Palsy​ 瘫痪：**
 
 **Paralysis (partial** **or** **complete** **loss** **of** **motor** **function)**
@@ -1971,13 +1934,11 @@ Anxiety, depression, and emotional disturbances
 
 - herpes zoster（shingles）--viral infection affecting peripheral nerves 带状疱疹
 
-    herpesvirus（herpes zoster）-- chickenpox（varicella）
+herpesvirus（herpes zoster）-- chickenpox（varicella）
 
 - Meningitis -- inflammation of the meninges；leptomenigitis 脑膜炎
 - Human immunodeficiency virus（HIV）encephalopathy -- brain disease and dementia occurring with AIDS HIV相关性疾病
-
 1. **Neoplastic disorders**
-
 - Brain tumor -- Abnormal growth of brain tissue and meninges 脑肿瘤
 
 Gliomas 神经胶质瘤 -- glial cells神经胶质细胞
@@ -2144,15 +2105,10 @@ Heart rhythm (originating in the SA node and traveling through the heart)is call
 ![](https://feishu.cn/file/M9GgbruAloGp5gxsgO9cr76Onae)
 
 1. **P wave =spread of excitation wave over the atria just before contraction**
-
 - **P波=收缩前兴奋波在心房的传播**
-
 1. **QRS wave =spread of excitation wave over the ventricles as the ventricles contract**
-
 - **QRS波=心室收缩时兴奋在心室的传播**
-
 1. **T wave =electrical recovery and relaxation of ventricles**
-
 - **T波=心室的电恢复和松弛**
 
 ### （4）blood pressure
@@ -2261,9 +2217,7 @@ Symptoms:
 - 液体潴留
 - 肺水肿
 - 腿、足、踝的水肿
-
 1. **Coronary artery disease (冠心病，CAD)**
-
 - atherosclerosis (动脉粥样硬化)
 - Ischemia 局部缺血
 - Infraction 梗死
@@ -2274,17 +2228,12 @@ Symptoms:
 ② unstable angina (不稳定型心绞痛)
 
 1. **Murmur（心脏杂音）**
-
 - Auscultation 听诊
 - Stethoscope 听诊器
-
 1. **Mitral valve prolapse (二尖瓣脱垂，MVP)**
-
 - Auscultation:
 - Mitral regurgitation : 二尖瓣反流
-
 1. **Rheumatic heart disease (风湿性心脏病)**
-
 - Streptococcal infection（链球菌感染）
 - Vegetations 疣状赘生物
 
@@ -2510,13 +2459,9 @@ Hyperinflation of air sacs with destruction of alveolar walls
 - Right ventricular hypertrophy 右心室肥大
 - Right heart failure 右心衰
 - Symptomscompensate for the trouble oxygenating by increasing respiratory rate为了补偿氧气输送的困难，增加呼吸频率Air gets in but some of this air cannot get back out可以吸气，但呼气困难This is an effort to slow down their expiratory phase. To help them get air out of their lungs and can help them feel less short of breath这是一种努力减慢他们的呼气阶段。帮助他们将空气从肺部排出，可以帮助他们感觉呼吸不那么急促
-
   - pink skin 粉红色皮肤
-
   - barrel chest 桶状胸
-
   - expiration with pursed lips 撅嘴唇呼吸
-
 1. **Lung cancer**
 
 Malignant tumor arising from the lungs and bronchi
@@ -2653,12 +2598,11 @@ Air gathers in the pleural cavity, causing the lung to collapse
 - **pleural  rub** 胸膜摩擦音
 - **rales (crackles) 啰音**
 
-    fine rales 细湿啰音/**coarse rales** 粗湿罗音
+fine rales 细湿啰音/**coarse rales** 粗湿罗音
 
 - **rhonchi     (singular:rhonchus)** 干啰音，鼾声
 - **stridor 喘鸣**
 - **wheezes 喘气，喘息**
-
 1. **Percussion 叩诊**
 
 **Tapping on a surface to determine the difference in the density of the underlying structure.**
@@ -2682,19 +2626,15 @@ Specimen is maintained in a nutrient medium to promote growth of a pathogen.
 Testing identifies the sputum pathogen and determines which antibiotic will be effective in destroying or reducing its growth. 测试确定痰病原体，并确定哪种抗生素将有效地破坏或减少其生长
 
 1. **X-Ray Tests**
-
 - Chest x-ray (CXR)
 - Computed tomography (CT) scan of the chest
-
 1. **Magnetic Resonance Imaging**
 
 Magnetic waves create detailed images of the chest in frontal,lateral (sagittal),and cross-sectional (axial)planes. 磁波可在正位、侧位（矢状面）和横切面（轴向面）生成详细的胸部图像
 
 1. **Nuclear Medicine Tests**
-
 - Positron emission tomography (PET)scan of the lung 肺部正电子发射断层扫描（PET)
 - Ventilation-perfusion (V/Q)scan 通气灌注（V/Q）扫描
-
 1. **bronchoscopy 支气管镜检**
 
 Fiberoptic endoscope examination of the bronchial tubes 纤维内窥镜检查支气管。
@@ -2861,7 +2801,6 @@ cyth: red blood cells
 ### （1）Disorders of red blood cells
 
 1. anemia--deficiency in erythrocytes or hemoglobin
-
    - Iron deficiency anemia
    - Aplastic anemia
    - Hemolytic anemia
@@ -2920,15 +2859,10 @@ Salts,nutrients,lipids,and wastes |
 ### （3）functions of lymphatic system
 
 1. a drainage system to transport needed proteins and back to the bloodstream via the veins
-
 - 一个将所需蛋白质通过静脉输送回血液的排水系统
-
 1. the defense of the body against foreign organisms
-
 - 抵御外来生物对身体的防御
-
 1. absorb lipids from the small intestine and transport them to the bloodstream
-
 - 从小肠吸收脂质并将其输送到血液中
 
 ##  2、Anatomy
@@ -2977,7 +2911,6 @@ Lymph node containing lymphocytes (B cells and T cells) and macrophages.
 
 - Diaphragm 隔膜
 - splenectomy 脾切除
-
 1. Spleen located in the left upperquadrant of the abdomen 脾脏位于腹部的左上象限
 2. functions:
 
@@ -2999,7 +2932,6 @@ Lymph node containing lymphocytes (B cells and T cells) and macrophages.
 - Mediastinum 纵膈膜
 - self-tolerance 自身耐受
 - autoimmune disease 自身免疫
-
 1. located in the upper mediastinum between the lungs 位于两肺之间的上纵隔
 2. composed of nests of lymphoid cells 由淋巴样细胞巢组成的
 3. important in development of an effective immune system in childhood 对儿童时期有效免疫系统的发育很重要
@@ -3075,22 +3007,17 @@ HAART (highly active antiretroviral therapy) 高效抗逆转录病毒治疗
 #### (3) Malignancies
 
 1. **lymphoma（淋巴瘤）**
-
 - Malignant tumor of lymph nodes and lymph tissue
 - Hodgkin lymphoma（霍奇金淋巴瘤）
-
   - lymphadenopathy 淋巴结肿大
   - Splenomegaly 巨脾
   - Fever 发热
   - Weakness 虚弱
   - loss of weight and appetite 厌食、消瘦
-
 1. **multiple myeloma（多发性骨髓瘤）**
-
 - Malignant tumor of bone marrow
 - the plasma cells (antibody-producing cells B lymphocytes) produce large quantities of one of the specific immunoglobulins, usually lgG （浆细胞产生大量的一种特定抗体，常为IgG）
 - hyperviscosity syndrome (thickening of the blood) 高粘滞综合征（血液变粘稠）
-
 1. **thymoma（胸腺癌）**
 
 Malignant tumor of the thymus gland
@@ -3113,10 +3040,8 @@ Malignant tumor of the thymus gland
 
 1. Joints: the places at which bones come together
 2. Orthopedist 骨科医生
-
 - orth/o —— straight
 - Ped/o —— child
-
 1. Physiatrist 康复医师
 2. Rheumatologist 风湿病学家
 
@@ -3131,7 +3056,6 @@ Malignant tumor of the thymus gland
 ![](https://feishu.cn/file/GZQSb5oHJon2CPxtr71cx35unye)
 
 1. **Endosteal sinus —— 骨内窦**
-
    1. monocyte —— 单核细胞
    2. osteoclast —— 破骨细胞
    3. Stem cell —— 干细胞
@@ -3317,7 +3241,6 @@ Weight bearing 抗阻举重
 ![](https://feishu.cn/file/H1TzbaQrNoSAsRxlw1gcaKqinnh)
 
 1. **Arthritis 关节炎**
-
    1. Rheumatoid arthritis 类风湿关节炎
 
 （**Chronic joint condition with inflammation and pain; caused by an autoimmune reaction against joint tissue, particularly the synovial membrane**）
@@ -3337,7 +3260,6 @@ Bony ankylosis 骨性强直症
 P51/52
 
 1. **Muscles**
-
    1. Muscular dystrophy 肌营养不良症/肌肉萎缩
    2. Polymyositis 多发性肌炎
 
@@ -3368,7 +3290,6 @@ Arthroscopy 关节镜
 - Stratum corneum 角质层
    - Basal layer 基底层
    - Melanocytes 黑素细胞
-
 1. **Dermis（真皮）**
 
 ![](https://feishu.cn/file/V6p9b7ujeoW1NUxkfKlcHzBKnjc)
@@ -3377,7 +3298,6 @@ Arthroscopy 关节镜
 - Nerve fibers
 - Hair follicles, sweat glands, sebaceous glands
 - Elastin and collagen fibers 弹力纤维和胶原纤维
-
 1. **Subcutaneous layer（皮下组织）**
 
 ![](https://feishu.cn/file/Pom8bEqQ4ozbhjx3dn5cUS8onof)
@@ -3398,7 +3318,6 @@ Arthroscopy 关节镜
 
 - Hair root 发根
 - Hair fiber 发丝
-
 1. **Nails**
 
 ![](https://feishu.cn/file/IkM4bHVjDoihNuxgUWycwzkTnYg)
@@ -3446,9 +3365,7 @@ Arthroscopy 关节镜
 
 - Vesicle 水疱：直径小于1cm, 膜较薄，易破
 - Bulla 大疱: 直径大于1cm, 膜较厚，较为坚韧
-
 - **Wheal** 风团
-
   - Wheals often accompanied by itching 通常伴有瘙痒
   - Hives, anaphylaxis, and insect bites 荨麻疹、过敏性休克和昆虫叮咬引起
 
@@ -3676,7 +3593,6 @@ Cancerous growth composed of melanocytes.由黑色素细胞组成的癌性增生
 - Ciliary body：睫状体
 - Iris：虹膜
 - sclera：巩膜
-
 - Cornea：角膜
 - Optic nerve：视神经
 - Conjunctiva：结膜
@@ -3696,7 +3612,6 @@ Cancerous growth composed of melanocytes.由黑色素细胞组成的癌性增生
 - Optic disk：视神经
 - Anterior chamber：前房
 - Vitreous chamber：玻璃体腔
-
 - cornea：角膜
 - Choroid：眼脉络膜
 - Ciliary body：睫状体
@@ -3712,7 +3627,6 @@ Cancerous growth composed of melanocytes.由黑色素细胞组成的癌性增生
 - Trochlea：滑车
 - Medial rectus：内直肌
 - Inferior oblique：下斜肌
-
 - Lateral rectus：外直肌
 - Superior oblique：上斜肌
 - Inferior rectus：下直肌
@@ -3724,7 +3638,6 @@ Cancerous growth composed of melanocytes.由黑色素细胞组成的癌性增生
 - Medial check ligament：内侧止回韧带
 - Fascial sheath：筋膜鞘
 - Medial rectus muscle：内直肌
-
 - Suspensory ligament：悬韧带
 - Lateral check ligament：外侧止回韧带
 - Periorbita：眶骨膜
@@ -3735,7 +3648,6 @@ Cancerous growth composed of melanocytes.由黑色素细胞组成的癌性增生
 - Fovea centralis：中央凹
 - Optic disc：视盘
 - Optic cup：视杯
-
 - Macula：黄斑
 - Retinal vessels：视网膜血管
 
@@ -3813,7 +3725,6 @@ use of an escimer laser to correct errors of refraction(myopla, hyperopia,and as
 - Malleus：锤骨
 - Stapes：镫骨
 - Auditory/eustachian tube：耳咽管
-
 - Incus：砧骨
 - Auditory nerve fibers ：听神经纤维
 - Semicircular canals：半规管
@@ -3827,7 +3738,6 @@ use of an escimer laser to correct errors of refraction(myopla, hyperopia,and as
 - Posterior canal：后半规管
 - Utricle：卵圆囊
 - Incus：砧骨
-
 - Anterior canal：前半规管
 - Cochlea：耳蜗
 - Stapes：镫骨
@@ -3876,7 +3786,6 @@ Endocrine glands 内分泌腺
 ![](https://feishu.cn/file/AvcmbiQypoZEWSxJKJzcFn93nAL)
 
 1. **Endocrine tissue & secretion**促红细胞生成素（EPO）人类绒毛膜促性腺激素
-
    - Hypothalamus 下丘脑
    - Pituitary gland 腺垂体
    - placenta 胎盘
@@ -3885,9 +3794,7 @@ Endocrine glands 内分泌腺
    - Gastrin 胃泌素
    - Secretin 促胰液素
    - Erythropoietin
-
    - Human chorionic gonadotropin
-
    - Vitamin D 维生素D
 
 ![](https://feishu.cn/file/UYlIbUmDPoGdUYxTp9LcOHzYnIG)
@@ -3901,9 +3808,7 @@ Endocrine glands 内分泌腺
 - Thyroid gland 甲状腺
 - Isthmus 甲状腺峡
 - Trachea  气管
-
 1. **Function**
-
 - thriodothyronine (T3) 三碘甲状腺原氨酸
 - thyroxine 甲状腺素 / tetraiodothyronine (T4) 四碘甲状腺原氨酸
 - calcitonin (thyrocalcitonin) 降钙素
@@ -3930,7 +3835,6 @@ Endocrine glands 内分泌腺
 - Irradiation 放射
 - hyposecretion分泌不足
 - hypothyroidism 甲状腺功能减退
-
   - Fatigue 疲劳
   - Muscular and mental sluggishness
   肌肉 & 精神疲劳
@@ -3982,7 +3886,6 @@ Hyposecretion→hypoparathyriodism 甲状旁腺功能减退
 - Adrenal cortex 肾上腺皮质
 - Adrenal medulla 肾上腺髓质
 - Kidney 肾脏
-
 1. **Function**
 
 SSS: Sugar Salt Sex
@@ -3992,16 +3895,13 @@ SSS: Sugar Salt Sex
 **Adrenal cortex** → Corticosteroids 类固醇
 
 - Gluco-cortico-ids 糖皮质激素
-
   - Cortisol 皮质醇
   - Cortisone 皮质酮
 - Mineral-o-cortico-ids 盐皮质激素
-
   - Aldosterone 醛固酮
   - Excrete 排泄
   - Potassium 钾
 - Sex hormones
-
   - Androgens 雄激素
   - estrogens 雌激素
 
@@ -4018,14 +3918,11 @@ SSS: Sugar Salt Sex
 ![](https://feishu.cn/file/ST0Bblm0ooQcdcxXGiYcCibJnXR)
 
 1. **Pathology** Hypersecretion 分泌过多
-
    1. **Adrenal cortex**
-
       - Adrenal virilism: 肾上腺雄激素过多症
       - Amenorrhea 月经不调
       - Hirsutism 女性多毛症
    2. **Adrenal medulla**
-
       - Pheo**chromo**cyt**oma** 嗜铬细胞瘤
 
 ![](https://feishu.cn/file/IvvSbCZViotAw4xW3bfcnCYhnFc)
@@ -4059,7 +3956,6 @@ Hyposecretion →
 
 - pancreas 胰腺
 - Islets 胰岛
-
 1. **Function**
 
 Insulin 胰岛素
@@ -4067,22 +3963,16 @@ Insulin 胰岛素
 glucagon 胰高血糖素
 
 1. **Pathology**
-
    1. hypersecretion → hyperinsulinism高胰岛素症
-
       - Fainting spells 晕厥
       - Convulsions 惊厥
       - Loss of conscious 失去意识
-
    - hyposecretion→diabetes mellitus (DM)糖尿病
-
      - Autoimmune disease Ⅰ型自身免疫性疾病
-
        - Katoacidosis 酮症酸中毒
        - Polyuria & polydipsia & polyphagia 多尿多饮多食
      - Insulin resistance Ⅱ型胰岛素抵抗糖尿病
 2. **Secondary complications of diabetes mellitus 糖尿病继发并发症**
-
    1. Stroke 脑卒中（中风）
    2. glaucoma 青光眼
    3. cataracts 白内障
@@ -4120,7 +4010,6 @@ Testosterone 睾酮 --- male sexual characteristics
 - An anterior lobe/adenohypophysis
 - Posterior lobe/neurohypophysis
 - pons
-
 1. **Function**
 
 ![](https://feishu.cn/file/HA2obd2ixoqJXUxwlNMc9nWxn3g)
@@ -4140,29 +4029,19 @@ Stores and releases hormones
  lact/o--milk
 
 - **Growth hormone（GH）/ somatotropin（STH）**
-
   - Promote protein synthesis
   - Stimulates the liver to make insulin-like growth factor (also called IGF），which stimulates the growth of bones
-
 - **Thyroid-stimulating hormone（TSH），or thyrotropin**
-
   - Stimulates the growth of the thyroid gland
   - Secretion of thyroxine（T4） and triiodothyronine（T3）
-
     - 四碘甲状腺原氨酸 & 三碘甲状腺原氨酸
-
 - **Adrenocorticotropic hormone（ACTH）/adrenocorticotropin**
-
   - Stimulates the growth of the adrenal cortex
   - Increases its secretion of steroid hormones
-
 - **prolactin（PRL）催乳素**
-
   - Stimulates breast development during pregnancy
   - Sustains milk production after birth
-
 - **Gonadotropic hormones**
-
   - ganad/o -- sex glands（ovaries and testes）
 
 ![](https://feishu.cn/file/LfvibF7HcoLoe9xoijncFIbgn9f)
@@ -4504,14 +4383,10 @@ Vapors or gases taken into the nose or mouth are absorbed into the bloodstream t
 **药物局部涂抹在身体的皮肤或粘膜上**
 
 - par- ：near and beside
-
 1. Parenteral administration 静脉注射：
-
 - **Ampule安瓿：small,sterile glass or plastic container containing a single dose of drug一个小的无菌玻璃或塑料容器，内含单一剂量的药物**
 - **Vial小瓶：glass container with a metal-enclosed rubber seal带有金属封闭橡胶密封圈的玻璃容器**
-
 1. **Parenteral administration 静脉注射：**
-
 - **Intradermal injection 皮内注射：**
 
 A shallow injection is made into the upper layers of the skin and is used chiefly in skin testing for allergic reactions.在皮肤的上层进行浅注射，主要用于过敏反应的皮肤测试
@@ -4533,7 +4408,6 @@ A small hypodermic needle is introduced into the subcutaneous tissue under the s
 **腔内安装：这种注射被制成体腔，如腹膜或胸膜腔**
 
 1. **Parenteral administration 肠外给药：**
-
 - **Intravenous injection (IV)：**
 
 **This injection is given directly into a vein.It is used when an immediate effect from the drug is desired or when the drug is poorly absorbed into the bloodstream after oral administration.**
@@ -4692,7 +4566,6 @@ forensic psychiatrist 法庭精神病医生
 ##  2、Psychiatric clinical symptoms
 
 1. **Function**
-
    - Amnesia 健忘症
    - Conversion 转化症（身心障碍，无器质性身体问题）—— 焦虑转化为身体症状，如失明、耳聋、偏瘫
    - mutism 缄默症
@@ -4701,7 +4574,6 @@ forensic psychiatrist 法庭精神病医生
 ![](https://feishu.cn/file/ZaJFbgnj1ohcc3xizX2cRpUJnZe)
 
 1. **Behavior**
-
    - Compulsion 强迫行为
    - Obsession 强迫思维
    - Obsessive-Compulsive Disorder 强迫症
@@ -4714,9 +4586,7 @@ forensic psychiatrist 法庭精神病医生
 ![](https://feishu.cn/file/JqIWbVYjroKokJx3FQ8cBnMJnkd)
 
 1. **Emotion**
-
    - **Anxiety 焦虑**：不同程度的不安，忧虑，伴有心悸、胸闷和呼吸困难的恐惧以及窒息感
-
      - Uneasiness 不安
      - apprehension 忧虑
      - Dread 恐惧
@@ -4725,13 +4595,11 @@ forensic psychiatrist 法庭精神病医生
    ![](https://feishu.cn/file/F0vHb7jmYoNYZ2xKy1Vc70Lhntg)
 
    1. dysphoria 烦躁
-
       - Gender dysphoria 性别焦虑/性别认同障碍
       - Gender incongruence 性别不一致
    2. Euphoria 欣快症
    3. Labile 心境不定
    4. Mania 躁狂
-
 2. **immagination**
 
 ![](https://feishu.cn/file/P7yqbFUoFoGbYpx1wjxceOotnxc)
@@ -4758,7 +4626,7 @@ forensic psychiatrist 法庭精神病医生
    - derived from parental authority and society 来自父母的权威和社会
    - Guilt feelings 负罪感情感
 
-     ![](https://feishu.cn/file/QxxabM4wPo5wmixUfdJczmgqnob)
+![](https://feishu.cn/file/QxxabM4wPo5wmixUfdJczmgqnob)
 2. **Anxiety disorder**
 
 ![](https://feishu.cn/file/NYXFbeKCEoKzsYxFbFucOtOun9b)
@@ -4770,9 +4638,7 @@ forensic psychiatrist 法庭精神病医生
 ![](https://feishu.cn/file/F1tQb0DQSoSqbyx2KcfcA6I5n4e)
 
 - Post-traumatic stress disorder (PTSD)
-
 1. **Depressive Disorder 抑郁**
-
    - Dysphoria
    - Appetite disturbances
    -
@@ -4784,7 +4650,6 @@ forensic psychiatrist 法庭精神病医生
    - **Persistent depressive disorder (dysthymia)**
    - **seasonal affective (mood) disorder (SAD)**
 2. **Bipolar disorders 双向情感障碍**
-
    - Manic episodes 躁狂阶段
    - Depressive episodes 抑郁发作
    - major depressive episode重度抑郁发作
@@ -4799,50 +4664,38 @@ forensic psychiatrist 法庭精神病医生
 
    ![](https://feishu.cn/file/HdJSbmxNTocZrwxXy8dcT4mDnbg)
 3. **Dissociative Disorders 分离性障碍**
-
    - Identity Disorder 人格障碍
    - Dissociative amnesia 分离性失忆症
    - Depersonalization / derealization disorder 去人性化/不现实感障碍
 4. **Eating disorders 饮食障碍**
-
    - Anorexia nerbosa 厌食症
    - Bulimia nerbosa 贪食症
 5. **Neurocognitive Disorders 神经认知障碍**
-
    - Delirium 谵妄
    - Dementia 痴呆
 
 ![](https://feishu.cn/file/NsNgbJfvkopQDtxL3HzcdXxtnYg)
 
 1. **NEURODEVELOPMENTAL DISORDERS  神经发育障碍**
-
    - Intellectual disability disorders 智力障碍
    - Motor disorders 运动障碍
    - Attention-deficit/hyperactivity disorder ADHD 注意力缺陷/多动症
    - Autistic spectrum disorders—Autism  自闭症谱系障碍
-
      - Asperger syndrome 阿斯伯格综合征
-
 1. **Personality Disorders 人格障碍**
 
    ![](https://feishu.cn/file/BjXcbC9qNoyuPSxP0NXcPPNnnRf)
 2. **Schizophrenia Spectrum and other psychotic psychotic disorders 精神分裂症谱系和其他精神病性精神障碍**
-
    - Hallucinations/Delusions 幻觉
 3. **SEXUAL DYSFUNCTIONS, PARAPHILIAS, AND GENDER DYSPHORIA 性功能障碍、副性欲和性别焦虑症**
-
    - Sexual dysfunctions 性功能障碍
    - Paraphilias 性变态
-
      - *Exhibitionism/Fetishism/Voyeurism/Sexual masochism/Sexual sadism/Pedophilia*  露阴癖/恋物癖/窥阴癖/性受虐狂/性虐待狂/恋童癖
-
 4. **Somatic symptom disorders 躯体症状障碍**
-
    - Psychic confilicts 心理冲突 ☞ Physical symptoms 躯体症状
    - Illness anxiety disorder 疾病焦虑障碍
    - Conversion disorder 转换障碍
 5. **Substance-related and addictive disorders 与药物有关的疾病和成瘾性疾病**
-
    - Psychological dependence 心理性依赖
    - physiologic dependence 生理性依赖（戒断反应类似）
 

@@ -671,14 +671,11 @@ The passive components that are mounted on the package or board have equivalent 
 To ensure that the electronic systems packaging will be reliable over an extended period, two approaches need to be followed:
 
 1. design the systems packaging up-front for reliability
-
    - predetermine various potential failure mechanisms that could result in product failure.
    - create designs and select materials and processes that would minimize or eliminate the chances for failures
 2. conduct an accelerated test on the systems packaging for reliability after the system is designed, fabricated, and assembled
-
    - subjected to accelerated test conditions for short periods of time by applying ⬆ T, ⬆ humidity, ⬆ V, ⬆ pressure, and more to accelerate the failure process
    - such as thermal cycling, temperature and humidity cycling and power cycling
-
 - Plastic packages are best suited for controlled environments
 - Ceramic packages offer the best performance in terms of thermal characteristics, moisture absorption and endurance in harsh environments.
 
@@ -750,7 +747,6 @@ Two main types of scan circuitry: **internal scan** and **boundary scan**
 Before adding scan, the design had **four inputs** and **two outputs**. After adding scan circuitry, the design has two additional inputs, **scan-in and scan-shift**, and one additional output **scan-out**. **Scan memory elements** replace the original memory elements so that when shifting is enabled, scan data is read in from the scan-in line.
 
 1. Operation:
-
    1. Shift data into scan chains
    2. Apply stimulus to the primary inputs
    3. Measure primary outputs
@@ -777,7 +773,6 @@ The TAP consists of four lines
 Test instructions and data are sent over the TDI line. Test results and status information are sent from the chip over the TDO line. The state of the test circuitry in the chip is defined by the state transitions on the TMS line, which are decoded by the TAP controller.
 
 1. Operation:
-
    1. An instruction is sent serially over TDI into the instruction register.
    2. Then the selected test circuitry is configured to respond to the instruction. This involves sending a test vector over TDI into the register selected by the instruction.
    3. Execute the test instruction
@@ -914,7 +909,6 @@ of solid and liquid phases.
 --Alloys can be designed with a single melting point, and these are called eutectic mixtures低熔混合物e.g. 63%Sn, 37%Pb
 
 1. Properties of Metals and Metal Alloys:
-
 - excellent thermal andelectrical conductivities
 - Relatively high densities, especially compared topolymers
 
@@ -1005,15 +999,15 @@ The final process is to trim away 修剪 the leads of the packaged device from t
 ### 3.7.1 Wire Bonding
 
 - Connections are made from the chip to the pad frame via thin wires
-     --Typically 100\*100 um metal pads on 200 um pitch
-     --Mechanical bonding of one pin at a time(sequential)
+--Typically 100\*100 um metal pads on 200 um pitch
+--Mechanical bonding of one pin at a time(sequential)
 
 ![](https://feishu.cn/file/PxJJbNAmaoVWy2xk8mgcDIi5ndf)
 
 - The wires are made of low R alloys / doped metals
-     --Gold and Al
-     --Also copper and silver
-     --Typically 25um diameter for logic devices
+--Gold and Al
+--Also copper and silver
+--Typically 25um diameter for logic devices
 
 ![](https://feishu.cn/file/B5tkbCdcqoAwQDxG2TbceyFbnLh)
 
@@ -1070,7 +1064,7 @@ Flip Chip Defects and Failure Modes: Bulk Underfill Cracking, Solder Fatigue Cra
 
 When an electric field is applied onto a conductor, the electrons drift towards the positive potential, resulting in a current. Electrical conductivity is the ratio of current density and the applied electric field
 
-                   J=σE
+J=σE
 
 where J is the current density [A/m2], σ is the electrical conductivity [Ohm-1m-1] and E is the electric field [V/m]. σ is a measure of the number of available electrons for conduction and their mobility. The inverse of electrical conductivity is resistivity. Electrical conductivity depends on the material and temperature.
 
@@ -1565,22 +1559,18 @@ needed, but have been used in ceramic packages
 ## 6.5 Integrated Circuit Packaging
 
 1. **Classification**
-
 - SSI (Small-Scale Integration) – few transistors
 - MSI (Medium-Scale Integration) – hundreds
 - LSI (Large-Scale Integration) – thousands
 - VLSI (Very Large-Scale Integration) – millions
 - ULSI (Ultra Large-Scale Integration)
-
 1. **IC package engineering assembly services include:**
-
 - Die attach
 - Ultra-fine pitch wire bond (Al & Au)
 - Flip Chip
 - Encapsulation and transfer mold
 - Substrate solder ball attach
 - Device Singulation
-
 1. Methods of interconnections
 
 In electronics manufacturing, IC packaging is the final stage of semiconductor device fabrication, in which the block of semiconductor material is encapsulated in a supporting case that prevents physical damage and corrosion. The case, known as a "package", supports the electrical contacts which connect the device to a circuit board.
@@ -1738,11 +1728,11 @@ where 𝜀 is the emissivity, 𝞼 is the Stefan-Boltzmann constant, equal to 
 
 For modest temperature differences, Equation (6.5) can be linearized to the form:
 
-               $\color{black}{\mathrm{Q=h_rA~(T_1-T_2)}}$                                                         (6.6)
+$\color{black}{\mathrm{Q=h_rA~(T_1-T_2)}}$                                                         (6.6)
 
 where hr is the effective radiation heat transfer coefficient, and is approximately equal to:
 
-               $\color{black}{\mathrm{h_r=4\varepsilon~\sigma~F_{12}~(T_1~T_2)^{3/2}}}$                                                   (6.7)
+$\color{black}{\mathrm{h_r=4\varepsilon~\sigma~F_{12}~(T_1~T_2)^{3/2}}}$                                                   (6.7)
 
 ![](https://feishu.cn/file/YU3ZbhnH0oSoXfxyQy5cXOiynsd)
 
@@ -2043,11 +2033,8 @@ WLP is IC packaging formed at the wafer level on the wafer in the wafer foundry.
 工艺思路：
 
 1. 先在圆片上完成IC加工
-
 2. 才有一定工艺直接在圆片上加工出IC互连接口
-
 3. 利用该接口进行测试、老化
-
 4. 再分割圆片，直到得到IC成品
 
 ![Wafer-level packaging in comparison with conventional packaging](https://feishu.cn/file/Ey18bPuCXoDgrYxOfBvc8BZgnQg)
@@ -2055,7 +2042,6 @@ WLP is IC packaging formed at the wafer level on the wafer in the wafer foundry.
 WLP provides many benefits — the two most important being the lowest cost and smallest size.
 
 1. **WLP Pros:**
-
 - **Smallest system size**, because it is truly a chip size package
 - Enabling interconnect continuum from IC to PWB because of thin-film processing
 - Reduced cost of packaging, because all the connections are done at wafer level
@@ -2063,9 +2049,7 @@ WLP provides many benefits — the two most important being the lowest cost and 
 - Reduced cost of burn-in, because the burn-in is done at the wafer level once
 - Elimination of underfill because of compliancy of the leads or other ways to achieve reliability
 - Improved electrical performance because of short lead lengths
-
 1. **WLP Cons:**
-
 - 与PWB不兼容Since the interconnect must be located in the active area of the die, very high I /O ICs would require very small solder balls on very tight pitch. Figure shows an area array of 30 micron solder balls on 100 micron pitch. It is technically feasible to manufacture such small solder balls, they would require very high density PWB to interconnect, but it is very expensive.The tightest board pitch currently in use today is 0.5 mm or 500 microns. So, the board pitch will have to be improved to 100 microns, requiring 25 micron lithography technology to be manufactured on a very large board.
 
   ![](https://feishu.cn/file/V8kubyQn7oLO6BxswR3cidKenib)

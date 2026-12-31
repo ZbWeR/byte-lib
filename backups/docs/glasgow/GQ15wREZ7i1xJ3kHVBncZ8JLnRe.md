@@ -39,10 +39,8 @@ source: catalog
 ## Evaluating the Alternatives
 
 - Alternatives are always present for any economic decision
-
   - Identifying is as important as evaluating
 - Alternatives evaluation variables:
-
   - initial cost; Interest rate (rate of return)
   - anticipated life of equipment (economic life)
   - annual maintenance /operating cost or benefit
@@ -51,10 +49,8 @@ source: catalog
 ## Types of Financial analysis
 
 - Many types of financial reports are concerned with planning ahead.
-
   - include **cashflow forecasting**, **break-even analysis** and **budget setting**.
 - Others are concerned with reporting results at the end of the year.
-
   - include the **Profit and Loss (P & L) account  (income statement)** and the **balance sheet**.
 
 ## Statutory Company Reporting
@@ -62,7 +58,6 @@ source: catalog
 - used to calculate the tax the company owes.  It is illegal and fraudulent to misrepresent a company’s financial position on an annual return.
 - need to know what the financial position is within the company. Internal (management) accounts are usually prepared every month
 - Statutory accounts (for UK, other countries similar) must include:
-
   - A ‘**balance sheet**’, which shows the value of everything the company owns, owes, and is owed on the last day of the financial year
   - A ‘**profit and loss account**’, which shows the company’s sales, running costs, and the profit or loss it has made over the financial year
   - **Notes about the accounts**
@@ -78,19 +73,16 @@ source: catalog
 ## Balance Sheet
 
 - Summary of the financial position of a company at a  particular point in time (date). The Balance Sheet records:
-
   - **Assets资产**: cash, accounts receivable, inventory, land, buildings,  equipment and intangible items
   - **Liabilities负债**: accounts payable, notes payable and mortgages  payable
   - **Owners’ Equity**: net assets after all obligations have been satisfied
 - Engineers (except company owners) do not usually need to know the details of the Balance Sheet. It principally reflects the value  of the business at a point in time.
-
   - Normally prepared by accountants
   - Important when selling company or attracting investmen
 
 ## Cash Flow Statement
 
 - **Def**: Reports the amount of cash collected and paid out by a  company in operating, investing and financing activities for  a period of time.
-
   - How /where did the company receive cash?
   - How /where did the company use its cash?
   - Complementary to the income (Profit and Loss) statement.
@@ -219,13 +211,11 @@ In other words, the money that the company has earned (unless it’s  losing mon
 ## Summary
 
 - Balance Sheet
-
   - Tells the status of a company at a given point in time
   - Important when raising finance or being acquired
   - One part of a company statutory return to government
   - The balance sheet shows the monetary worth of company
 - Profit & Loss (Income) Statement
-
   - Shows the overall business performance over a given time period, usually 1 year but may be monthly or quarterly
   - Used as the basis for project, division, or product performance
   - Often the basis of management accounts
@@ -257,15 +247,12 @@ Examples
 ## Summary
 
 - a simple lease versus buy
-
   - Are financial considerations always the best for decisions?
   - How do you access ‘hidden’ costs /benefits of ownership?
 - relevant costs
-
   - Those costs which are pertinent to a decision
   - Considered ‘intangible costs (benefit of staying 2 more days)
 - Make versus Buy analysis
-
   - A lower price offer is not always a good deal
   - Understanding Fixed and Variable costs are important
   - There may be short term financial benefit by leasin
@@ -376,11 +363,9 @@ Strategic: sth close to your heart, key, sensitive
 ### How to Implement Outsourcing
 
 - Program initiation
-
   - Identify critical and non-critical business activities
   - Identify possible outsource candidates and initiate discussion on options
 - Program implementation Operations
-
   - Transferring staff
   - Service Level Agreement (SLA)
   - Establish communications between partners
@@ -409,14 +394,12 @@ Strategic: sth close to your heart, key, sensitive
 ## Insourcing
 
 - Companies have now recognised that ‘outsource  everything’ is not optimum
-
   - Service and quality levels
   - Not as cost effective as calculated (management overhead)
   - Outsource companies get ‘wise’ to the downsides; insist of  volume and product ‘ramp’ agreements
   - Outsourcing core activities loses company value
   - Job losses / overseas supplier not political acceptable
 - BUT… properly managed and good partners
-
   - Can deliver enhanced customer and client benefit
   - Outsource to skilled partner exploits strengths (not just cost)
 
@@ -425,7 +408,6 @@ Strategic: sth close to your heart, key, sensitive
 - Previous desire to ‘outsource everything’ damaged company value; reduction in share price
 - ‘Foolish’ companies outsourced key strategic value  operations and suffered consequences
 - Rightsourcing is taking a careful look at customer needs, strategic plans for the company, and  recognising core competencies
-
   - Does this sound like common sense?
 
 # E5 Capex,  Opex, and Total Cost of Ownership  (TCO)
@@ -621,7 +603,6 @@ E.g.
 **Executing Process Group:**
 
 -  Produce deliverables according to the plan by:
-
   - Coordinating people and resources effectively.
   - Managing stakeholder expectations throughout the process.
   - Integrating and executing project activities professionally.
@@ -751,7 +732,6 @@ Project manager should have **three key skill sets** (Talent Triangle):
 #####  Tools and Techniques
 
 1. Data Gathering
-
    1.  Brainstorming
    2.  Interviews
    3. Focus groups
@@ -760,7 +740,6 @@ Project manager should have **three key skill sets** (Talent Triangle):
 
    ![](https://feishu.cn/file/YWNnb2TLkoA8Q7xcU6ecBvLPn6f)
 2. Data Representation
-
    1. Mind mapping: a way to visually organize ideas, using a central topic with branches that connect related thoughts, helping to understand and remember information better.
 3. Prototypes: a preliminary version or sample of a product that is built to test a concept or validate design  assumptions.
 
@@ -778,13 +757,12 @@ Project manager should have **three key skill sets** (Talent Triangle):
 
 1. **Expert judgment**: based upon expertise in an application  area, knowledge area, or discipline for the appropriate activity being performed.
 2. **Decomposition**
-
    1. Identifying and analyzing the deliverables and related work
    2. Structuring and organizing the WBS components.
    3. Decomposing theupper WBS levels into lower-level detailed.
    4. Verifying that the degree of decomposition of the  deliverables is appropriate.
 
-      ![](https://feishu.cn/file/SORob72ZqoGxArxT7hGcBaGcnab)
+![](https://feishu.cn/file/SORob72ZqoGxArxT7hGcBaGcnab)
 
 ##### WBS Types
 
@@ -847,14 +825,12 @@ Project manager should have **three key skill sets** (Talent Triangle):
 ##### Tools and Technniques
 
 - Precedence diagramming method(PDM)
-
   - Activities are represented by nodes and are graphically linked by one or more logical relationships. Activity on-node (AON): It’s the most common approach to network  diagramming
   - PDM includes four types of dependencies or logical relationships as shown below
 
-    ![](https://feishu.cn/file/TrxqbIGwLoaNZZxPfvNcR2ggn8b)
+![](https://feishu.cn/file/TrxqbIGwLoaNZZxPfvNcR2ggn8b)
   - A predecessor activity: logically comes before a dependent  activity in a schedule.
   - A successor activity: a dependent activity that logically comes after another activity in a schedule
-
   1. **Finish-to-start(FS):**  Successor activity cannot start until predecessor activity has finished – most common• The awards ceremony (successor) cannot start until the race (predecessor) has finished.  • The soldering process must finish before the circuit board assembly can start.
   2. **Finish-to-finish(FF):** Successor activity cannot finish until predecessor activity has finished• Writing a document (predecessor) is required to finish before editing the document (successor) can finish.  • The completion of wiring connections is aligned with the completion of circuit testing.
   3. **Start-to-start(SS):** Successor activity cannot start until predecessor activity has started.• Level concrete (successor) cannot begin until pour foundation (predecessor)begins.  • Testing the software code starts at the same time as debugging the hardware components
@@ -883,7 +859,6 @@ A graphical representation of the logical relationships  / dependencies among th
 - Process of estimating the number of work periods needed to complete individual activities with the estimated resources.
 - Key benefit: it provides the amount of time each activity will take to complete
 - Factors
-
   - Law of diminishing returns
   - Motivation of staff
   - Advances in technology
@@ -894,14 +869,12 @@ A graphical representation of the logical relationships  / dependencies among th
 - Analogous estimating类比估计Estimating the duration or cost of an activity or a project  using historical data from another similar project.
 - Parametric estimatingAnalgorithm is used to calculate cost or duration based on historical data and parameters in the same project.
 - Three-point estimating
-
   - It uses three estimates to define an activity’s duration-Most likely(M), Optimistic(O), Pessimistic(P)
   - Expected duration(E) is calculated in two methods:
-
     - Triangula rDistribution. E = (O+M+P)/3
     - BetaDistribution. E = (O+4M+P)/6
 
-    ![](https://feishu.cn/file/PeaHbmZ3BoElRkxVwQMc55RMnSd)
+![](https://feishu.cn/file/PeaHbmZ3BoElRkxVwQMc55RMnSd)
 - Bottom-Up estimatingEstimating project duration or cost by aggregating the estimates of the lower-level components of the WBS.
 
 #### Develop Schedule
@@ -912,17 +885,15 @@ A graphical representation of the logical relationships  / dependencies among th
 ##### Tools and Techniques
 
 - **Schedule network analysis**Generates the project schedule model using various  analytical techniques, e.g., critical path method, **resource optimization techniques**, etc.
-
   - Critical path method
-
     - the sequence of activities that represents the longest path through a project, which determines the minimum possible project  duration.
     - a schedule network analysis technique calculates below information for all activities by performing a forward and backward pass  analysis through the schedule network.✓ Early start date  ✓ Early finish dates  ✓ Late start date  ✓ Late finish date  ✓ Total Float (Slack)
 
-      -(the amount of time that a schedule activity can  be delayed or extended from its early start date without delaying  42  the projectfinish date orviolating a schedule constraint).
+-(the amount of time that a schedule activity can  be delayed or extended from its early start date without delaying  42  the projectfinish date orviolating a schedule constraint).
     - **Example on PPT**
   - Resource OptimizationStart and finish dates are adjusted based on resource constraints with the goal of  balancing demand for resources with the availablesupply (Resource leveling)
 
-    ![](https://feishu.cn/file/CSeqbTDRxoJacDxdN22ctFGon6e)
+![](https://feishu.cn/file/CSeqbTDRxoJacDxdN22ctFGon6e)
 - **Data Analysis** - Monte Carlo Analysis**Example**: This Figure shows a probability  distribution for a project with the  probability of achieving a certain target  date (i.e., project finish date). In this  example, there is a 10% probability that the  project will finish on or before the target  date of May 13, while there is a 90%  probability of completing the project by  May 28.
 
   ![](https://feishu.cn/file/QANOb89i3oN9s6x0UXXcao47nve)
@@ -1020,24 +991,20 @@ Examples of variance analysis:
 ![](https://feishu.cn/file/SkObb4krXoIkEBxl2nichDEJnZb)
 
 - **Schedule Variance (SV)**
-
   - The difference between the earned value and the planned value.
   - **Equation**:  SV=EV-PV
   - a useful metric in that it can indicate when a project is falling behind or is ahead of its baseline schedule.
 - **Cost Variance (CV)**
-
   - The difference between the earned value and the actual cost.
   - **Equation:** CV=EV-AC
   - particularly critical because it indicates the relationship of physical performance to the costs spent. Negative CV is often difficult for the project to recover.
 
   ![](https://feishu.cn/file/Br20bAdxuo4okcxmh8ycUy4Nnb6)
 -  **Schedule Performance Index (SPI)**
-
   - Ratio of earned value to planned value.
   - **Equation:** SPI=EV/PV
   - SPI < 1 - bad - project is behind schedule.
 -  **Cost Performance Index (CPI)**
-
   - Ratio of earned value to actual cost.
   - **Equation:** CPI =EV/AC
   - CPI > 1 - good - project is under budget.
@@ -1050,7 +1017,6 @@ Examples of variance analysis:
 - Key Benefit: help ensure the availability of right resources at the right time and place to the project  manager and the project team
 - Resources are a risk if not well managed & controlled (timeliness, quality, inventory).
 - The project manager should be aware of different aspects that influence the team, such as:
-
   - Where team members are located.
   - How stakeholders communicate.
   - Dealing with changes in the organization.
@@ -1068,24 +1034,20 @@ Examples of variance analysis:
 ##### Tools and Techniques
 
 1. Data Representation
-
    1. Hierarchical charts
-
       - Work Breakdown Structure (WBS)
       - Organizational Breakdown Structure (OBS)
       - Resource Breakdown Structure (RBS)
    2. Responsibility Assignment Matrix (RAM)责任分配矩阵
-
       - RAM shows the project resources assigned to each work package.
       - Ensures that there is only one person accountable for any one task to avoid confusion of responsibility.
       - Example of a RAM is a RACI (responsible, accountable, consult, and inform) chart
-
         - Responsible – A person to whom the work is assigned
         - Accountable – A person who can take final decision or who has ultimate ownership
         - Consulted – A person to be consulted before taking a decision
         - Informed – A person to whom the decision taken is to be informed
 
-        ![](https://feishu.cn/file/WBo0bDbZdoxmT1xNE0NcgfvFnJg)
+![](https://feishu.cn/file/WBo0bDbZdoxmT1xNE0NcgfvFnJg)
 2. Organizational Theories**Maslow's Hierarchy of Needs**Physiological, Safety, Belonging, Esteem, Self-actualization
 
 ![](https://feishu.cn/file/Iv8UbNjCioNzWExln9mcBUcCnnf)
@@ -1198,9 +1160,7 @@ Withdraw, Accommodate, Compromise, Direct,Collaborate
 ### Project **Risk** Management
 
 - Levels of Risk
-
   - **Individual project risk**: An uncertain event or condition that, if it occurs, has a positive or negative effect on one or more project objectives.
-
     - Exploit or enhance positive risks (opportunities)
     - Avoid or mitigate negative risks (threats)
   - **Risk threshold** – the degree of acceptable variation for a project objective which reflects the risk appetite of the organization and helps to define the risk exposure of the project.
@@ -1267,7 +1227,6 @@ Data Analysis:  A bubble chart displays three dimensions of data
 ##### Tools and Techniques
 
 1. Representations of Uncertainty
-
    1. Where the duration, cost, or resource requirement for a  planned activity is uncertain, the range of possible values can be represented as probability distribution
    2. Most commonly used ones are Triangular, normal, lognormal, beta, uniform or discrete distributions
 
@@ -1517,7 +1476,6 @@ consists of fulfilling the needs of current generations without compromising the
 - a procedure or set of procedures intended to ensure that a manufactured product or performed service adheres to a defined set of quality criteria or meets the requirements of the client or customer.
 - Goal: identify any defects after a product is  developed, but before it's released.
 - QC is similar to, but not identical with, quality assurance (QA).
-
   - QC vs QA
 
 QC
@@ -1538,7 +1496,6 @@ QA
 
 - a diagram that shows the sequential steps of a process and the decisions needed to make the process work. Within the chart/visual representation, every step is indicated by a shape. These shapes are connected by lines and arrows to show the movement and direction of the process.
 - When to use:
-
   - ✓ To study a process for improvisation
   - ✓ To document a process
   - ✓ When planning a project
@@ -1547,7 +1504,6 @@ QA
 
 - a structured, prepared form for collecting and analyzing data. This is a generic data collection and analysis tool that can be adapted for a wide variety of purposes and is considered one of the seven basic quality tools.
 - When to use:
-
   - ✓ When data can be collected and observed by similar location and person
   - ✓ When collecting data from a production
   - ✓ When collecting data on the pattern of events, problems or defects.
@@ -1558,7 +1514,6 @@ QA
 
 - a visual tool used to logically organize possible causes for a specific problem or effect by graphically displaying them in increasing detail, suggesting causal relationships among theories. A popular type is also referred to as a fishbone or Ishikawa diagram.
 - When to use:
-
   - ✓ To study a process for improvisation
   - ✓ To document a process
   - ✓ When planning a project
@@ -1569,7 +1524,6 @@ QA
 
 - a bar chart sorted in descending order from the highest frequency to the lowest frequency from left to right. The height of the bars reflects the frequency or the impact of the problems. Based on the Pareto principle (also known as 80/20 rule), which states that 80% of the effects are caused by 20% of the causes, the Pareto chart is used to determine the most important reasons for a certain effect.
 - When to use:
-
   - ✓ When analyzing data about the frequency or cause in the process
   - ✓ When there are issues or causes, and want to focus on the important one
   - ✓ When analyzing broad causes by looking at the specific parts
@@ -1580,7 +1534,6 @@ QA
 
 - a graph used to study how a process changes over time. Data are plotted in time order. It is essentially a statistical chart that helps decide if an industrial process is within control and proficient at meeting the client characterized detail limits.
 - When to use:
-
   - ✓ To find or correct issues as they occur in an ongoing process
   - ✓ When predicting the specific range of outcomes from a process
   - ✓ When determining if a process is stable
@@ -1608,7 +1561,6 @@ You investigate the cause of the variation and find that there is a problem with
 
 - a bar chart and allows you to understand at a glance the variation that exists in a process. Although, it creates a "lumpy distribution curve" that can be used to help identify and eliminate the causes of process variation.
 - When to use:
-
   - ✓ When analyzing if a process can meet customer's requirements
   - ✓ When analyzing the numerical data
   - ✓ When determining if the outputs of two or more processes are different
@@ -1619,7 +1571,6 @@ You investigate the cause of the variation and find that there is a problem with
 
 - The scatter diagram graphs pairs of numerical data, with one variable on each axis, to look for a relationship between them. If the variables are correlated, the points will fall along a line or curve. The better the correlation, the close-fitting the points will hug the line.
 - When to use:
-
   - ✓ When you have a paired numerical data
   - ✓ When testing for autocorrelation before constructing a control chart
   - ✓ When trying to identify the root causes of issues
@@ -1973,7 +1924,6 @@ refers to the measure/degree to which a process  can consistently produce output
 ### Process Capability Indices
 
 - Two main statistics: Cp and Cpk --normally distributed
-
   - μ and σ are the mean and standard deviation, respectively, of the normal data and USL and LSL are the upper and lower specification limits,  respectively.
 - estimates are valid only if the sample size used is "large enough". Large  enough is generally thought to be about 50  independent data values.
 
@@ -2201,13 +2151,10 @@ These are unusual in engineering except sometimes in consultancy firms.  Note: P
 ---
 
 - 'Ordinary' business partnership
-
   - In a business partnership, you and your business partner (or partners)  personally share responsibility for your business.
   - You can share all your business’s profits between the partners. Each partner  pays tax on their share of the profits.
 - Legal responsibilities
-
   - You’re personally responsible for your share of:
-
     - any losses your business makes
     - bills for things you buy for your business, like stock or equipment
   - You can set up a limited partnership or limited liability partnership if you don’t  want to be personally responsible for a business’ losses.
@@ -2322,9 +2269,7 @@ A ‘pure’ matrix structure is relatively unusual in practice
 Only to answer three questions:
 
 1. Who is the target customer?
-
 2. What is the value proposition to that customer?
-
 3. What are the essential capabilities needed to deliver that value proposition?
 
 Strategy is the **direction** and **scope** of an organisation over the **long-term**: which achieves **advantage** for the organisation through its configuration of **resources** within a challenging **environment**, to meet the needs of markets and to fulfil **stakeholder** expectations
