@@ -49,34 +49,36 @@ export function DocLanding({ model }: DocLandingProps) {
       </nav>
 
       <header className="mt-6 space-y-4 md:mt-8">
-        {category ? (
-          <Badge variant="secondary" className="rounded-xl">
-            {category.name}
-          </Badge>
-        ) : null}
-        <h1 className="font-heading text-3xl tracking-tight md:text-4xl">
-          {title}
-        </h1>
-        {link.description ? (
-          <p className="text-base leading-relaxed text-foreground/80 md:text-lg">
-            {link.description}
-          </p>
-        ) : null}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <DocMeta link={link} />
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 space-y-3">
+            {category ? (
+              <Badge variant="secondary" className="rounded-xl">
+                {category.name}
+              </Badge>
+            ) : null}
+            <h1 className="font-heading text-3xl tracking-tight md:text-4xl">
+              {title}
+            </h1>
+          </div>
           <a
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "ml-auto shrink-0 justify-center"
+              "shrink-0 whitespace-nowrap self-start sm:mt-0.5"
             )}
           >
-            前往飞书阅读完整图文版
+            前往飞书阅读
             <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={2} />
           </a>
         </div>
+        {link.description ? (
+          <p className="text-base leading-relaxed text-foreground/80 md:text-lg">
+            {link.description}
+          </p>
+        ) : null}
+        <DocMeta link={link} />
       </header>
 
       {hasOutline && backup ? (
