@@ -11,7 +11,7 @@
     "dev": "next dev",
     "sync:wiki": "node scripts/sync-wiki.mjs",
     "backup:docs": "node scripts/backup-docs.mjs",
-    "test": "node --test scripts/**/*.test.mjs",
+    "test": "node --test scripts/**/*.test.mjs && node --experimental-strip-types --test lib/data/backup-outline.test.ts",
     "build": "node scripts/sync-wiki.mjs && next build",
     "start": "next start",
     "lint": "eslint",

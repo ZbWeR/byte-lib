@@ -8,17 +8,19 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
+import {
+  extractBackupHeadings,
+  normalizeOutline,
+  type BackupHeading,
+} from "@/lib/data/backup-outline"
 import { linkById, linksByCategory } from "@/lib/data/library"
 import type { LibraryLink } from "@/lib/data/types"
 
+export type { BackupHeading } from "@/lib/data/backup-outline"
+export { extractBackupHeadings, normalizeOutline } from "@/lib/data/backup-outline"
+
 const BACKUP_ROOT = join(process.cwd(), "backups/docs")
 const MANIFEST_PATH = join(BACKUP_ROOT, "index.json")
-
-export type BackupHeading = {
-  level: 1 | 2 | 3
-  text: string
-  slug: string
-}
 
 export type BackupManifestEntry = {
   id: string
@@ -46,10 +48,11 @@ export type BackupDocument = {
   /** Web-safe preview: Feishu images removed / noted. */
   previewMarkdown: string
   imageCount: number
+  /** Count of normalized outline entries (chapter + subsection). */
   headingCount: number
-  /** H1–H3 with slugs, capped. */
+  /** All raw H1–H6 with original ATX depths. */
   headings: BackupHeading[]
-  /** H1/H2 only — for llms / compact TOC. */
+  /** Adaptive 2-level TOC for /d/[id], llms-full, Accept: text/markdown. */
   outline: BackupHeading[]
   relativePath: string
 }
@@ -62,29 +65,6 @@ type ManifestFile = {
 }
 
 const FULLWIDTH_SPACE = "\u3000"
-const PLACEHOLDER_PREFIX = "\uE000FEISHU_PROTECT_"
-const PLACEHOLDER_SUFFIX = "\uE001"
-
-function protectFenced(text: string) {
-  const slots: string[] = []
-  const stash = (match: string) => {
-    const index = slots.length
-    slots.push(match)
-    return `${PLACEHOLDER_PREFIX}${index}${PLACEHOLDER_SUFFIX}`
-  }
-  let out = text
-  out = out.replace(/^(```|~~~)[^\n]*\n[\s\S]*?\n\1[ \t]*$/gm, stash)
-  out = out.replace(/\$\$[\s\S]*?\$\$/g, stash)
-  out = out.replace(/\\\[[\s\S]*?\\\]/g, stash)
-  return { text: out, slots }
-}
-
-function restoreFenced(text: string, slots: string[]) {
-  return text.replace(
-    new RegExp(`${PLACEHOLDER_PREFIX}(\\d+)${PLACEHOLDER_SUFFIX}`, "g"),
-    (_, index) => slots[Number(index)] ?? ""
-  )
-}
 
 export function parseSimpleFrontmatter(source: string): {
   meta: Record<string, string>
@@ -116,52 +96,6 @@ export function parseSimpleFrontmatter(source: string): {
     meta[key] = value
   }
   return { meta, body }
-}
-
-function slugifyHeading(text: string, seen: Map<string, number>) {
-  const base =
-    text
-      .normalize("NFKC")
-      .toLowerCase()
-      .replace(/[[\]()!]/g, "")
-      .replace(/[*_`~]/g, "")
-      .replace(/[^\p{L}\p{N}\u3400-\u9fff]+/gu, "-")
-      .replace(/^-+|-+$/g, "") || "section"
-  const count = seen.get(base) ?? 0
-  seen.set(base, count + 1)
-  return count === 0 ? base : `${base}-${count}`
-}
-
-export function extractBackupHeadings(
-  markdown: string,
-  options: { maxLevel?: number; maxCount?: number } = {}
-): BackupHeading[] {
-  const maxLevel = options.maxLevel ?? 3
-  const maxCount = options.maxCount ?? 200
-  const { text: protectedText, slots } = protectFenced(markdown)
-  const seen = new Map<string, number>()
-  const headings: BackupHeading[] = []
-
-  for (const line of protectedText.split("\n")) {
-    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line)
-    if (!match) continue
-    const level = match[1].length as 1 | 2 | 3 | 4 | 5 | 6
-    if (level > maxLevel || level < 1) continue
-    if (match[2].includes(PLACEHOLDER_PREFIX)) continue
-    const raw = restoreFenced(match[2], slots)
-      .replace(/\s+#+\s*$/, "")
-      .replace(/[*_`]/g, "")
-      .replace(/\s+/g, " ")
-      .trim()
-    if (!raw) continue
-    headings.push({
-      level: level as 1 | 2 | 3,
-      text: raw,
-      slug: slugifyHeading(raw, seen),
-    })
-    if (headings.length >= maxCount) break
-  }
-  return headings
 }
 
 export function countMarkdownImages(markdown: string) {
@@ -253,8 +187,8 @@ function parseBackupFile(
 
   const { meta, body: rawBody } = parseSimpleFrontmatter(source)
   const body = sanitizePreviewBody(rawBody)
-  const headings = extractBackupHeadings(body, { maxLevel: 3, maxCount: 200 })
-  const outline = headings.filter((h) => h.level <= 2)
+  const headings = extractBackupHeadings(body, { maxCount: 200 })
+  const outline = normalizeOutline(headings)
   const imageCount = entry.imageCount ?? countMarkdownImages(body)
   const { markdown: previewMarkdown } = toPreviewMarkdown(body, { note: true })
 
@@ -269,7 +203,7 @@ function parseBackupFile(
     body,
     previewMarkdown,
     imageCount,
-    headingCount: entry.headingCount ?? outline.length,
+    headingCount: outline.length,
     headings,
     outline,
     relativePath: entry.path,

@@ -289,16 +289,17 @@ export function slugifyHeading(text, seen = new Map()) {
 
 /**
  * Extract structured headings from Markdown (skips fenced code / math).
+ * Defaults to all H1–H6 so callers can run adaptive outline normalization.
  * @param {string} markdown
  * @param {{ maxLevel?: number, maxCount?: number }} [options]
- * @returns {Array<{ level: number, text: string, slug: string }>}
+ * @returns {Array<{ level: number, rawLevel: number, text: string, slug: string }>}
  */
 export function extractHeadings(markdown, options = {}) {
-  const maxLevel = options.maxLevel ?? 3
+  const maxLevel = options.maxLevel ?? 6
   const maxCount = options.maxCount ?? 200
   const { text: protectedText, slots } = protectRegions(String(markdown))
   const seen = new Map()
-  /** @type {Array<{ level: number, text: string, slug: string }>} */
+  /** @type {Array<{ level: number, rawLevel: number, text: string, slug: string }>} */
   const headings = []
 
   for (const line of protectedText.split("\n")) {
@@ -317,6 +318,7 @@ export function extractHeadings(markdown, options = {}) {
     if (!raw) continue
     headings.push({
       level,
+      rawLevel: level,
       text: raw,
       slug: slugifyHeading(raw, seen),
     })
@@ -324,6 +326,77 @@ export function extractHeadings(markdown, options = {}) {
   }
 
   return headings
+}
+
+/**
+ * Adaptive relative-depth TOC: map raw H1–H6 onto a 2-level outline.
+ * Mirrors lib/data/backup-outline.ts (keep in sync).
+ * @param {Array<{ level: number, rawLevel?: number, text: string, slug: string }>} headings
+ * @param {{ sparseThreshold?: number }} [options]
+ */
+export function normalizeOutline(headings, options = {}) {
+  const sparseThreshold = options.sparseThreshold ?? 2
+  if (!Array.isArray(headings) || headings.length === 0) return []
+
+  let list = headings.map((h) => ({
+    rawLevel: h.rawLevel ?? h.level,
+    text: h.text,
+    slug: h.slug,
+  }))
+
+  const initialDepths = [...new Set(list.map((h) => h.rawLevel))].sort(
+    (a, b) => a - b
+  )
+  const shallowest = initialDepths[0]
+  const shallowCount = list.filter((h) => h.rawLevel === shallowest).length
+  if (
+    shallowCount === 1 &&
+    list[0]?.rawLevel === shallowest &&
+    list.some((h) => h.rawLevel > shallowest)
+  ) {
+    list = list.slice(1)
+  }
+
+  if (list.length === 0) return []
+
+  const remaining = [...new Set(list.map((h) => h.rawLevel))].sort(
+    (a, b) => a - b
+  )
+
+  let active = remaining.slice(0, Math.min(2, remaining.length))
+  if (remaining.length >= 3) {
+    const inTop2 = list.filter(
+      (h) => h.rawLevel === remaining[0] || h.rawLevel === remaining[1]
+    ).length
+    if (inTop2 <= sparseThreshold) {
+      active = remaining.slice(0, 3)
+    }
+  }
+
+  const chapterDepth = active[0]
+  const subsectionDepths = new Set(active.slice(1))
+
+  if (active.length === 1) {
+    return list
+      .filter((h) => h.rawLevel === chapterDepth)
+      .map((h) => ({
+        level: 1,
+        rawLevel: h.rawLevel,
+        text: h.text,
+        slug: h.slug,
+      }))
+  }
+
+  return list
+    .filter(
+      (h) => h.rawLevel === chapterDepth || subsectionDepths.has(h.rawLevel)
+    )
+    .map((h) => ({
+      level: h.rawLevel === chapterDepth ? 1 : 2,
+      rawLevel: h.rawLevel,
+      text: h.text,
+      slug: h.slug,
+    }))
 }
 
 /**
@@ -515,10 +588,11 @@ export function renormalizeBackupDocument(source) {
 export function backupBodyStats(markdown) {
   const { body } = parseBackupDocument(markdown)
   const source = body || String(markdown)
-  const headings = extractHeadings(source, { maxLevel: 2, maxCount: 500 })
+  const headings = extractHeadings(source, { maxLevel: 6, maxCount: 500 })
+  const outline = normalizeOutline(headings)
   return {
     imageCount: countMarkdownImages(source),
-    headingCount: headings.length,
-    headings,
+    headingCount: outline.length,
+    headings: outline,
   }
 }

@@ -7,6 +7,7 @@ import {
   countFeishuFileImages,
   countMarkdownImages,
   extractHeadings,
+  normalizeOutline,
   normalizeFeishuMarkdown,
   stripAccidentalProseIndent,
   stripFeishuImagesForPreview,
@@ -249,11 +250,31 @@ college: cs
 
 ## 节一
 
+# 章二
+
 ![](https://feishu.cn/file/token1)
 `
     const stats = backupBodyStats(doc)
     assert.equal(stats.imageCount, 1)
-    assert.equal(stats.headingCount, 2)
+    // Adaptive outline keeps both H1 chapters + the H2 subsection.
+    assert.equal(stats.headingCount, 3)
+  })
+
+  it("normalizeOutline maps H3/H4 body after a lone H1 title", () => {
+    const headings = extractHeadings(`# 课名
+
+### 章一
+
+#### 1.1
+`)
+    const outline = normalizeOutline(headings)
+    assert.deepEqual(
+      outline.map((h) => [h.level, h.text]),
+      [
+        [1, "章一"],
+        [2, "1.1"],
+      ]
+    )
   })
 
   it("stripFeishuImagesForPreview drops broken embeds and adds a note", () => {
