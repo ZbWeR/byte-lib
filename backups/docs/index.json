@@ -1,7 +1,7 @@
 {
   "format": "feishu-docs-ai-markdown",
   "pureText": true,
-  "docCount": 3,
+  "docCount": 92,
   "docs": [
     {
       "id": "JFCzwAPUViWH6IkjCywc2VYVnVf",
@@ -30,6 +30,896 @@
       "path": "cs/ARc8w5F5qiSmllk8NqFc2TEGn9d.md",
       "wikiUrl": "https://my.feishu.cn/wiki/ARc8w5F5qiSmllk8NqFc2TEGn9d",
       "objToken": "Qw8Cdn37ro5KeTxwO8EcxTFgnWd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AuYLw6waBihWvLk0olMcvhbRn6q",
+      "title": "机器学习",
+      "collegeSlug": "cs",
+      "path": "cs/AuYLw6waBihWvLk0olMcvhbRn6q.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AuYLw6waBihWvLk0olMcvhbRn6q",
+      "objToken": "F4q2dxMKmoiAfxxwWopcoozln0f",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "C1DawG2VtiEP31kRLKTcaPdKnUd",
+      "title": "计算机网络编程",
+      "collegeSlug": "cs",
+      "path": "cs/C1DawG2VtiEP31kRLKTcaPdKnUd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/C1DawG2VtiEP31kRLKTcaPdKnUd",
+      "objToken": "QBahd7danofZLHxNd3HcXEd6nte",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "EiQ4wmY9fi3rrGks9Bbc9JNOnDe",
+      "title": "分布式并行计算",
+      "collegeSlug": "cs",
+      "path": "cs/EiQ4wmY9fi3rrGks9Bbc9JNOnDe.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/EiQ4wmY9fi3rrGks9Bbc9JNOnDe",
+      "objToken": "Gzo2dgnwFohTH8xeOSBcfvolnps",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "G2hMwrYgqicWMQkA672cMG87nKf",
+      "title": "信息安全数学基础",
+      "collegeSlug": "cs",
+      "path": "cs/G2hMwrYgqicWMQkA672cMG87nKf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/G2hMwrYgqicWMQkA672cMG87nKf",
+      "objToken": "QjCPd45rOofWykxxcr4cbBiSnxc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IgSpwsg8giBPWIk20gzche56n4b",
+      "title": "软件工程（评论待补充）",
+      "collegeSlug": "cs",
+      "path": "cs/IgSpwsg8giBPWIk20gzche56n4b.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IgSpwsg8giBPWIk20gzche56n4b",
+      "objToken": "MT9IdnD1SodHtnx4m58cfQfLnSd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KaeqwWxcHi4Swek7A4kcpQSTn3d",
+      "title": "密码学（暂无评论）（引用文献）",
+      "collegeSlug": "cs",
+      "path": "cs/KaeqwWxcHi4Swek7A4kcpQSTn3d.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KaeqwWxcHi4Swek7A4kcpQSTn3d",
+      "objToken": "OE1odAZCvoOwZQx7yRVc9jwFnoc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KvmEwRuU8ixul0kNQgHcEYgsn96",
+      "title": "计算机网络（评论待补充）",
+      "collegeSlug": "cs",
+      "path": "cs/KvmEwRuU8ixul0kNQgHcEYgsn96.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KvmEwRuU8ixul0kNQgHcEYgsn96",
+      "objToken": "I87jdumJIoRhXExofmScNh4vn7K",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "LWcjw6GehiILJ5ki63GcOFbJnrg",
+      "title": "矩阵分析 | 计算数学基础（评论暂无）",
+      "collegeSlug": "cs",
+      "path": "cs/LWcjw6GehiILJ5ki63GcOFbJnrg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/LWcjw6GehiILJ5ki63GcOFbJnrg",
+      "objToken": "PaE2dSYohoxVFFxeCZuc8F5Jnxf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "M2dFwNNlTieIfvk3JC7cm4HtnDf",
+      "title": "计网安（评论待补充）",
+      "collegeSlug": "cs",
+      "path": "cs/M2dFwNNlTieIfvk3JC7cm4HtnDf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/M2dFwNNlTieIfvk3JC7cm4HtnDf",
+      "objToken": "NGQnd2WiwoyLcRxrCUJcIkc7nec",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "M3KAwBbPriIredkJnWNcFxutn9d",
+      "title": "人工智能",
+      "collegeSlug": "cs",
+      "path": "cs/M3KAwBbPriIredkJnWNcFxutn9d.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/M3KAwBbPriIredkJnWNcFxutn9d",
+      "objToken": "DVk5dACT6owe9LxjUnqc5F9CnPc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "N9UtwP3y7iZba1kSOTuc5Jg8nQd",
+      "title": "信息论",
+      "collegeSlug": "cs",
+      "path": "cs/N9UtwP3y7iZba1kSOTuc5Jg8nQd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/N9UtwP3y7iZba1kSOTuc5Jg8nQd",
+      "objToken": "B1HJdh1NIocTVXxtL4BcZizYnzg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "NLh1wfdR9iWuOpkNe0fc88bonUg",
+      "title": "数据库原理及应用",
+      "collegeSlug": "cs",
+      "path": "cs/NLh1wfdR9iWuOpkNe0fc88bonUg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/NLh1wfdR9iWuOpkNe0fc88bonUg",
+      "objToken": "KE37dAEU4o5zZIxK5MOc0YaenJc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Nlvgw3rvxiufGtktPwmcfckOn4f",
+      "title": "密码学（图灵计划）",
+      "collegeSlug": "cs",
+      "path": "cs/Nlvgw3rvxiufGtktPwmcfckOn4f.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Nlvgw3rvxiufGtktPwmcfckOn4f",
+      "objToken": "RWekd2pTdoXnooxpKuQcMHB8n4h",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "OiDswMYDIiQaSBkQc4WcFs6lnnf",
+      "title": "系统与数据恢复",
+      "collegeSlug": "cs",
+      "path": "cs/OiDswMYDIiQaSBkQc4WcFs6lnnf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/OiDswMYDIiQaSBkQc4WcFs6lnnf",
+      "objToken": "ApYedcBdVoQgVnxwKfAcDnVInQd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "PhaqwXq9Xih3J6kqyNucrvyXn7g",
+      "title": "编译原理",
+      "collegeSlug": "cs",
+      "path": "cs/PhaqwXq9Xih3J6kqyNucrvyXn7g.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/PhaqwXq9Xih3J6kqyNucrvyXn7g",
+      "objToken": "N7LrdCuvroD39XxpMA3c5RMtnzc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "T0GswGSpLihaT1kv5tNc7KMpnKf",
+      "title": "汇编语言与微机接口",
+      "collegeSlug": "cs",
+      "path": "cs/T0GswGSpLihaT1kv5tNc7KMpnKf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/T0GswGSpLihaT1kv5tNc7KMpnKf",
+      "objToken": "ZomKdGkWkoBq7ixTzW6cl7Lcnuc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "TWqqwIepXiOM55kBHkVc76CJn3b",
+      "title": "计算机图形学",
+      "collegeSlug": "cs",
+      "path": "cs/TWqqwIepXiOM55kBHkVc76CJn3b.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/TWqqwIepXiOM55kBHkVc76CJn3b",
+      "objToken": "JdJpdx2cSoIQ4yx6X8IcMjBSnad",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "UkQqwPkOciLjVHklzaJcWryYnic",
+      "title": "计网安补充（25-26年春版本）",
+      "collegeSlug": "cs",
+      "path": "cs/UkQqwPkOciLjVHklzaJcWryYnic.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/UkQqwPkOciLjVHklzaJcWryYnic",
+      "objToken": "XjYqdCHhHo7yyGxOgQfcHyw6nmT",
+      "source": "contribution",
+      "status": "ok"
+    },
+    {
+      "id": "VrvXw1wNIiozsxk620Gck8pmnhg",
+      "title": "离散数学（无评论）",
+      "collegeSlug": "cs",
+      "path": "cs/VrvXw1wNIiozsxk620Gck8pmnhg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/VrvXw1wNIiozsxk620Gck8pmnhg",
+      "objToken": "AymedKzyPorRa2xBZ9lc6SlLngc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "X8Bgwmd4licePJkKQlPcV6B3nnf",
+      "title": "计算机组成原理（评论待补充）",
+      "collegeSlug": "cs",
+      "path": "cs/X8Bgwmd4licePJkKQlPcV6B3nnf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/X8Bgwmd4licePJkKQlPcV6B3nnf",
+      "objToken": "M1T8dq8RVoamHfxiVmlcBnYsnIg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "XfPnwGFGxikcULkYWCbcVBrRn8g",
+      "title": "计算机系统结构",
+      "collegeSlug": "cs",
+      "path": "cs/XfPnwGFGxikcULkYWCbcVBrRn8g.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/XfPnwGFGxikcULkYWCbcVBrRn8g",
+      "objToken": "WEeDdDMmvoE9IGx2TAAcFzBinyd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "XSXqwR324iLn38kWApicRYgonGb",
+      "title": "数据结构与算法",
+      "collegeSlug": "cs",
+      "path": "cs/XSXqwR324iLn38kWApicRYgonGb.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/XSXqwR324iLn38kWApicRYgonGb",
+      "objToken": "LfEsd7PWzoxkjJx3gUdcJyt2nQe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ZxWgw3ZlzizWsRkc3n5cFrvrnxg",
+      "title": "网络与信息系统安全综合设计实验",
+      "collegeSlug": "cs",
+      "path": "cs/ZxWgw3ZlzizWsRkc3n5cFrvrnxg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ZxWgw3ZlzizWsRkc3n5cFrvrnxg",
+      "objToken": "D3tCdrwUvopsJaxDnWGc75MOnPO",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AK35wHnLxiHAhukHAgGcQMsFnNg",
+      "title": "近代史丨2023",
+      "collegeSlug": "general",
+      "path": "general/AK35wHnLxiHAhukHAgGcQMsFnNg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AK35wHnLxiHAhukHAgGcQMsFnNg",
+      "objToken": "DowPdg9Yio75t3xoIvVcJOk6nug",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AvegwG453ik0AUkph1hcjz2Gnog",
+      "title": "毛概丨2024",
+      "collegeSlug": "general",
+      "path": "general/AvegwG453ik0AUkph1hcjz2Gnog.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AvegwG453ik0AUkph1hcjz2Gnog",
+      "objToken": "N3rddIxMUoEE4qx64Stc5izEnMg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KjX8wMtQLimXX7kwVo9crZaWnUh",
+      "title": "军事理论挖空版2025-25.1.14修订",
+      "collegeSlug": "general",
+      "path": "general/KjX8wMtQLimXX7kwVo9crZaWnUh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KjX8wMtQLimXX7kwVo9crZaWnUh",
+      "objToken": "MjyednbWNopjrkx89MicZd4inIe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KnBRwTzS0iFFudkh2E3cktMNnQc",
+      "title": "毛概2026-26.1.6修订",
+      "collegeSlug": "general",
+      "path": "general/KnBRwTzS0iFFudkh2E3cktMNnQc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KnBRwTzS0iFFudkh2E3cktMNnQc",
+      "objToken": "QGSBdqOBGo0Z6jxS0PCc2dzin2f",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KZ3pwmhBZi0sl3krardcZ9hNnyg",
+      "title": "微积分",
+      "collegeSlug": "general",
+      "path": "general/KZ3pwmhBZi0sl3krardcZ9hNnyg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KZ3pwmhBZi0sl3krardcZ9hNnyg",
+      "objToken": "HdOvdQtlboSw73x5a2BclwqonTf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "NCZgweWZYiCvTdkkWQUcD5AEnGc",
+      "title": "思政丨2023",
+      "collegeSlug": "general",
+      "path": "general/NCZgweWZYiCvTdkkWQUcD5AEnGc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/NCZgweWZYiCvTdkkWQUcD5AEnGc",
+      "objToken": "F25Dd0relo6kYhxpzsbcoDsinng",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "OfV2wp0O8iVCQDkPQ29c2ULin5l",
+      "title": "马克思主义基本原理丨2024",
+      "collegeSlug": "general",
+      "path": "general/OfV2wp0O8iVCQDkPQ29c2ULin5l.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/OfV2wp0O8iVCQDkPQ29c2ULin5l",
+      "objToken": "He6RdK0RloP2GmxWfIhczqFqnVg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Uu89wZG1iiwXYakcMG2ci7Lwnzf",
+      "title": "毛概丨2023",
+      "collegeSlug": "general",
+      "path": "general/Uu89wZG1iiwXYakcMG2ci7Lwnzf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Uu89wZG1iiwXYakcMG2ci7Lwnzf",
+      "objToken": "ZkDdd1bl8olERhx4D8gcN26Snig",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "YbZpwj7GAiZmg2k8jfbczkrmnPg",
+      "title": "习思想2025-12修订",
+      "collegeSlug": "general",
+      "path": "general/YbZpwj7GAiZmg2k8jfbczkrmnPg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/YbZpwj7GAiZmg2k8jfbczkrmnPg",
+      "objToken": "KF0zd6cOtoy6x1xUjHmcopMvnxx",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "GQ15wREZ7i1xJ3kHVBncZ8JLnRe",
+      "title": "EPMF",
+      "collegeSlug": "glasgow",
+      "path": "glasgow/GQ15wREZ7i1xJ3kHVBncZ8JLnRe.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/GQ15wREZ7i1xJ3kHVBncZ8JLnRe",
+      "objToken": "TK9ddBLBeooj09xEyoCcNSS5nQd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Kp8cwMQptimePukp6SkcWosQnnf",
+      "title": "Micro and Nano Tech",
+      "collegeSlug": "glasgow",
+      "path": "glasgow/Kp8cwMQptimePukp6SkcWosQnnf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Kp8cwMQptimePukp6SkcWosQnnf",
+      "objToken": "KUh7dadm0oaD0px1v4WcZzRhnad",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "MxNWwc2uYiXHYqkzaYqcgATbnAd",
+      "title": "tutorial_UESTC3036",
+      "collegeSlug": "glasgow",
+      "path": "glasgow/MxNWwc2uYiXHYqkzaYqcgATbnAd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/MxNWwc2uYiXHYqkzaYqcgATbnAd",
+      "objToken": "RYgjdZeetoCpAgxp2rCc91DWnYe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "WUrew13NciLSwMkzsnWcMGdNnxh",
+      "title": "ME Packaging Technology",
+      "collegeSlug": "glasgow",
+      "path": "glasgow/WUrew13NciLSwMkzsnWcMGdNnxh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/WUrew13NciLSwMkzsnWcMGdNnxh",
+      "objToken": "Qbb4dfhrUocwi3x1EoYcmRd4nIc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "FGqswibCNir55ZkLz6QcGxZIndg",
+      "title": "人工智能基础",
+      "collegeSlug": "infocomm",
+      "path": "infocomm/FGqswibCNir55ZkLz6QcGxZIndg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/FGqswibCNir55ZkLz6QcGxZIndg",
+      "objToken": "LIO3dftPGoI1JDxLUrEcm2nDnue",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AEWKwBw4EiN1QgkXd4AcCq1qneh",
+      "title": "细胞生物学",
+      "collegeSlug": "life",
+      "path": "life/AEWKwBw4EiN1QgkXd4AcCq1qneh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AEWKwBw4EiN1QgkXd4AcCq1qneh",
+      "objToken": "PqrPd0ErOoqvkQxDDi3cMxbhnwc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "NVfUwJ0VgiBOmvkGWmnc8HDjn0f",
+      "title": "生物信息学",
+      "collegeSlug": "life",
+      "path": "life/NVfUwJ0VgiBOmvkGWmnc8HDjn0f.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/NVfUwJ0VgiBOmvkGWmnc8HDjn0f",
+      "objToken": "XtGOdF6dzoeJoGxFEVZcbUeAnwe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "TKmBw9OINiiRCDkZZOXcFVUAnad",
+      "title": "分子生物学",
+      "collegeSlug": "life",
+      "path": "life/TKmBw9OINiiRCDkZZOXcFVUAnad.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/TKmBw9OINiiRCDkZZOXcFVUAnad",
+      "objToken": "Q9EIdXFNhoCYW9xGpbvczj0fnrh",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ABxswVEYiiszn3keF1acy3ArnAe",
+      "title": "管理学纲要",
+      "collegeSlug": "management",
+      "path": "management/ABxswVEYiiszn3keF1acy3ArnAe.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ABxswVEYiiszn3keF1acy3ArnAe",
+      "objToken": "MywWdOMF7osvQIxV5UZcBaDonG0",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "BDkHwxfzmisVlRkzk84chmxDnTf",
+      "title": "管理学原理|2024",
+      "collegeSlug": "management",
+      "path": "management/BDkHwxfzmisVlRkzk84chmxDnTf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/BDkHwxfzmisVlRkzk84chmxDnTf",
+      "objToken": "FWzKd12qko7ua8xTgL7cM9hfnHe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "C3FIwNunIiN5hbklw1ncm9WVnRh",
+      "title": "神经病学",
+      "collegeSlug": "medicine",
+      "path": "medicine/C3FIwNunIiN5hbklw1ncm9WVnRh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/C3FIwNunIiN5hbklw1ncm9WVnRh",
+      "objToken": "LbASd6ZhboiZwAxUTsuc3JBjnlh",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "CqV1wRXWkiQehikA30cc8EKXnHh",
+      "title": "有机化学",
+      "collegeSlug": "medicine",
+      "path": "medicine/CqV1wRXWkiQehikA30cc8EKXnHh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/CqV1wRXWkiQehikA30cc8EKXnHh",
+      "objToken": "RgfkdnRlhoCILZxiDFKcxICInbb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "DbiBwrs2BibzOMkwsGEcL4kOnfe",
+      "title": "病理生理学",
+      "collegeSlug": "medicine",
+      "path": "medicine/DbiBwrs2BibzOMkwsGEcL4kOnfe.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/DbiBwrs2BibzOMkwsGEcL4kOnfe",
+      "objToken": "Uu29dbPhqovOPLxNZG0cwGZ7n5g",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Eqwtw5fHJiX1g6kUw52cOzEInwd",
+      "title": "皮肤性病学",
+      "collegeSlug": "medicine",
+      "path": "medicine/Eqwtw5fHJiX1g6kUw52cOzEInwd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Eqwtw5fHJiX1g6kUw52cOzEInwd",
+      "objToken": "K1FxdXdxEoTiIrxXrE2cVZYtn6d",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "FhpOwka1GiB8n5kpZ06cPRU2nUW",
+      "title": "人体解剖学",
+      "collegeSlug": "medicine",
+      "path": "medicine/FhpOwka1GiB8n5kpZ06cPRU2nUW.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/FhpOwka1GiB8n5kpZ06cPRU2nUW",
+      "objToken": "W21edz6gGovGHwxITGYcvZLinvb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "FOLowuZRKiwnmUkQxe1cCIYBn3e",
+      "title": "精神病学",
+      "collegeSlug": "medicine",
+      "path": "medicine/FOLowuZRKiwnmUkQxe1cCIYBn3e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/FOLowuZRKiwnmUkQxe1cCIYBn3e",
+      "objToken": "WYh1dZwWNoKeGwx4M4ccXanMn4d",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "GnKFwWFOFilWGKk60WpcklTEn4c",
+      "title": "预防医学",
+      "collegeSlug": "medicine",
+      "path": "medicine/GnKFwWFOFilWGKk60WpcklTEn4c.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/GnKFwWFOFilWGKk60WpcklTEn4c",
+      "objToken": "GscVdRs24ol9vtx2UrGcuxV7nFd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IdF9wlYmMi0j9UkZ74IcfVMMnrb",
+      "title": "内科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/IdF9wlYmMi0j9UkZ74IcfVMMnrb.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IdF9wlYmMi0j9UkZ74IcfVMMnrb",
+      "objToken": "Z3dsdYVR4okUErxzPnGcvANTnAf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IhW4wCqHaiA4GHkJV4ccfmQ7nkc",
+      "title": "口腔科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/IhW4wCqHaiA4GHkJV4ccfmQ7nkc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IhW4wCqHaiA4GHkJV4ccfmQ7nkc",
+      "objToken": "Fa91d6u0VoMUlMx6MlEcQGsynuc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IQCHwCzlUi2eiokqVNGcttHqnvb",
+      "title": "全科医学概论",
+      "collegeSlug": "medicine",
+      "path": "medicine/IQCHwCzlUi2eiokqVNGcttHqnvb.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IQCHwCzlUi2eiokqVNGcttHqnvb",
+      "objToken": "R5gTdDkGrogsASxz5sbcQ4apnRe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IyCqwmXqJiZQNekY3BlccBNvnRb",
+      "title": "外科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/IyCqwmXqJiZQNekY3BlccBNvnRb.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IyCqwmXqJiZQNekY3BlccBNvnRb",
+      "objToken": "TkFUdZ6luoMozPx79mTcLSMYnJl",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "K37zwOtyMiX4KYkvwbfcCC1Mn3e",
+      "title": "病原生物学",
+      "collegeSlug": "medicine",
+      "path": "medicine/K37zwOtyMiX4KYkvwbfcCC1Mn3e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/K37zwOtyMiX4KYkvwbfcCC1Mn3e",
+      "objToken": "AY3RdfsRJo2iNFxDIaVcYdZXnzg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KdArwQn9BiYkpdk4B8ZcOYymn9F",
+      "title": "耳鼻咽喉头颈外科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/KdArwQn9BiYkpdk4B8ZcOYymn9F.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KdArwQn9BiYkpdk4B8ZcOYymn9F",
+      "objToken": "XZo8d6Y59oASKExy2jNcUkF7n5f",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KvpewS82HitTaBkA2pBcdDoqngc",
+      "title": "儿科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/KvpewS82HitTaBkA2pBcdDoqngc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KvpewS82HitTaBkA2pBcdDoqngc",
+      "objToken": "PbIcdIYm5ozkbQxWAH9col2QnHd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "LLpuwaNw6iFgOIkiYFFcb8LWn5e",
+      "title": "机能学实验",
+      "collegeSlug": "medicine",
+      "path": "medicine/LLpuwaNw6iFgOIkiYFFcb8LWn5e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/LLpuwaNw6iFgOIkiYFFcb8LWn5e",
+      "objToken": "XbuGdIXmroP0H1x9rG8cHZbxn8v",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "LSB4wW066iFq2Lk2WM8cfmERn8b",
+      "title": "外科学总论",
+      "collegeSlug": "medicine",
+      "path": "medicine/LSB4wW066iFq2Lk2WM8cfmERn8b.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/LSB4wW066iFq2Lk2WM8cfmERn8b",
+      "objToken": "P4wjdrKHTo7aVQxOlzHcpFXZnkb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "M6PwwcvW1iVb44kxDIcc0KWnnfh",
+      "title": "医用高等数学",
+      "collegeSlug": "medicine",
+      "path": "medicine/M6PwwcvW1iVb44kxDIcc0KWnnfh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/M6PwwcvW1iVb44kxDIcc0KWnnfh",
+      "objToken": "WSXodMoNmoQvJux3YuhcAHuXnPd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "MNmtwa2RRiJGtakl1MKcg1PbnK6",
+      "title": "诊断学",
+      "collegeSlug": "medicine",
+      "path": "medicine/MNmtwa2RRiJGtakl1MKcg1PbnK6.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/MNmtwa2RRiJGtakl1MKcg1PbnK6",
+      "objToken": "MU5FdoQ44ogOkmxe9sOca4wqn9d",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Oa5DwrS4QiLR8nko0iGcdhsNn6d",
+      "title": "医学免疫学",
+      "collegeSlug": "medicine",
+      "path": "medicine/Oa5DwrS4QiLR8nko0iGcdhsNn6d.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Oa5DwrS4QiLR8nko0iGcdhsNn6d",
+      "objToken": "WE5ldTX1uoi5NKxSq8NcLNz4nE8",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "P1zBwSustitBX9k7SYscnKi9nx3",
+      "title": "舒缓医学",
+      "collegeSlug": "medicine",
+      "path": "medicine/P1zBwSustitBX9k7SYscnKi9nx3.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/P1zBwSustitBX9k7SYscnKi9nx3",
+      "objToken": "JGotd7M70o35ItxkVU5cLF8Jnqg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Q6CFw0R8iirqeUkwedScG1NmnOd",
+      "title": "药理学",
+      "collegeSlug": "medicine",
+      "path": "medicine/Q6CFw0R8iirqeUkwedScG1NmnOd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Q6CFw0R8iirqeUkwedScG1NmnOd",
+      "objToken": "GSJcdWsTjoUa2bxcUv1cr6Qfnuc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "QkaMwdyGwiVvdNkFIRPcAGF1nBb",
+      "title": "中医学",
+      "collegeSlug": "medicine",
+      "path": "medicine/QkaMwdyGwiVvdNkFIRPcAGF1nBb.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/QkaMwdyGwiVvdNkFIRPcAGF1nBb",
+      "objToken": "Zr5KdkbZUoC5vRxgRjjcoDs3nRg",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "QrMPwlW7fiKHTakjrRNcrNqKnWf",
+      "title": "医学影像学",
+      "collegeSlug": "medicine",
+      "path": "medicine/QrMPwlW7fiKHTakjrRNcrNqKnWf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/QrMPwlW7fiKHTakjrRNcrNqKnWf",
+      "objToken": "Hun2dKXYnoDLD0x5GBrc2rynnmL",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "SndhwRc19ixdU4kUCSIchYF7nYg",
+      "title": "眼科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/SndhwRc19ixdU4kUCSIchYF7nYg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/SndhwRc19ixdU4kUCSIchYF7nYg",
+      "objToken": "PxQddtf1xoQ670xViCZcwbjpnnf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "SsljwhvvMiSPq3kmg5jceRMgnid",
+      "title": "妇产科学",
+      "collegeSlug": "medicine",
+      "path": "medicine/SsljwhvvMiSPq3kmg5jceRMgnid.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/SsljwhvvMiSPq3kmg5jceRMgnid",
+      "objToken": "Kwxtdjz8UonBBSxB4oCcz2qDnXb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "SWl5wBVE9i920GkEaYJchblZnmd",
+      "title": "病理学",
+      "collegeSlug": "medicine",
+      "path": "medicine/SWl5wBVE9i920GkEaYJchblZnmd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/SWl5wBVE9i920GkEaYJchblZnmd",
+      "objToken": "YETid8zp5oCJ4ax4w35cYVlXnYb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ThZVwSweUiXKkJksSAmcOV8Tnae",
+      "title": "流行病学",
+      "collegeSlug": "medicine",
+      "path": "medicine/ThZVwSweUiXKkJksSAmcOV8Tnae.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ThZVwSweUiXKkJksSAmcOV8Tnae",
+      "objToken": "OODTdKxpQoSFSYxk1ercuXKwnnh",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "TjqVw4deaiCeGCkfkFPcPskXnn5",
+      "title": "医学遗传学",
+      "collegeSlug": "medicine",
+      "path": "medicine/TjqVw4deaiCeGCkfkFPcPskXnn5.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/TjqVw4deaiCeGCkfkFPcPskXnn5",
+      "objToken": "HcgqdxxIvoCYGdxoeDtcRW88nng",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Tz7DwNCW4i6PhYki6ArcHiQQnNf",
+      "title": "组织学与胚胎学",
+      "collegeSlug": "medicine",
+      "path": "medicine/Tz7DwNCW4i6PhYki6ArcHiQQnNf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Tz7DwNCW4i6PhYki6ArcHiQQnNf",
+      "objToken": "LuQhdPoluogGEXxNe6IcqPDhnOf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "VBGXwR1O1iP0eRkE2O4cI4upn1c",
+      "title": "生物化学与分子生物学",
+      "collegeSlug": "medicine",
+      "path": "medicine/VBGXwR1O1iP0eRkE2O4cI4upn1c.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/VBGXwR1O1iP0eRkE2O4cI4upn1c",
+      "objToken": "XflOdkUQEoWYMTxaR6rcGMDZncc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "VM6Hw5Desi93tnkptSpcg54fn7e",
+      "title": "传染病学",
+      "collegeSlug": "medicine",
+      "path": "medicine/VM6Hw5Desi93tnkptSpcg54fn7e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/VM6Hw5Desi93tnkptSpcg54fn7e",
+      "objToken": "L6w3dzTpKomZZIx7AKhc4mRMnch",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "X7qqwiRUkiiHOHkWJSDcsz3nnab",
+      "title": "急诊与灾难医学",
+      "collegeSlug": "medicine",
+      "path": "medicine/X7qqwiRUkiiHOHkWJSDcsz3nnab.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/X7qqwiRUkiiHOHkWJSDcsz3nnab",
+      "objToken": "O6rmdu30OoLMsKxCji4cA2bFnSe",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "XTJCwHM0si5jRzkaPnpc9PGJnqe",
+      "title": "医学英语",
+      "collegeSlug": "medicine",
+      "path": "medicine/XTJCwHM0si5jRzkaPnpc9PGJnqe.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/XTJCwHM0si5jRzkaPnpc9PGJnqe",
+      "objToken": "IxCbdlScWon4WqxHV8UcnqZHnpb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ZhETwAATNi90MMkE3KccQKRlnlc",
+      "title": "核医学",
+      "collegeSlug": "medicine",
+      "path": "medicine/ZhETwAATNi90MMkE3KccQKRlnlc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ZhETwAATNi90MMkE3KccQKRlnlc",
+      "objToken": "H82TdGqibomGzHxTg35ciQM1n0e",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "AbnFwEnnAioqRBk3sDSc1NCAnld",
+      "title": "集成电路工艺-24.11.13修订",
+      "collegeSlug": "microelectronics",
+      "path": "microelectronics/AbnFwEnnAioqRBk3sDSc1NCAnld.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/AbnFwEnnAioqRBk3sDSc1NCAnld",
+      "objToken": "GqcodvaGQotWOExZpohcsvoynKd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "JZnowQAFSi8KrEkqzbccUxatnBc",
+      "title": "Matlab客户端急救",
+      "collegeSlug": "microelectronics",
+      "path": "microelectronics/JZnowQAFSi8KrEkqzbccUxatnBc.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/JZnowQAFSi8KrEkqzbccUxatnBc",
+      "objToken": "FeiVdRcmkobVJzx91Fyc18fLnec",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "BGIewKI4vi5DERkDl47cxSX2nRd",
+      "title": "电磁场与波B",
+      "collegeSlug": "optoelectronics",
+      "path": "optoelectronics/BGIewKI4vi5DERkDl47cxSX2nRd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/BGIewKI4vi5DERkDl47cxSX2nRd",
+      "objToken": "HSpOdPcEgo6jZjx5auqcsGNpnwc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "JzcYwzbQcix9nKkH4HCcHOHKn7e",
+      "title": "量子力学生存指南",
+      "collegeSlug": "optoelectronics",
+      "path": "optoelectronics/JzcYwzbQcix9nKkH4HCcHOHKn7e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/JzcYwzbQcix9nKkH4HCcHOHKn7e",
+      "objToken": "SnRudKTudovX8exDX6TcpjZVnmc",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "Da0YwFUOribPFzkmKo4cUJ86nYf",
+      "title": "大学生就业实战指南",
+      "collegeSlug": "others",
+      "path": "others/Da0YwFUOribPFzkmKo4cUJ86nYf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/Da0YwFUOribPFzkmKo4cUJ86nYf",
+      "objToken": "UvIlduW1Co8Z7nxEMcqclzANn4e",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ErCUwNZ7OiAqT1kZHtJcXZmvnke",
+      "title": "关于大一转专业2024版本",
+      "collegeSlug": "others",
+      "path": "others/ErCUwNZ7OiAqT1kZHtJcXZmvnke.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ErCUwNZ7OiAqT1kZHtJcXZmvnke",
+      "objToken": "C6jxdivKZoAVQJx3TxFc5rTunUb",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "OUyPwdslyi75Abk80kFcBJ6knFg",
+      "title": "关于大一转专业",
+      "collegeSlug": "others",
+      "path": "others/OUyPwdslyi75Abk80kFcBJ6knFg.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/OUyPwdslyi75Abk80kFcBJ6knFg",
+      "objToken": "GpJEdT09xoloaLxcsT6csguFnmf",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "FTGOw6j7yi1OY4kxHYncyU1hnhR",
+      "title": "图形与动画Ⅰ&Ⅱ| 2025",
+      "collegeSlug": "software",
+      "path": "software/FTGOw6j7yi1OY4kxHYncyU1hnhR.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/FTGOw6j7yi1OY4kxHYncyU1hnhR",
+      "objToken": "JqhZd5SDcoXMUdxaoEwcYHlDnHd",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "IMy2wTDv5iWyN0k3sDsc8jL2n3e",
+      "title": "数字图像处理丨2024&2025",
+      "collegeSlug": "software",
+      "path": "software/IMy2wTDv5iWyN0k3sDsc8jL2n3e.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/IMy2wTDv5iWyN0k3sDsc8jL2n3e",
+      "objToken": "PNsFdW3Kcox2HmxvSKec5HJhnmh",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KXE8wO3m0igJgqkRhPlcQagunoT",
+      "title": "现代密码学丨2024",
+      "collegeSlug": "software",
+      "path": "software/KXE8wO3m0igJgqkRhPlcQagunoT.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KXE8wO3m0igJgqkRhPlcQagunoT",
+      "objToken": "MxF2dai81ozsIXx9kLFc7m5nnmS",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "KZ4ZwMPLri37RmkAbT2cfHxcnhh",
+      "title": "计算机网络 | 2025",
+      "collegeSlug": "software",
+      "path": "software/KZ4ZwMPLri37RmkAbT2cfHxcnhh.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/KZ4ZwMPLri37RmkAbT2cfHxcnhh",
+      "objToken": "LXvNdQZYQofH3gxmjCDcxpcan0b",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "ORP1wIKn1iheWfkBHXscwdVunQd",
+      "title": "数据库丨2025",
+      "collegeSlug": "software",
+      "path": "software/ORP1wIKn1iheWfkBHXscwdVunQd.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/ORP1wIKn1iheWfkBHXscwdVunQd",
+      "objToken": "LqeZdLLO5oQFk2x0j7scn8BfnVM",
+      "source": "catalog",
+      "status": "ok"
+    },
+    {
+      "id": "S6NOwb9I9iVf0jkr3yMcgGfMnlf",
+      "title": "操作系统丨2025",
+      "collegeSlug": "software",
+      "path": "software/S6NOwb9I9iVf0jkr3yMcgGfMnlf.md",
+      "wikiUrl": "https://my.feishu.cn/wiki/S6NOwb9I9iVf0jkr3yMcgGfMnlf",
+      "objToken": "A57xdFWgYohhSvxcvG8cUXn2nPe",
       "source": "catalog",
       "status": "ok"
     }
