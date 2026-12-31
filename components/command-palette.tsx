@@ -9,7 +9,7 @@ import {
   Search02Icon,
 } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 
 import {
   Command,
@@ -26,24 +26,84 @@ import { categoryIcon } from "@/lib/category-icons"
 import { SHOW_GLOSSARY } from "@/lib/features"
 import {
   categoryPath,
+  docPath,
   FRIENDS_PATH,
   glossaryPath,
   HOME_PATH,
 } from "@/lib/paths"
 import { filterSearch } from "@/lib/search"
+import {
+  getSearchIndexSnapshot,
+  loadSearchIndex,
+  searchFulltext,
+  subscribeSearchIndex,
+  type FulltextHit,
+} from "@/lib/search-fulltext"
+import { cn } from "@/lib/utils"
 
-const SUGGESTIONS = ["操作系统", "计网", "医学院"] as const
+const SUGGESTIONS = ["三次握手", "死锁", "操作系统"] as const
 
 type CommandPaletteProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
+function matchKindLabel(kind: FulltextHit["kind"] | undefined) {
+  switch (kind) {
+    case "title":
+      return "课名"
+    case "heading":
+      return "章节"
+    case "desc":
+      return "简介"
+    case "body":
+      return "知识点"
+    default:
+      return null
+  }
+}
+
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [query, setQuery] = useState("")
+  const indexState = useSyncExternalStore(
+    subscribeSearchIndex,
+    getSearchIndexSnapshot,
+    getSearchIndexSnapshot
+  )
   const navigate = useNavigate()
 
-  const results = useMemo(() => filterSearch(query), [query])
+  // Prefetch the static full-text index as soon as ⌘K opens (or the user types).
+  useEffect(() => {
+    if (!open && !query.trim()) return
+    if (indexState.status === "ready" || indexState.status === "loading") return
+    void loadSearchIndex()
+  }, [open, query, indexState.status])
+
+  const fulltextHits = useMemo(() => {
+    if (!indexState.index || !query.trim()) return null
+    return searchFulltext(indexState.index, query, {
+      limit: 32,
+      maxSections: 2,
+    })
+  }, [indexState.index, query])
+
+  const results = useMemo(() => {
+    if (fulltextHits) {
+      return filterSearch(query, {
+        fulltextHits: fulltextHits.map((hit) => ({
+          id: hit.id,
+          matchKind: hit.kind,
+          matchedSection: hit.matchedSection,
+          snippet: hit.snippet,
+          snippetHtml: hit.snippetHtml,
+          score: hit.score,
+        })),
+      })
+    }
+    // Catalog title/description fallback while the index loads or if it fails.
+    return filterSearch(query)
+  }, [fulltextHits, query])
+
   const total =
     results.docs.length +
     results.categories.length +
@@ -55,6 +115,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     setQuery("")
   }
 
+  const placeholder = SHOW_GLOSSARY
+    ? "搜索课程、章节、知识点或概念…"
+    : "搜索课程、章节或知识点…"
+
   return (
     <CommandDialog
       open={open}
@@ -65,14 +129,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         }
       }}
       title="搜索"
-      description={SHOW_GLOSSARY ? "搜索文档、学院或概念" : "搜索文档或学院"}
+      description="搜索课程标题、章节大纲与正文知识点"
       className="sm:max-w-xl"
     >
       <Command shouldFilter={false} className="rounded-3xl bg-transparent">
         <CommandInput
-          placeholder={
-            SHOW_GLOSSARY ? "搜索文档、学院或概念…" : "搜索课名或学院…"
-          }
+          placeholder={placeholder}
           value={query}
           onValueChange={setQuery}
         />
@@ -85,7 +147,9 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 className="size-6 text-muted-foreground/60"
               />
               <p className="text-sm text-muted-foreground">
-                没有找到「{query}」相关的内容
+                {query.trim()
+                  ? `没有找到「${query}」相关的内容`
+                  : "输入课名、章节或知识点开始搜索"}
               </p>
               <p className="text-xs text-muted-foreground/80">
                 试试搜索：
@@ -107,28 +171,64 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
 
           {results.docs.length > 0 ? (
             <CommandGroup heading="文档">
-              {results.docs.map((item) => (
-                <CommandItem
-                  key={item.id}
-                  value={`doc:${item.id}`}
-                  onSelect={() => {
-                    window.open(item.link.url, "_blank", "noopener,noreferrer")
-                    close()
-                  }}
-                >
-                  <HugeiconsIcon
-                    icon={File01Icon}
-                    strokeWidth={2}
-                    className="size-4 shrink-0"
-                  />
-                  <span className="min-w-0 flex-1 truncate">
-                    {item.link.displayTitle ?? item.link.title}
-                  </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">
-                    {item.link.collegeName}
-                  </span>
-                </CommandItem>
-              ))}
+              {results.docs.map((item) => {
+                const title = item.link.displayTitle ?? item.link.title
+                const kindLabel = matchKindLabel(item.fulltext?.matchKind)
+                const section = item.fulltext?.matchedSection?.trim()
+                const snippetHtml = item.fulltext?.snippetHtml
+                const showSnippet =
+                  Boolean(snippetHtml) &&
+                  item.fulltext?.matchKind !== "title" &&
+                  (item.fulltext?.snippet.trim() ?? "") !== title.trim()
+
+                return (
+                  <CommandItem
+                    key={item.id}
+                    value={`doc:${item.id}`}
+                    onSelect={() => {
+                      navigate(docPath(item.id))
+                      close()
+                    }}
+                    className="items-start py-2"
+                  >
+                    <HugeiconsIcon
+                      icon={File01Icon}
+                      strokeWidth={2}
+                      className="mt-0.5 size-4 shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex min-w-0 items-baseline gap-2">
+                        <span className="min-w-0 flex-1 truncate font-medium">
+                          {title}
+                        </span>
+                        <span className="shrink-0 text-xs text-muted-foreground">
+                          {item.link.collegeName}
+                        </span>
+                      </div>
+                      {kindLabel || section ? (
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                          {kindLabel ? (
+                            <span className="font-heading font-semibold text-sticker-pink">
+                              {kindLabel}
+                            </span>
+                          ) : null}
+                          {kindLabel && section ? " · " : null}
+                          {section ? <span>{section}</span> : null}
+                        </p>
+                      ) : null}
+                      {showSnippet ? (
+                        <p
+                          className={cn(
+                            "mt-1 line-clamp-2 text-xs leading-relaxed text-foreground/80",
+                            "[&_mark]:rounded-sm [&_mark]:bg-sticker-pink/25 [&_mark]:px-0.5 [&_mark]:text-foreground [&_mark]:not-italic"
+                          )}
+                          dangerouslySetInnerHTML={{ __html: snippetHtml! }}
+                        />
+                      ) : null}
+                    </div>
+                  </CommandItem>
+                )
+              })}
             </CommandGroup>
           ) : null}
 
@@ -230,7 +330,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           <span className="flex items-center gap-1">
             <Kbd>esc</Kbd> 关闭
           </span>
-          <span className="ml-auto font-mono tabular-nums">{total} 条结果</span>
+          <span className="ml-auto flex items-center gap-2 font-mono tabular-nums">
+            {indexState.status === "loading" ? (
+              <span className="text-muted-foreground/70">索引加载中</span>
+            ) : null}
+            {total} 条结果
+          </span>
         </div>
       </Command>
     </CommandDialog>
