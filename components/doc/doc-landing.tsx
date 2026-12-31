@@ -3,6 +3,7 @@ import { ArrowLeft01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { DocMeta } from "@/components/doc-meta"
+import { DocFeedbackBar } from "@/components/doc/doc-feedback-bar"
 import { DocToc } from "@/components/doc/doc-toc"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
@@ -126,6 +127,12 @@ export function DocLanding({ model }: DocLandingProps) {
           ) : null}
         </section>
       ) : null}
+
+      <DocFeedbackBar
+        docName={title}
+        college={category?.name ?? link.collegeName ?? link.categorySlug}
+        feishuUrl={link.url}
+      />
     </article>
   )
 }

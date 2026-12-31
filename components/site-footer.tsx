@@ -1,6 +1,7 @@
 "use client"
 
 import { useAboutDialog } from "@/components/about-dialog"
+import { ContributeCta } from "@/components/contribute-cta"
 import {
   Tooltip,
   TooltipContent,
@@ -24,7 +25,8 @@ export function SiteFooter({ overlay = false }: SiteFooterProps) {
           : "mt-auto"
       )}
     >
-      <div className="pointer-events-auto inline-flex items-center gap-3">
+      <div className="pointer-events-auto mx-auto flex max-w-3xl flex-col items-center gap-2">
+        <ContributeCta compact />
         <Tooltip>
           <TooltipTrigger
             delay={200}
