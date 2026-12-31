@@ -81,11 +81,7 @@ export function DocLanding({ model }: DocLandingProps) {
           <p className="text-sm text-muted-foreground">
             含 {imageCount} 张配图/公式截图，站内预览已省略
           </p>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            正文在飞书；本页提供考点大纲与纯文本备份入口
-          </p>
-        )}
+        ) : null}
       </div>
 
       {hasOutline && backup ? (

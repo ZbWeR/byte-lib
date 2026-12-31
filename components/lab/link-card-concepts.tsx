@@ -15,8 +15,8 @@ export const LINK_CARD_CONCEPTS: CardVariant[] = [
     name: "文档卡",
     layout: "grid",
     summary:
-      "纯白底。最多两行标题，下面三行文档简介；外链箭头悬停时以贴纸粉出现；左下是字数、阅读量和点赞，右下是相对更新时间。",
-    note: "不再展示标签或学院色。",
+      "纯白底。整卡可点进 /d 着陆页，悬停任意处标题变粉；右上外链箭头 z-10 直达飞书并有即时 tooltip；左下字数/阅读/点赞，右下相对更新时间。",
+    note: "不再展示标签、「考点导览」或学院色。",
     Card: ConceptCurrent,
   },
 ]
