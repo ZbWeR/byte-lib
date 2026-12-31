@@ -2,139 +2,112 @@
 
 <img src="public/iuestc-byte-lib.png" alt="UESTC Byte Lib" width="440" />
 
-### 成电人的电子图书馆
-
-期末周要找的不是教材，是学长学姐已经整理过的那份复习提纲。
+**电子科技大学开源课程复习知识库门户 — 基于飞书知识空间与 Next.js 构建的静态检索站**
 
 **[www.iuestc.com](https://www.iuestc.com/)**
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 
 </div>
 
 ---
 
-## 这是什么
+## 项目简介
 
-UESTC Byte Lib 是一个由同学自己维护的期末复习文档库。
+UESTC Byte Lib 将协作编辑与公开检索解耦：正文与修订留在 [飞书知识空间](https://my.feishu.cn/wiki/AatBwiDa7ig7RJkzdlocLm1cnTh)，本仓库提供部署于 Vercel 的静态门户，负责学院导航、文档着陆页、构建期全文索引与 SEO / Agentic 发现层。
 
-电子科大的复习资料一直散在群文件、网盘链接和私聊记录里，找的时候全靠运气，找到了也不知道是哪一年的版本。我们把这些材料集中写进一个开源的飞书知识库，再用这个站点当门面：**打开首页就能按学院翻，翻到就能读。**
+当前收录 **12 个学院 / 分类、90+ 篇文档**。Wiki 目录由 `pnpm sync:wiki` 写入 `lib/data/catalog.json`；站外投稿维护于 `lib/data/contributions.json`，构建时由 `lib/data/catalog.ts` 合并。
 
-文档本体仍然长在飞书云文档里——可以协同编辑、可以评论、可以看修订记录；站点负责把它们排好、标清楚、让人找得到。
+## 核心特性
 
-## 现在的馆藏
+- **学院卡片舞台与键盘导航** — 首页横向学院舞台；滚轮 / 方向键 / `1`–`9` / `Home` `End` 切换，`Enter` 进入学院列表，`Esc` 返回首页。
+- **独立文档着陆页** — `/d/<id>` 提供自适应相对层级考点大纲；完整图文正文仍在飞书阅读。
+- **纯前端 ⌘K 全文知识点检索** — `⌘K` / `Ctrl+K` / `/`；构建期生成静态索引，客户端按需懒加载，零后端依赖。
+- **SEO 与 Agentic 友好** — `/llms.txt`、`/llms-full.txt`；`Accept: text/markdown` 内容协商；页面级 JSON-LD。
 
-| 学院 / 分类 | 文档 |
+## 数据流架构
+
+```mermaid
+flowchart LR
+  A[Feishu Wiki] -->|sync:wiki| B[catalog.json]
+  A -->|backup:docs / docs_ai| C[backups/docs]
+  B --> D[Next.js SSG]
+  C --> D
+  C -->|build:search-index| E[public/search-index.json]
+  E --> D
+  D --> F[Vercel]
+```
+
+`backups/docs/` 为构建期输入：供 `/d/[id]` 大纲抽取、`/llms-full.txt`、`Accept: text/markdown` 与 `⌘K` 全文索引使用，**不应**在 Vercel Ignore Build Step 中排除。
+
+## 路由概览
+
+| 路径 | 说明 |
 | --- | --- |
-| 医学院 | 34 |
-| 计算机学院 | 25 |
-| 公共必修课 | 9 |
-| 软件学院 | 6 |
-| 格拉斯哥 | 4 |
-| 生命学院 | 3 |
-| Others（转专业 / 就业） | 3 |
-| 电子 & 集电 | 2 |
-| 光电学院 | 2 |
-| 经管学院 | 2 |
-| 自动化学院 | 1 |
-| 信通学院 | 1 |
+| `/` | 首页学院舞台 |
+| `/c/all` | 全部文档列表 |
+| `/c/<slug>` | 学院文档列表（`?focus=` 高亮指定文档） |
+| `/d/<id>` | 文档着陆页（考点大纲） |
+| `/friends` | 友情链接 |
+| `/llms.txt` | 面向 AI / 爬虫的精简索引 |
+| `/llms-full.txt` | 含章节大纲的完整索引 |
 
-合计 **12 个分类、92 篇文档、约 160 万字**，累计被读了 **43 万次**，来自 **23 万人次**的访问。
+`<slug>` 示例：`cs`、`medicine`、`software`、`general`。
 
-这些数字随站点构建自动刷新，上表是最近一次同步（2026-09-02）的结果。
+## 快速开始
 
-## 你可以用它做什么
-
-**按学院翻。** 首页是一排横移的学院卡片，当前学院居中展开，左右两侧露出相邻学院的边缘。滚轮、触控板、方向键、拖拽都能翻，卡片上直接列出这个学院最热的几篇文档。
-
-**一键搜全站。** 任何页面按 `⌘K`（Windows 上是 `Ctrl+K`），或者直接敲 `/`，输入课名就能跳到对应文档，拼音首字母和英文课名也能搜到。
-
-**先判断值不值得点开。** 每张文档卡片会标出篇幅（几万字还是几千字）、多少人读过、拿了多少赞。只建了标题、正文还没写的页面会诚实地标成「占位页」，不会让你白点一次。
-
-**把一门课直接甩给同学。** 学院页、单篇文档的高亮链接都有独立网址，复制粘贴就能分享，对方打开时那篇文档会自动滚到屏幕中间并高亮。
-
-**看看别人家的站。** [友情链接页](https://www.iuestc.com/friends)收录同类的学生开源项目，也写清楚了怎么申请交换友链。
-
-## 快捷键
-
-| 操作 | 效果 |
-| --- | --- |
-| 滚轮 / 触控板 / 拖拽 | 在首页切换学院 |
-| `←` `→` `↑` `↓` | 切换学院 |
-| `1`–`9` | 直接跳到第 n 个学院 |
-| `Home` / `End` | 跳到第一个 / 最后一个学院 |
-| `Enter` / `Space` | 进入当前学院 |
-| `Esc` | 从学院页返回首页 |
-| `⌘K` / `Ctrl+K` / `/` | 打开全站搜索 |
-
-## 网址
-
-| 地址 | 内容 |
-| --- | --- |
-| `/` | 首页，学院卡片舞台 |
-| `/c/all` | 全部馆藏摊开看 |
-| `/c/<学院>` | 单个学院的文档列表 |
-| `/c/<学院>?focus=<文档>` | 学院列表，并高亮某篇文档 |
-| `/friends` | 友情链接与申请方式 |
-
-`<学院>` 就是学院的英文短名，例如 `cs`、`medicine`、`software`、`general`。
-
-## 一起来建这个图书馆
-
-**写文档**——这是最需要人的部分。编辑组是一群来自各个学院的开源爱好者，想少一点「闭门造车」的复习方式。如果你手里有整理好的笔记，或者愿意花时间把一门课的提纲补完，[在飞书上联系 zbwer](https://www.feishu.cn/invitation/page/add_contact/?token=23bm5ca7-2bb6-4c0b-be1e-2dd880f67acd&unique_id=yPMWiWxCNxL21cBbGL_W0g==) 就能加入。你在飞书知识库里新建的页面，站点下次构建就会自己收进来。
-
-**顺手改一处**——在飞书文档里直接留评论、补一段、订正一个公式，都算。
-
-**交换友链**——如果你也在做面向大学生的开源站点，去 [`/friends`](https://www.iuestc.com/friends) 看申请方式，准备好站名、网址、一句话简介和 Logo 就行。
-
-**改站点本身**——欢迎 issue 和 PR，本地跑起来只要两行命令，见下。
-
-## 本地跑起来
-
-需要 Node.js 22 和 pnpm。
+要求：**Node.js 22**、**pnpm**。
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-打开 http://localhost:3000 就是完整的站点。
+本地访问 http://localhost:3000。未配置飞书凭证时复用仓库内已提交的 `catalog.json` 与 `backups/docs/`。
 
-课程目录有两份来源：飞书知识空间 [UESTC Byte Lib](https://my.feishu.cn/wiki/AatBwiDa7ig7RJkzdlocLm1cnTh) 由 `pnpm sync:wiki` 写入 `lib/data/catalog.json`；站外投稿写在 `lib/data/contributions.json`，构建时由 `lib/data/catalog.ts` 自动合并。每次 `pnpm build` 都会先跑一遍同步。没有飞书凭证时会沿用仓库里已提交的目录和投稿统计快照，不会卡住构建；要在构建时真的刷新，配置 `FEISHU_APP_ID` + `FEISHU_APP_SECRET`（或 `FEISHU_TENANT_ACCESS_TOKEN`）。
-
-其它命令：
+### 常用命令
 
 ```bash
-pnpm sync:wiki    # 从飞书知识空间刷新 catalog.json，并给投稿补统计快照
-pnpm backup:docs  # 用 docs_ai 拉取纯文本 Markdown 备份到 backups/docs/
-pnpm test         # 跑 scripts 下的 node:test 单元测试
-pnpm build        # 先同步目录，再生产构建
-pnpm typecheck    # tsc --noEmit
-pnpm lint         # eslint
-pnpm format       # prettier --write
+pnpm sync:wiki            # 刷新 catalog.json
+pnpm backup:docs          # docs_ai → backups/docs/<college>/<id>.md
+pnpm build:search-index   # 生成 public/search-index.json
+pnpm test
+pnpm build                # sync:wiki → build:search-index → next build
+pnpm typecheck
+pnpm lint
 ```
 
-### 飞书文档纯文本备份
+## 飞书自动化与权限配置
 
-`pnpm backup:docs` 调用飞书官方 `docs_ai` 接口（`POST /open-apis/docs_ai/v1/documents/{objToken}/fetch`，`format=markdown`），把知识空间文档和投稿写成 `backups/docs/<college-slug>/<docId>.md`。只保留纯文本与稳定的 `https://feishu.cn/file/<token>` 链接，不下载图片或附件；Feishu XML 标签会降级成可读 Markdown。frontmatter 不含 `syncedAt`，内容不变时 git diff 为零。
-
-需要与 `sync:wiki` 相同的凭证：`FEISHU_APP_ID` + `FEISHU_APP_SECRET`（或 `FEISHU_TENANT_ACCESS_TOKEN`）。
-
-GitHub Actions 工作流 [Backup Feishu Docs](.github/workflows/backup-feishu-docs.yml) 每周日 20:00 UTC（周一 04:00 UTC+8）跑全量备份，也可在 Actions 页手动触发（可填 `limit` / `doc` 做试跑）。仓库 Secrets 需配置：
+**Repository Secrets**
 
 - `FEISHU_APP_ID`
 - `FEISHU_APP_SECRET`
+- （可选）`FEISHU_TENANT_ACCESS_TOKEN`
 
-变更只写在 `backups/` 时，commit 带 `[skip ci]`，避免空跑 CI。若希望 Vercel 也跳过仅备份变更的部署，可在项目设置里加 Ignore Build Step，例如：
+**应用身份权限（tenant）**
 
-```bash
-git diff --quiet HEAD^ HEAD -- . ':!backups' ':!.github/workflows/backup-feishu-docs.yml'
-```
+- `wiki:wiki:readonly`
+- `wiki:node:read`
+- `drive:drive.metadata:readonly`
+- `docx:document:readonly`
 
-（exit 0 = 跳过构建；有其它路径变更时该命令非 0，Vercel 会继续构建。）
+**定时备份** — [Backup Feishu Docs](.github/workflows/backup-feishu-docs.yml) 每周一 **04:00 UTC+8** 全量同步；亦可在 Actions 手动触发（支持 `limit` / `doc`）。
 
-站点是 Next.js 16 App Router + React 19 + Tailwind CSS v4，UI 用 shadcn/ui（底层 Base UI），部署在 Vercel。唯一的服务端代码是两个取头像和站点图标的代理，挂了也只会让图标退化成字母图章。更细的目录结构和数据约定写在 `AGENTS.md` 和 `lib/data/types.ts` 里。
+## 参与贡献
+
+- **文档共建** — [飞书联系 zbwer](https://www.feishu.cn/invitation/page/add_contact/?token=23bm5ca7-2bb6-4c0b-be1e-2dd880f67acd&unique_id=yPMWiWxCNxL21cBbGL_W0g==)；知识空间新增页面将在后续同步进入站点目录。
+- **站点开发** — 欢迎 Issue / Pull Request；数据约定与备份规范见 [`AGENTS.md`](./AGENTS.md)。
+- **友链申请** — 见 [`/friends`](https://www.iuestc.com/friends)。
+
+**Tech Stack：** Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui（Base UI）· Vercel
 
 <div align="center">
 
-© 2023 UESTC Byte Lib · 由成电同学自己维护
+© 2023 UESTC Byte Lib · Maintained by UESTC students
 
 </div>
