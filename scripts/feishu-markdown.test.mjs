@@ -1,9 +1,17 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
+  backupBodyStats,
   buildFrontmatter,
   composeBackupMarkdown,
+  countFeishuFileImages,
+  countMarkdownImages,
+  extractHeadings,
+  normalizeOutline,
   normalizeFeishuMarkdown,
+  stripAccidentalProseIndent,
+  stripFeishuImagesForPreview,
+  tightenLooseLists,
 } from "./lib/feishu-markdown.mjs"
 
 describe("normalizeFeishuMarkdown", () => {
@@ -104,6 +112,183 @@ $$
       `<view><text>可见文本</text></view>`
     )
     assert.equal(out.trim(), "可见文本")
+  })
+
+  it("strips accidental 4+ space / full-width indents on prose", () => {
+    const input = [
+      "正常段落",
+      "",
+      "      霍尔三维结构是将系统工程整个活动过程分为七个阶段。",
+      "",
+      "　                           S={E，R}",
+      "",
+      "    由此可知，要素与关系缺一不可。",
+      "",
+    ].join("\n")
+    const out = normalizeFeishuMarkdown(input)
+    assert.match(out, /^霍尔三维结构/m)
+    assert.match(out, /^S=\{E，R\}$/m)
+    assert.match(out, /^由此可知/m)
+    assert.ok(!/^ {4,}/m.test(out))
+    assert.ok(!out.includes("\u3000"))
+  })
+
+  it("preserves nested list indentation while stripping prose indents", () => {
+    const input = `- 一级
+  - 二级
+    - 三级
+
+      这段误缩进散文不该变代码块
+`
+    const out = normalizeFeishuMarkdown(input)
+    assert.match(out, /^- 一级$/m)
+    assert.match(out, /^ {2}- 二级$/m)
+    assert.match(out, /^ {4}- 三级$/m)
+    assert.match(out, /^这段误缩进散文不该变代码块$/m)
+  })
+
+  it("preserves fenced code indentation when stripping prose indents", () => {
+    const input = `前文
+
+\`\`\`js
+    const indented = true
+\`\`\`
+
+      误缩进正文
+`
+    const out = normalizeFeishuMarkdown(input)
+    assert.match(out, /```js\n    const indented = true\n```/)
+    assert.match(out, /^误缩进正文$/m)
+  })
+
+  it("tightens blank lines between nested list items", () => {
+    const input = `- 用户接口
+
+  - 命令接口
+
+    - 具体说明
+
+下一段落
+`
+    const out = normalizeFeishuMarkdown(input)
+    assert.equal(
+      out.trim(),
+      [
+        "- 用户接口",
+        "  - 命令接口",
+        "    - 具体说明",
+        "",
+        "下一段落",
+      ].join("\n")
+    )
+  })
+
+  it("keeps a blank line between a list and following prose", () => {
+    const input = `- 条目甲
+- 条目乙
+
+这是列表后的段落。
+`
+    const out = normalizeFeishuMarkdown(input)
+    assert.match(out, /- 条目乙\n\n这是列表后的段落。/)
+  })
+})
+
+describe("stripAccidentalProseIndent / tightenLooseLists", () => {
+  it("does not touch short indents under 4 spaces on prose", () => {
+    const input = "  两空格开头\n"
+    assert.equal(stripAccidentalProseIndent(input), input)
+  })
+
+  it("does not collapse blank lines outside lists", () => {
+    const input = "一段\n\n\n二段\n"
+    assert.equal(tightenLooseLists(input), input)
+  })
+})
+
+describe("images / headings stats", () => {
+  it("counts markdown and feishu file images", () => {
+    const md = [
+      "见图 ![](https://feishu.cn/file/boxcnA)",
+      "![下方](https://feishu.cn/file/boxcnB)",
+      "外链 ![ok](https://example.com/a.png)",
+    ].join("\n")
+    assert.equal(countMarkdownImages(md), 3)
+    assert.equal(countFeishuFileImages(md), 2)
+  })
+
+  it("extracts H1/H2/H3 with stable CJK slugs", () => {
+    const md = `# 第一章 绪论
+
+## 1.1 引言
+
+### T型人才
+
+## 1.1 引言
+
+正文`
+    const headings = extractHeadings(md)
+    assert.deepEqual(
+      headings.map((h) => [h.level, h.text, h.slug]),
+      [
+        [1, "第一章 绪论", "第一章-绪论"],
+        [2, "1.1 引言", "1-1-引言"],
+        [3, "T型人才", "t型人才"],
+        [2, "1.1 引言", "1-1-引言-1"],
+      ]
+    )
+  })
+
+  it("backupBodyStats reports imageCount and headingCount", () => {
+    const doc = `---
+title: demo
+id: abc
+college: cs
+---
+
+# 章一
+
+## 节一
+
+# 章二
+
+![](https://feishu.cn/file/token1)
+`
+    const stats = backupBodyStats(doc)
+    assert.equal(stats.imageCount, 1)
+    // Adaptive outline keeps both H1 chapters + the H2 subsection.
+    assert.equal(stats.headingCount, 3)
+  })
+
+  it("normalizeOutline maps H3/H4 body after a lone H1 title", () => {
+    const headings = extractHeadings(`# 课名
+
+### 章一
+
+#### 1.1
+`)
+    const outline = normalizeOutline(headings)
+    assert.deepEqual(
+      outline.map((h) => [h.level, h.text]),
+      [
+        [1, "章一"],
+        [2, "1.1"],
+      ]
+    )
+  })
+
+  it("stripFeishuImagesForPreview drops broken embeds and adds a note", () => {
+    const md = `前言
+
+![](https://feishu.cn/file/boxcnX)
+
+后文 ![外](https://example.com/x.png)
+`
+    const { markdown, imageCount } = stripFeishuImagesForPreview(md)
+    assert.equal(imageCount, 1)
+    assert.ok(!markdown.includes("feishu.cn/file"))
+    assert.match(markdown, /含 1 张配图\/公式截图/)
+    assert.match(markdown, /!\[外]\(https:\/\/example\.com\/x\.png\)/)
   })
 })
 

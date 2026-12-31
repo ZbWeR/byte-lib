@@ -81,7 +81,6 @@ source: catalog
 
 - 数据库用户（Users）是指数据库系统的使用人员
 - 数据库应用程序是一种在DBMS支持下对数据库中数据进行访问处理的应用程序。
-
   - 数据库应用程序基本功能:• 通过窗口输入框采集用户输入数据• 通过接口连接访问数据库 • 执行用户数据查询• 通过表单列表输出结果数据• 。。。
 - 数据库管理系统数据库管理系统（Database Manage System，DBMS ）——是一种专门用来创建数据库、管理数据库、维护数据库，并提供外部对数据库进行访问的系统软件。数据库管理系统一般具有如下基本功能:• 创建数据库、数据库表以及其它对象• 读写、修改、删除数据库表中数据• 维护数据库结构• 执行数据访问规则• 提供数据库并发访问控制和安全控制• 执行数据库备份和恢复• 。。。
 
@@ -521,11 +520,11 @@ CLOSE CURSOR– 关闭游标
   ```SQL
   CREATE TABLE  <表名>
    （
-       <列名1>  <数据类型>  [列完整性约束]，
-       <列名2>  <数据类型>  [列完整性约束]，
-       <列名3>  <数据类型>  [列完整性约束]，
-       …
-     )；
+<列名1>  <数据类型>  [列完整性约束]，
+<列名2>  <数据类型>  [列完整性约束]，
+<列名3>  <数据类型>  [列完整性约束]，
+…
+)；
   ```
 
   ```SQL
@@ -540,12 +539,12 @@ CLOSE CURSOR– 关闭游标
   ```SQL
   CREATE TABLE  <表名>
    （
-       <列名1>  <数据类型>  [列完整性约束]，
-       <列名2>  <数据类型>   [列完整性约束]，
-       <列名3>  <数据类型>  [列完整性约束]，
-          …
-       CONSTRAINT  <约束名>  PRIMARY Key(主键列)
-     )；
+<列名1>  <数据类型>  [列完整性约束]，
+<列名2>  <数据类型>   [列完整性约束]，
+<列名3>  <数据类型>  [列完整性约束]，
+…
+CONSTRAINT  <约束名>  PRIMARY Key(主键列)
+)；
   ```
 
   > 代理键是一个人工创建的列，用于唯一标识关系表中的记录。与主键不同，代理键的值没有实际意义，只是用于唯一标识记录。代理键的特点如下：
@@ -559,23 +558,23 @@ CLOSE CURSOR– 关闭游标
   ```SQL
   CREATE TABLE  <表名>
    （
-       <代理键列名>  <Serial数据类型>  NOT NULL，
-       <列名2>  <数据类型>  [列完整性约束]，
-       <列名3>  <数据类型>  [列完整性约束]，
-          …
-       CONSTRAINT  <约束名>  PRIMARY Key(代理键列名)
-     )；
+<代理键列名>  <Serial数据类型>  NOT NULL，
+<列名2>  <数据类型>  [列完整性约束]，
+<列名3>  <数据类型>  [列完整性约束]，
+…
+CONSTRAINT  <约束名>  PRIMARY Key(代理键列名)
+)；
   ```
 
   ```SQL
   CREATE TABLE  <表名>
    （
-       <列名1>  <数据类型>  [列完整性约束]，
-       <列名2>  <数据类型>   [列完整性约束]，
-       <列名3>  <数据类型>  [列完整性约束]，
-          …
-       CONSTRAINT  <约束名>  FOREIGN Key(外键列)
-     )；
+<列名1>  <数据类型>  [列完整性约束]，
+<列名2>  <数据类型>   [列完整性约束]，
+<列名3>  <数据类型>  [列完整性约束]，
+…
+CONSTRAINT  <约束名>  FOREIGN Key(外键列)
+)；
   ```
 - **修改表结构SQL语句**[PostgreSQL ALTER TABLE 命令 | 菜鸟教程](https://www.runoob.com/postgresql/postgresql-alter-table.html)**主要语句修改方式类型：**
 
@@ -585,26 +584,26 @@ CLOSE CURSOR– 关闭游标
 
   - ADD，用于增加新列或列完整性约束
 
-    ```SQL
-    ALTER TABLE <表名> ADD <新列名称><数据类型>|[完整性约束]
-    ```
+```SQL
+ALTER TABLE <表名> ADD <新列名称><数据类型>|[完整性约束]
+```
   - DROP，用于删除指定列或列的完整性约束条件
 
-    ```SQL
-    ALTER TABLE<表名> DROP  COLUMN <列名>；
-    ALTER TABLE<表名> DROP  CONSTRAINT<完整性约束名>；
-    ```
+```SQL
+ALTER TABLE<表名> DROP  COLUMN <列名>；
+ALTER TABLE<表名> DROP  CONSTRAINT<完整性约束名>；
+```
   - RENAME，用于修改表名称、列名称
 
-    ```SQL
-    ALTER TABLE <表名> RENAME TO <新表名>；
-    ALTER TABLE <表名> RENAME <原列名> TO <新列名>；
-    ```
+```SQL
+ALTER TABLE <表名> RENAME TO <新表名>；
+ALTER TABLE <表名> RENAME <原列名> TO <新列名>；
+```
   - ALTER，用于修改列的数据类型
 
-    ```SQL
-    ALTER TABLE <表名> ALTER  COLUMN <列名> TYPE<新的数据类型>；
-    ```
+```SQL
+ALTER TABLE <表名> ALTER  COLUMN <列名> TYPE<新的数据类型>；
+```
 - **删除表结构SQL语句**
 
   ```SQL
@@ -889,7 +888,6 @@ E-R模型是“实体-联系模型”（Entity-Relationship Model）的简称。
 ## 实体-联系模型
 
 - 二元实体联系模型
-
   - 一对一（1:1）
   - 一对多（1:N）
   - 多对多（M:N）
@@ -1570,12 +1568,12 @@ DROP FUNCTION [ IF EXISTS ] name ( [ [ argmode ] [ argname ] argtype [, ...] ] )
 
   ```SQL
   declare
-       变量名  变量类型；
+变量名  变量类型；
   如果声明变量为记录类型，变量声明格式为： variable_name RECORD;
   注：RECORD不是真正的数据类型，只是一个占位符。
   例如：declare
-                   count intger；
-                   rec RECORD ；
+count intger；
+rec RECORD ；
   ```
 - 条件语句在PL/pgSQL中有以下三种形式的条件语句，与其他高级语言的条件语句意义相同。
 
@@ -1583,7 +1581,7 @@ DROP FUNCTION [ IF EXISTS ] name ( [ [ argmode ] [ argname ] argtype [, ...] ] )
   ```SQL
   1). IF-THEN
   IF boolean-expression THEN
-       statements
+statements
   END IF;
    2). IF-THEN-ELSE
   IF boolean-expression THEN

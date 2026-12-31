@@ -1,3 +1,10 @@
+import {
+  excerptFromMarkdown,
+  formatOutlineMarkdown,
+  getBackupDocument,
+  getDocPageModel,
+} from "@/lib/data/backups"
+import { catalogStats } from "@/lib/data/catalog"
 import { friends } from "@/lib/data/friends"
 import {
   ALL_CATEGORY_SLUG,
@@ -7,7 +14,7 @@ import {
   resolveCategory,
 } from "@/lib/data/library"
 import type { LibraryLink } from "@/lib/data/types"
-import { categoryPath, FRIENDS_PATH, HOME_PATH } from "@/lib/paths"
+import { categoryPath, docPath, FRIENDS_PATH, HOME_PATH } from "@/lib/paths"
 import {
   absoluteUrl,
   defaultDescription,
@@ -16,7 +23,6 @@ import {
   SITE_ORIGIN,
   SITE_TAGLINE,
 } from "@/lib/site"
-import { catalogStats } from "@/lib/data/catalog"
 
 const MD_HEADERS = {
   "Content-Type": "text/markdown; charset=utf-8",
@@ -24,12 +30,14 @@ const MD_HEADERS = {
   "Cache-Control": "public, max-age=3600",
 } as const
 
-function docLine(link: LibraryLink) {
+function docLine(link: LibraryLink, options: { includeOutline?: boolean } = {}) {
   const title = link.displayTitle ?? link.title
   const blurb = link.description?.trim()
-  const siteLink = absoluteUrl(categoryPath(link.categorySlug, link.id))
+  const landing = absoluteUrl(docPath(link.id))
+  const categoryFocus = absoluteUrl(categoryPath(link.categorySlug, link.id))
   const parts = [
-    `- [${title}](${siteLink})`,
+    `- [${title}](${landing})`,
+    `  - 分类页: ${categoryFocus}`,
     `  - 飞书: ${link.url}`,
   ]
   if (blurb) {
@@ -42,6 +50,22 @@ function docLine(link: LibraryLink) {
   if (stats.length) {
     parts.push(`  - ${stats.join(" · ")}`)
   }
+
+  if (options.includeOutline) {
+    const backup = getBackupDocument(link.id)
+    if (backup && backup.outline.length > 0) {
+      parts.push(`  - 章节大纲:`)
+      for (const line of formatOutlineMarkdown(backup.outline, {
+        maxItems: 24,
+      }).split("\n")) {
+        parts.push(`    ${line}`)
+      }
+      if (backup.imageCount > 0) {
+        parts.push(`  - 配图/公式截图: ${backup.imageCount} 张（见飞书）`)
+      }
+    }
+  }
+
   return parts.join("\n")
 }
 
@@ -88,9 +112,9 @@ export function homeMarkdown() {
     "",
     "## 使用说明",
     "",
-    "- 文档正文在飞书云文档；本站负责按学院整理入口、简介与统计。",
+    "- 文档正文在飞书云文档；本站负责按学院整理入口、简介、考点大纲与纯文本备份。",
     "- 浏览器请求返回 HTML；AI agent 可带 `Accept: text/markdown` 获取本页 Markdown。",
-    "- 单篇文档高亮链接形如 `/c/<学院>?focus=<文档id>`。",
+    "- 单篇着陆页：`/d/<文档id>`；分类页高亮：`/c/<学院>?focus=<文档id>`。",
     ""
   )
 
@@ -132,6 +156,62 @@ export function categoryMarkdown(slug: string) {
     }
     lines.push("")
   }
+
+  return lines.join("\n")
+}
+
+export function docMarkdown(id: string) {
+  const model = getDocPageModel(id)
+  if (!model) return null
+
+  const { link, backup } = model
+  const title = link.displayTitle ?? link.title
+  const lines = [
+    `# ${title}`,
+    "",
+    link.collegeName ? `学院：${link.collegeName}` : "",
+    `着陆页：${absoluteUrl(docPath(link.id))}`,
+    `飞书：${link.url}`,
+    "",
+  ].filter((line, index, arr) => !(line === "" && arr[index - 1] === ""))
+
+  if (link.description?.trim()) {
+    lines.push(link.description.trim(), "")
+  }
+
+  const stats: string[] = []
+  if (link.charCount) stats.push(`约 ${link.charCount} 字`)
+  if (link.uv) stats.push(`${link.uv} 人读过`)
+  if (link.likeCount) stats.push(`${link.likeCount} 赞`)
+  if (backup?.imageCount) stats.push(`${backup.imageCount} 张配图/公式`)
+  if (stats.length) {
+    lines.push(stats.join(" · "), "")
+  }
+
+  if (backup && backup.outline.length > 0) {
+    lines.push("## 章节大纲", "", formatOutlineMarkdown(backup.outline), "")
+  } else {
+    lines.push(
+      "## 章节大纲",
+      "",
+      "（尚无站内纯文本备份；请前往飞书查看完整目录。）",
+      ""
+    )
+  }
+
+  if (backup?.previewMarkdown) {
+    const excerpt = excerptFromMarkdown(backup.previewMarkdown, 1200)
+    lines.push("## 纯文本摘录", "", excerpt, "")
+  }
+
+  lines.push(
+    "## 说明",
+    "",
+    `- 完整图文版（含公式截图）请打开飞书：${link.url}`,
+    `- 本站着陆页：${absoluteUrl(docPath(link.id))}`,
+    `- 所属分类：${absoluteUrl(categoryPath(link.categorySlug))}`,
+    ""
+  )
 
   return lines.join("\n")
 }
@@ -197,6 +277,12 @@ export function llmsTxt() {
     "",
     `本文件面向 AI agent：汇总站点入口与 ${catalogStats.docCount} 篇文档的标题、简介和飞书链接。不包含飞书正文。`,
     "",
+    "## When to use",
+    "",
+    "- 需要按学院浏览入口、统计与简介 → 读本文件或带 `Accept: text/markdown` 请求对应页面。",
+    "- 需要单篇考点大纲 / 纯文本摘录 → 打开 `/d/<id>` 或请求该页的 `text/markdown`；完整索引见 `llms-full.txt`。",
+    "- 需要公式截图与排版完整版 → 使用各条目的飞书链接（站内备份为纯文本）。",
+    "",
     "## 站点",
     "",
     `- [首页](${absoluteUrl(HOME_PATH)})：学院卡片舞台`,
@@ -209,7 +295,7 @@ export function llmsTxt() {
     "",
     "## 内容协商",
     "",
-    "对 `/`、`/c/<slug>`、`/friends` 发送 `Accept: text/markdown` 可获得同页 Markdown（响应含 `Vary: Accept`）。",
+    "对 `/`、`/c/<slug>`、`/friends`、`/d/<id>` 发送 `Accept: text/markdown` 可获得同页 Markdown（响应含 `Vary: Accept`）。",
     "",
     "## 学院",
     "",
@@ -231,7 +317,10 @@ export function llmsTxt() {
     for (const link of group) {
       const title = link.displayTitle ?? link.title
       const blurb = link.description?.trim()
-      lines.push(`- [${title}](${link.url})${blurb ? ` — ${blurb}` : ""}`)
+      const landing = absoluteUrl(docPath(link.id))
+      lines.push(
+        `- [${title}](${landing}) · [飞书](${link.url})${blurb ? ` — ${blurb}` : ""}`
+      )
     }
     lines.push("")
   }
@@ -254,7 +343,7 @@ export function llmsFullTxt() {
     "",
     defaultDescription(),
     "",
-    `生成自站点元数据（catalog / contributions / doc-desc），不含飞书正文。共 ${catalogStats.docCount} 篇。`,
+    `生成自站点元数据（catalog / contributions / doc-desc）与可用的纯文本备份大纲。共 ${catalogStats.docCount} 篇；飞书正文仍以飞书为准。`,
     "",
     homeMarkdown(),
     "",
@@ -263,10 +352,15 @@ export function llmsFullTxt() {
   ]
 
   for (const category of categories) {
-    const md = categoryMarkdown(category.slug)
-    if (md) {
-      lines.push(md, "", "---", "")
+    const group = linksByCategory[category.slug] ?? []
+    lines.push(`# ${category.name} · ${SITE_NAME}`, "")
+    lines.push(category.description, "")
+    lines.push(`页面：${absoluteUrl(categoryPath(category.slug))}`, "")
+    lines.push(`共 ${group.length} 篇文档。`, "")
+    for (const link of group) {
+      lines.push(docLine(link, { includeOutline: true }))
     }
+    lines.push("", "---", "")
   }
 
   lines.push(friendsMarkdown(), "")

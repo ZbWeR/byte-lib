@@ -61,7 +61,6 @@ source: catalog
 - $M_{n,m}(\mathbb{F})$ 表示 $\mathbb{F}^{n\times m}$
 - 矩阵的直和$\oplus$ : 若干矩阵的直和会得到一个块对角矩阵 $A\oplus B=\begin{bmatrix}A&O\\ O&B\end{bmatrix}$.
 - $T$为三角矩阵, $U$为上三角矩阵, $L$为下三角矩阵
-
 - 特殊矩阵:
 | 酉矩阵$U$ | $UU^*=U^*U=I$ |
 |-|-|
@@ -83,25 +82,20 @@ source: catalog
 线性代数的基本知识浏览一遍基本上就差不多了, 重点应该会考其他章节. 下面列出一些需要特别注意的部分:
 
 1. 秩的等价描述
-
    - $\operatorname{rank} A=r$
    - 存在 $r \times r$ 的子矩阵的行列式不为零, 所有 $(r+1)\times (r+1)$ 的子矩阵的行列式都为零.
    - 像空间$\text{range}A$的维数是$r$.
    - 零空间$N(A)$的维数是$n-r$.
    - $A$ 的列向量组或行向量组有且仅有$r$个线性无关的向量.
 2. 线性方程组解的情况: 假设$A\in{M_{m,n}}$
-
    - 齐次线性方程组$Ax=0$:
-
      - $\text{rank}A=n$时, 仅有零解.
      - $\text{rank}A\lt{n}$时, 有非零解.
    - 非齐次线性方程组$Ax=b$:
-
      - $\text{rank}A\lt\text{rank}[A;b]$时, 无解.
      - $\text{rank}A=n$时, 有唯一解.
      - $\text{rank}A\lt{n}$时, 有无穷多解.
 3. 矩阵非奇异的等价描述
-
    - $A$是非奇异的.
    - $\det A\ne 0$ .
    - $\operatorname{rank} A=n$ .
@@ -120,13 +114,10 @@ source: catalog
 其中 $A\xleftarrow[i]{}b$ 表示把 $A$ 的第 $i$ 列替换成 $b$.
 
 1. 幂零矩阵和幂等矩阵的一些性质.
-
    - 幂零矩阵$A^k=O$:
-
      - 矩阵幂零当且仅当其特征值都是0.
      - 幂零矩阵的幂还是幂零矩阵.
    - 幂等矩阵$A^2=A$:
-
      - 幂等矩阵的特征值只有1或0.
 
      > ***PROOF*** $\lambda{x}=Ax=A^2x=\lambda{A}x=\lambda^2x$, 所以$(\lambda^2-\lambda)x=0$, 解得$\lambda=0,1$.
@@ -137,23 +128,19 @@ source: catalog
      >
      > 又因此1和0的代数重数分别大于等于$r(A)$和$r(A-I)$, 由于二者代数重数的和为$n$, 我们知道代数重数严格等于几何重数. 得证.
 2. 秩和行列式相关的一些不等式和等式:
-
    1. 秩
-
       1. $A\in\mathbb{F}^{m\times n},$ 则 $\operatorname{rank} A\le \min\{m,n\}.$
       2. 对于矩阵$A,B$, 如果$AB=0$, 那么$r(A)+r(B)\leq{n}$。
       3. 设 $A\in\mathbb{F}^{m\times k},B\in\mathbb{F}^{k\times n},$ 则 $\operatorname{rank} A+\operatorname{rank} B-k\le \operatorname{rank}AB\le \min\{\operatorname{rank} A,\operatorname{rank} B\}.$
       4. (Frobenius不等式) 设 $A\in{M_{m,k}},B\in{M_{k,p}},C\in{M_{p,n}}$, 则 $\operatorname{rank} AB+\operatorname{rank} BC\le \operatorname{rank} B+\operatorname{rank} ABC,$ 当且仅当存在矩阵 $X,Y$ 使得 $B=BCX+YAB$ 时取等.
       5. 若 $A$ 为复矩阵, 则 $\operatorname{rank} A^*=\operatorname{rank} \overline{A}=\operatorname{rank} A^T=\operatorname{rank} A, \operatorname{rank} A^*A=\operatorname{rank} A.$
    2. 行列式
-
       1. $|A|=|A^*|=|A^{-1}|^{-1}$
       2. $|tA|=t^n|A|$
       3. (积性)$\det(AB)=\det{A}\cdot\det{B}$
       4. (\*Cauchy恒等式) $\det(A+xy^T)=\det(A)+y^T\det(A)A^{-1}x$
       5. 若 $A$ 为复方阵, 则 $\det A^*=\overline{\det A}.$
 3. 特殊矩阵: 知道形式即可.
-
    - 置换矩阵: 每一行每一列仅有一个元素为 $1$, 其他元素均为 $0$. 同时也是正交矩阵(因为列向量组和行向量组可以看作是一组标准正交基).
    - 循环矩阵: 每一行都是上一行向前循环一步得到的.
    - Toeplitz矩阵: 对于序列 $\{a_k\}_{k=-n}^{n}$, Toeplitz矩阵 $T=(t_{ij})$ 满足 $t_{ij}=a_{j-i}$.
@@ -322,7 +309,6 @@ $p_A(t)=\det(tI-A)$称为方阵$A\in{M_n}$的**特征多项式**, $p_A(t)=0$称�
 > $$S_k(z_1,z_2,\cdots,z_n)=\sum_{1\leq{i_1}\leq\cdots\leq{i_k}\leq{n}}\prod^k_{j=1}\lambda_{i_j}$$
 
 1. $p(t)$是关于$t$的$k$次多项式, 那么:
-
    1. 如果$\langle\lambda, x\rangle$是$A\in{M_n}$的特征对, 那么$\langle{p(\lambda)},x\rangle$是$p(A)$的特征对;
    2. 如果$\langle\mu, x\rangle$是$p(A)$的特征对, 那么存在$\lambda\in{\sigma(A)}$使得$p(\lambda)=\mu$, $\langle\lambda, x\rangle$是$A\in{M_n}$的特征对.
 2. $A\in{M_n}$奇异当且仅当$0\in\sigma(A)$.
@@ -358,7 +344,6 @@ $$B=S^{-1}AS$$
 > ***PROOF*** 直接使用等价关系的三条定义.
 
 1. 相似的矩阵有如下性质:特征值相同的矩阵不一定相似, 一个反例是$\begin{bmatrix}0&1\\0&0\end{bmatrix}$和$\begin{bmatrix}0&0\\0&0\end{bmatrix}$.
-
    1. 特征多项式相同, 事实上特征值相同.
 
    > ***PROOF*** 注意到 $tI-B=S^{-1}(tI-A)S$即可
@@ -425,7 +410,6 @@ $\lambda$的几何重数是特征空间的维数, 也就是$\lambda{I}-A$的零�
 > ***PROOF*** 注意到, $\begin{cases}y^*Ax=y^*\lambda{x}\\y^*Ax=\mu{y^*}x\end{cases}\Rightarrow(\lambda-\mu)y^*x=0$.
 
 1. **相似矩阵的特征向量** 给定$A,B\in{M_n}$相似, 有非奇异的矩阵$S\in{M_n}$, 使得$B=S^{-1}AS$. 那么:
-
    1. 对于$A$相伴于$\lambda$的右特征向量$x$, $Sx$是$B$相伴于$\lambda$的右特征向量;
    2. 对于$A$相伴于$\mu$的左特征向量$y$, $S^{-*}y$是$B$相伴于$\mu$的左特征向量.
 
@@ -572,7 +556,6 @@ $\lambda$的几何重数是特征空间的维数, 也就是$\lambda{I}-A$的零�
 
 1. 每个Hermite矩阵都与它的惯性矩阵$*$同余.
 2. **Sylvester惯性定律** Hermite矩阵是$*$同余的, 当且仅当它们惯性指数相同.
-
    - 推论: Hermite矩阵正定当且仅当$*$同余于单位矩阵.
 3. **Ostrowski定理** Hermite矩阵$A$任何特征值$\lambda_k$在$*$同余下的变化率介于$S$最大和最小的奇异值之间, 也就是说:
 
@@ -597,24 +580,19 @@ $\lambda_1\geq\frac{\sigma_k(SAS^T)}{\sigma_k(A)}\geq\lambda_n$.
 ### 共轭对角化
 
 - 矩阵相似的推广
-
   - 矩阵$A,B\in{M_n}$称为**共轭相似的**, 如果存在非奇异的$S\in{M_n}$, 使得$A=SB\overline{S}^{-1}$.
   - 矩阵$A\in{M_n}$称为**可共轭对角化的**, 如果共轭相似于对角阵; 称为**可共轭三角化的**, 如果共轭相似于三角阵.
   - 当$S$是酉矩阵, 复正交矩阵(逆等于转置), 实矩阵时, 共轭相似分别变成酉同余, $*$同余, 相似.
 - 共轭相似的性质
-
   - 以下命题等价:
-
     - 矩阵$A\in{M_n}$可共轭三角化
     - $A$可共轭酉三角化
     - $A\overline{A}$的每个特征值都是非负实数.
   - 以下命题等价:
-
     - 矩阵$A\in{M_n}$可共轭酉对角化
     - $A$对称
     - $A\overline{A}$可相似对角化, 且每个特征值都是非负实数, 且$A$与$A\overline{A}$秩相同.
 - 特征值的推广
-
   - 满足$A\overline{x}=\lambda{x}$的$\langle\lambda,x\rangle$称为$A$的**共轭特征对**.
   - 对于某个共轭特征值, 对应的共轭特征向量组成的空间称为**共轭特征空间**.
 
@@ -760,7 +738,6 @@ $$|\!|\!|A|\!|\!|=\max_{\|x\|=1}\|Ax\|=\max_{x\neq0}\frac{\|Ax\|}{\|x\|}$$
 ### 性质
 
 1. $l_2$范数作为矩阵范数时, 有这样的性质:
-
    - 由于$AA^*$的特征值是$A$的奇异值的平方, 迹是特征值的和, $l_2$范数还可以表示为
 
 $\|A\|_2=\text{tr}|AA^*|^\frac12=\sqrt{\sigma_1^2(A)+\sigma_2^2(A)+\cdot+\sigma_n^2(A)}$
@@ -770,7 +747,6 @@ $\|A\|_2=\text{tr}|AA^*|^\frac12=\sqrt{\sigma_1^2(A)+\sigma_2^2(A)+\cdot+\sigma_
 $$\|A\|_2=\|A^*\|_2=\|UAV\|_2$$
 
 1. 向量诱导范数有如下性质:
-
    - $|\!|\!|I|\!|\!|=1$;
    - $\forall{A}\in{M_n},\forall{y}\in{\mathbb{C}^n},\|Ay\|\leq|\!|\!|A|\!|\!|\cdot\|y\|$;
    - $|\!|\!|\cdot|\!|\!|$是矩阵范数;
@@ -828,7 +804,6 @@ $$\frac1{|\!|\!|A^{-1}|\!|\!|}\leq|\lambda|\leq\rho(A)\leq|\!|\!|A|\!|\!|$$
 1. 若$A\in{M_n}$是半正定的, $x\in\mathbb{C}^n$, 那么$x^*Ax=0$当且仅当$Ax=0$.
 2. 上一条性质的推论: 半正定矩阵正定当且仅当它是非奇异的.
 3. $*$同余不改变半正定性. 设$C\in{M_{m,n}}$
-
    1. 若$A$为半正定矩阵, 那么$C^*AC$也是半正定矩阵, 且$C^*AC$的零空间等于$AC$的零空间, 且$C^*AC$的秩等于$AC$的秩.
    2. 若$A$为正定矩阵, 那么$\text{rank}C^*AC=\text{rank}C$. $C^*AC$正定当且仅当$\text{rank}C=m$.
    3. 矩阵正定当且仅当其$*$同余于单位矩阵.
@@ -846,12 +821,10 @@ $$|a_{ii}|\gt\sum^n_{j=1,j\neq{i}}|a_{ij}|, \forall{i}=1,2,\cdots,n.$$
 
 1. Hermite矩阵的特征多项式为$p_A(t)=a_nt^n+\cdots+a_{n-m}t^{n-m}$, 其中$a_n=1, a_{n-m}\neq0$. $A$半正定当且仅当多项式中所有的相邻系数$a_{k}a_{k+1}\lt0$.
 2. **Sylvester判别法** 设**$A\in{M_n}$**是Hermite矩阵, 有判别法如下:
-
    1. 如果$A$的每个主子式都是非负的, 那么$A$是半正定的.
    2. 如果$A$的每个前(后)主子式都是正的, 那么$A$是正定的.
    3. 如果$A$的最前面$n-1$个前(后)主子式都是正的, 且$\det{A}\geq0$, 那么$A$是半正定的.
 3. **正定矩阵的k次根式** 给定半正定矩阵$A\in{M_n}$, 正整数$k\geq2$, 记$r=\text{rank}A$, 那么
-
    1. 存在唯一的半正定矩阵$B$ , 使得$B^k=A$.
    2. 存在实系数多项式$p$, 使得$B=p(A)$, 从而能与$A$交换的矩阵也能与$B$交换.
    3. $A,B$的像空间相等, 从而秩相等.
@@ -859,7 +832,6 @@ $$|a_{ii}|\gt\sum^n_{j=1,j\neq{i}}|a_{ij}|, \forall{i}=1,2,\cdots,n.$$
 4. **特征分解** Hermite矩阵$A\in{M_n}$半正定当且仅当存在$B\in{M_{m,n}}$, 使得$A=B^*B$. 而且, $Ax=0$当且仅当$Bx=0$, 这使得两个矩阵的零空间相同. 在此基础上, $A$是正定矩阵当且仅当$B$是列满秩的.
 5. 特征分解可以加强为**Cholesky分解**. Hermite矩阵$A\in{M_n}$(半)正定当且仅当存在对角元素为正(非负)数的下三角矩阵$L\in{M_n}$, 使得$A=LL^*$. 如果$A$是正定的, 则$L$唯一; 如果$A$是实的, $L$可以取为实的.
 6. **Gram矩阵** 对于向量族$\{v_1,v_2,\cdots,v_m\}$, 它们的Gram矩阵是$G=[\langle{v_j},v_i\rangle]^m_{i,j=1}$. 其性质有:
-
    1. $G$是半正定的Hermite矩阵.
    2. $G$的秩是向量族张成子空间的维数; $G$正定当且仅当向量族线性无关.
 
@@ -916,7 +888,6 @@ $$A\circ{B}=[a_{ij}b_{ij}]\in{M_{m,n}}$$
 
 1. Schur乘积是满足交换律和对加法的分配律.
 2. **Schur乘积定理** 设半正定矩阵$A,B\in{M_n}$.
-
    1. $A\circ{B}$半正定
    2. 如果$A$正定, 且$B$的每个主对角元素都是正的, 那么$A\circ{B}$正定.
    3. 如果$A,B$正定, 那么$A\circ{B}$正定.

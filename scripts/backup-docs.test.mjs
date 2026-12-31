@@ -21,4 +21,10 @@ describe("parseArgs", () => {
     const options = parseArgs(["--", "--limit=2"])
     assert.equal(options.limit, 2)
   })
+
+  it("parses --renormalize", () => {
+    const options = parseArgs(["--renormalize", "--dry-run"])
+    assert.equal(options.renormalize, true)
+    assert.equal(options.dryRun, true)
+  })
 })

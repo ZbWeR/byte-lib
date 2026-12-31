@@ -56,7 +56,6 @@ Written by [Arnold](https://zhangjiayuan.me)
 双击下载的安装文件。在安装界面上，请务必勾选以下两个选项：
 
 1. `Use admin privileges when installing py.exe` （为安装程序授予管理员权限）
-
 2.  \`Add python.exe to PATH\` (**重要：** 将 Python 添加到系统路径。这是什么？请看文末拓展A）
 
 然后点击 `Install Now`。
@@ -253,19 +252,19 @@ pip install notebook
 
 1. **下载并安装 VSCode**:
 
-    访问 [VSCode 官方网站](https://code.visualstudio.com/)，下载并安装适用于你操作系统的版本。
+访问 [VSCode 官方网站](https://code.visualstudio.com/)，下载并安装适用于你操作系统的版本。
 
 1. **安装 Python 和 Jupyter 扩展**:
 
-    \-   启动 VSCode。
+\-   启动 VSCode。
 
-    \-   点击左侧活动栏中的 **扩展** 图标 打开扩展视图。
+\-   点击左侧活动栏中的 **扩展** 图标 打开扩展视图。
 
-    \-   在搜索框中输入 `Python`。
+\-   在搜索框中输入 `Python`。
 
-    \-   找到 **Python** 扩展，点击 **Install** 按钮。
+\-   找到 **Python** 扩展，点击 **Install** 按钮。
 
-    \-   同样方式，安装 **Jupyter**。
+\-   同样方式，安装 **Jupyter**。
 
 ![](https://feishu.cn/file/Xhk6bcxOloYOk4xVPBVcj0VLnne)
 

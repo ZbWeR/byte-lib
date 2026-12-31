@@ -15,6 +15,7 @@
  *
  * CLI：
  *   node scripts/backup-docs.mjs [--limit N] [--doc <id>] [--dry-run] [--concurrency N]
+ *   node scripts/backup-docs.mjs --renormalize   # 不调飞书 API，就地重跑本地清洗器
  */
 
 import {
@@ -28,7 +29,12 @@ import {
 } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import { composeBackupMarkdown } from "./lib/feishu-markdown.mjs"
+import {
+  backupBodyStats,
+  composeBackupMarkdown,
+  parseBackupDocument,
+  renormalizeBackupDocument,
+} from "./lib/feishu-markdown.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const CATALOG_FILE = join(ROOT, "lib/data/catalog.json")
@@ -45,18 +51,29 @@ const DEFAULT_CONCURRENCY = 2
 const REQUEST_GAP_MS = 220
 
 export function parseArgs(argv) {
-  /** @type {{ limit: number | null, docIds: Set<string>, dryRun: boolean, concurrency: number }} */
+  /** @type {{
+   *   limit: number | null
+   *   docIds: Set<string>
+   *   dryRun: boolean
+   *   concurrency: number
+   *   renormalize: boolean
+   * }} */
   const options = {
     limit: null,
     docIds: new Set(),
     dryRun: false,
     concurrency: DEFAULT_CONCURRENCY,
+    renormalize: false,
   }
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
     // npm/pnpm may forward a standalone "--" separator; ignore it.
     if (arg === "--") {
+      continue
+    }
+    if (arg === "--renormalize") {
+      options.renormalize = true
       continue
     }
     if (arg === "--dry-run") {
@@ -100,7 +117,7 @@ export function parseArgs(argv) {
     }
     if (arg === "--help" || arg === "-h") {
       log(
-        "usage: node scripts/backup-docs.mjs [--limit N] [--doc <id>] [--dry-run] [--concurrency N]"
+        "usage: node scripts/backup-docs.mjs [--limit N] [--doc <id>] [--dry-run] [--concurrency N] [--renormalize]"
       )
       process.exit(0)
     }
@@ -374,6 +391,9 @@ function writeBackupFile(doc, markdown) {
     source: doc.source,
   })
   writeFileSync(abs, composed, "utf8")
+  const stats = statsForBackupFile(abs, composed)
+  doc.imageCount = stats.imageCount
+  doc.headingCount = stats.headingCount
   return composed
 }
 
@@ -417,6 +437,19 @@ function cleanupStale(expectedRelPaths) {
   return removed
 }
 
+/**
+ * @param {string} absPath
+ * @param {string} [composed]
+ */
+function statsForBackupFile(absPath, composed) {
+  const source = composed ?? readFileSync(absPath, "utf8")
+  const stats = backupBodyStats(source)
+  return {
+    imageCount: stats.imageCount,
+    headingCount: stats.headingCount,
+  }
+}
+
 function writeManifest(entries) {
   const payload = {
     format: "feishu-docs-ai-markdown",
@@ -431,11 +464,122 @@ function writeManifest(entries) {
       objToken: entry.objToken || undefined,
       source: entry.source,
       status: entry.status,
+      imageCount: entry.imageCount ?? 0,
+      headingCount: entry.headingCount ?? 0,
       error: entry.error || undefined,
     })),
   }
   mkdirSync(BACKUP_ROOT, { recursive: true })
   writeFileSync(MANIFEST_FILE, `${JSON.stringify(payload, null, 2)}\n`, "utf8")
+}
+
+/**
+ * Re-run the Markdown cleaner on existing local backups (no Feishu API).
+ * Useful in CI / agent VMs that lack credentials but already have .md files.
+ */
+function renormalizeLocalBackups(options) {
+  const existing = listMarkdownFiles(BACKUP_ROOT)
+  let targets = existing
+  if (options.docIds.size > 0) {
+    targets = existing.filter((rel) => {
+      const id = rel.split("/").pop()?.replace(/\.md$/, "")
+      return id != null && options.docIds.has(id)
+    })
+  }
+  if (options.limit != null) {
+    targets = targets.slice(0, options.limit)
+  }
+
+  if (targets.length === 0) {
+    fail("没有可 renormalize 的本地备份（backups/docs/**/*.md）")
+  }
+
+  log(
+    `backup-docs: renormalize ${targets.length} 个本地文件${options.dryRun ? " (dry-run)" : ""}`
+  )
+
+  /** @type {Array<object>} */
+  const results = []
+  let changed = 0
+
+  for (const rel of targets) {
+    const abs = join(BACKUP_ROOT, rel)
+    const before = readFileSync(abs, "utf8")
+    const after = renormalizeBackupDocument(before)
+    const { meta } = parseBackupDocument(after)
+    const stats = statsForBackupFile(abs, after)
+    const collegeSlug =
+      meta.college || rel.split("/")[0] || "unknown"
+    const entry = {
+      id: meta.id || rel.split("/").pop()?.replace(/\.md$/, "") || rel,
+      title: meta.title || entryTitleFallback(rel),
+      collegeSlug,
+      collegeName: meta.collegeName,
+      wikiUrl: meta.wikiUrl,
+      objToken: meta.objToken,
+      source: meta.source || "catalog",
+      path: rel,
+      status: "ok",
+      imageCount: stats.imageCount,
+      headingCount: stats.headingCount,
+    }
+
+    if (before !== after) {
+      changed += 1
+      if (!options.dryRun) {
+        writeFileSync(abs, after, "utf8")
+        log(`backup-docs: renormalized ${rel}`)
+      } else {
+        log(`backup-docs: dry-run would rewrite ${rel}`)
+      }
+    } else {
+      log(`backup-docs: unchanged ${rel}`)
+    }
+    results.push(entry)
+  }
+
+  results.sort((a, b) => {
+    const collegeCmp = a.collegeSlug.localeCompare(b.collegeSlug)
+    if (collegeCmp !== 0) return collegeCmp
+    return a.id.localeCompare(b.id)
+  })
+
+  if (!options.dryRun) {
+    // Merge with any untouched backups so partial --doc runs don't wipe the index.
+    const byId = new Map()
+    if (existsSync(MANIFEST_FILE) && !isFullRenormalize(options)) {
+      try {
+        const prev = loadJson(MANIFEST_FILE)
+        for (const doc of prev.docs ?? []) {
+          if (doc?.id) byId.set(doc.id, doc)
+        }
+      } catch {
+        // ignore corrupt prior manifest
+      }
+    }
+    for (const entry of results) {
+      byId.set(entry.id, entry)
+    }
+    const merged = [...byId.values()].sort((a, b) => {
+      const collegeCmp = String(a.collegeSlug).localeCompare(String(b.collegeSlug))
+      if (collegeCmp !== 0) return collegeCmp
+      return String(a.id).localeCompare(String(b.id))
+    })
+    writeBackupReadme()
+    writeManifest(merged)
+  }
+
+  log(
+    `backup-docs: renormalize done changed=${changed} total=${targets.length}`
+  )
+}
+
+function isFullRenormalize(options) {
+  return options.limit == null && options.docIds.size === 0
+}
+
+function entryTitleFallback(rel) {
+  return rel.split("/").pop()?.replace(/\.md$/, "") || rel
 }
 
 function writeBackupReadme() {
@@ -447,7 +591,8 @@ function writeBackupReadme() {
 - 路径：\`<college-slug>/<docId>.md\`
 - frontmatter 为确定性字段（无 \`syncedAt\`），内容不变则 git 无 diff
 - 稳定媒体链接保留为 \`https://feishu.cn/file/<token>\`
-- 清单：\`index.json\`
+- 清单：\`index.json\`（含 \`imageCount\` / \`headingCount\`，无时间戳）
+- 清洗：去掉 Word/PPT 误缩进导致的伪代码块，收紧列表空行；保留飞书 \`file/\` 链接
 
 本地或 CI 刷新：
 
@@ -455,6 +600,7 @@ function writeBackupReadme() {
 pnpm backup:docs
 pnpm backup:docs -- --limit 3
 pnpm backup:docs -- --doc <wikiNodeToken>
+pnpm backup:docs -- --renormalize   # 不调 API，就地重跑清洗器
 \`\`\`
 `
   mkdirSync(BACKUP_ROOT, { recursive: true })
@@ -463,6 +609,12 @@ pnpm backup:docs -- --doc <wikiNodeToken>
 
 async function main() {
   const options = parseArgs(process.argv.slice(2))
+
+  if (options.renormalize) {
+    renormalizeLocalBackups(options)
+    return
+  }
+
   const allTargets = collectTargets()
   const targets = filterTargets(allTargets, options)
 
@@ -518,7 +670,13 @@ async function main() {
 
       writeBackupFile(doc, markdown)
       ok += 1
-      results.push({ ...doc, path: rel, status: "ok" })
+      results.push({
+        ...doc,
+        path: rel,
+        status: "ok",
+        imageCount: doc.imageCount ?? 0,
+        headingCount: doc.headingCount ?? 0,
+      })
       log(`backup-docs: wrote ${rel}`)
     } catch (error) {
       failed += 1
