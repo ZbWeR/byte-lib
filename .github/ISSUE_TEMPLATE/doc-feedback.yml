@@ -1,0 +1,46 @@
+name: 文档反馈
+description: 报告过时内容、勘误，或补充新真题 / 考点
+title: "[文档反馈] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮忙校对与补充！请尽量写清文档名称和具体位置，方便维护者核对。
+
+        **注意：GitHub Issues 是公开的。** 请勿填写学号、手机号、邮箱等个人隐私。没有 GitHub 账号时，可在站点上通过飞书直接联系维护者。
+  - type: input
+    id: doc-name
+    attributes:
+      label: 文档名称
+      description: 例如「操作系统」「计算机网络」
+      placeholder: 课程 / 文档标题
+    validations:
+      required: true
+  - type: input
+    id: college
+    attributes:
+      label: 所属学院
+      description: 例如「计算机学院」「公共必修课」
+      placeholder: 学院名称
+    validations:
+      required: true
+  - type: dropdown
+    id: feedback-type
+    attributes:
+      label: 反馈类型
+      options:
+        - 内容过时
+        - 勘误
+        - 补充新真题或考点
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 详细说明
+      description: 请写清问题位置（章节 / 页码 / 题号）和你认为正确或应补充的内容
+      placeholder: |
+        例如：第三章「进程调度」一节仍写 2022 考点，实际 2024 已改为……
+    validations:
+      required: true

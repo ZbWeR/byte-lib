@@ -1,0 +1,51 @@
+name: 投稿新资料
+description: 提交新的复习文档或学习资料，收录到 Byte Lib
+title: "[投稿] "
+labels: ["enhancement", "documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎投稿！资料正文仍放在飞书（或可公开访问的链接），本站只做分类与检索入口。
+
+        **注意：GitHub Issues 是公开的。** 请勿填写学号、手机号、邮箱等个人隐私。没有 GitHub 账号时，可在站点上通过飞书直接联系维护者。
+  - type: input
+    id: course-name
+    attributes:
+      label: 课程名称
+      description: 建议与飞书文档标题一致
+      placeholder: 例如「编译原理」
+    validations:
+      required: true
+  - type: input
+    id: college
+    attributes:
+      label: 所属学院
+      description: 例如「计算机学院」「软件学院」「公共必修课」
+      placeholder: 学院名称
+    validations:
+      required: true
+  - type: input
+    id: doc-link
+    attributes:
+      label: 飞书或公开文档链接
+      description: 能公开打开的 https 链接（飞书云文档 / wiki 均可）
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: academic-year
+    attributes:
+      label: 适用学年
+      description: 例如「2024-2025」或「2025 秋」
+      placeholder: 2024-2025
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 简短说明
+      description: 一两句话介绍内容范围（考点、真题、笔记结构等）
+      placeholder: 例如：含近三年期末真题与考点整理，附部分解答。
+    validations:
+      required: true

@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { useEffect, useMemo, useState } from "react"
 
 import { CategoryChips } from "@/components/category/category-chips"
+import { ContributeCta } from "@/components/contribute-cta"
 import { LinkCard } from "@/components/link-card"
 import { buttonVariants } from "@/components/ui/button"
 import {
@@ -154,6 +155,8 @@ export function CategoryDetail({ slug, focus = null }: CategoryDetailProps) {
           />
         </div>
       )}
+
+      <ContributeCta className="mt-12 md:mt-14" />
     </section>
   )
 }
