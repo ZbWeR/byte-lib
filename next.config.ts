@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
       { source: "/md/:path*", headers: markdownHeaders },
       { source: "/llms.txt", headers: markdownHeaders },
       { source: "/llms-full.txt", headers: markdownHeaders },
+      {
+        // Lazy-fetched by ⌘K; long cache is fine — content hashes with each deploy.
+        source: "/search-index.json",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
     ]
   },
 }

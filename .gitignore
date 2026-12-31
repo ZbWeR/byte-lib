@@ -15,6 +15,9 @@
 /.next/
 /out/
 
+# build-generated static ⌘K full-text index (see scripts/build-search-index.mjs)
+/public/search-index.json
+
 # production
 /build
 

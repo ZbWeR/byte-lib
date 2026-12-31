@@ -42,6 +42,14 @@ export type SearchDoc = {
   id: string
   haystack: string
   link: LibraryLink
+  /** Present when the hit comes from the lazy full-text index. */
+  fulltext?: {
+    matchKind: "title" | "heading" | "desc" | "body"
+    matchedSection: string
+    snippet: string
+    snippetHtml: string
+    score: number
+  }
 }
 
 const linkCountBySlug = links.reduce<Record<string, number>>((acc, link) => {
@@ -142,7 +150,25 @@ export const searchNav: SearchNav[] = [
     : []),
 ]
 
-export function filterSearch(query: string) {
+export type FilterSearchOptions = {
+  /**
+   * Ranked full-text hits from the lazy `/search-index.json` index.
+   * When provided (even as []), document results come from these hits
+   * instead of the catalog title/description haystack — except when the
+   * index is still loading / failed and the caller omits this field, in
+   * which case we keep the existing catalog fallback.
+   */
+  fulltextHits?: Array<{
+    id: string
+    matchKind: "title" | "heading" | "desc" | "body"
+    matchedSection: string
+    snippet: string
+    snippetHtml: string
+    score: number
+  }>
+}
+
+export function filterSearch(query: string, options: FilterSearchOptions = {}) {
   const q = query.trim()
   const empty = q.length === 0
 
@@ -155,18 +181,46 @@ export function filterSearch(query: string) {
     }
   }
 
+  const docs =
+    options.fulltextHits !== undefined
+      ? mergeFulltextDocs(options.fulltextHits)
+      : searchDocs
+          .filter((item) => matchesHaystack(item.haystack, q))
+          .sort(compareSearchDocs(q))
+
   return {
     categories: searchCategories.filter((item) =>
       matchesHaystack(item.haystack, q)
     ),
-    docs: searchDocs
-      .filter((item) => matchesHaystack(item.haystack, q))
-      .sort(compareSearchDocs(q)),
+    docs,
     terms: SHOW_GLOSSARY
       ? searchTerms.filter((item) => matchesHaystack(item.haystack, q))
       : [],
     nav: searchNav.filter((item) => matchesHaystack(item.haystack, q)),
   }
+}
+
+const searchDocById = new Map(searchDocs.map((item) => [item.id, item]))
+
+function mergeFulltextDocs(
+  hits: NonNullable<FilterSearchOptions["fulltextHits"]>
+): SearchDoc[] {
+  const out: SearchDoc[] = []
+  for (const hit of hits) {
+    const base = searchDocById.get(hit.id)
+    if (!base) continue
+    out.push({
+      ...base,
+      fulltext: {
+        matchKind: hit.matchKind,
+        matchedSection: hit.matchedSection,
+        snippet: hit.snippet,
+        snippetHtml: hit.snippetHtml,
+        score: hit.score,
+      },
+    })
+  }
+  return out
 }
 
 function compareSearchDocs(query: string) {
