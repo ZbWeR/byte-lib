@@ -3,7 +3,6 @@ import { ArrowLeft01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { DocMeta } from "@/components/doc-meta"
-import { DocPreview } from "@/components/doc/doc-preview"
 import { DocToc } from "@/components/doc/doc-toc"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
@@ -20,7 +19,6 @@ export function DocLanding({ model }: DocLandingProps) {
   const { link, backup, related } = model
   const title = link.displayTitle ?? link.title
   const category = categoryBySlug.get(link.categorySlug)
-  const imageCount = backup?.imageCount ?? 0
   const hasOutline = (backup?.outline.length ?? 0) > 0
 
   return (
@@ -64,52 +62,28 @@ export function DocLanding({ model }: DocLandingProps) {
             {link.description}
           </p>
         ) : null}
-        <DocMeta link={link} />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <DocMeta link={link} />
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "ml-auto shrink-0 justify-center"
+            )}
+          >
+            前往飞书阅读完整图文版
+            <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={2} />
+          </a>
+        </div>
       </header>
-
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(buttonVariants({ size: "lg" }), "justify-center")}
-        >
-          前往飞书阅读完整图文版
-          <HugeiconsIcon icon={ArrowUpRight01Icon} strokeWidth={2} />
-        </a>
-        {imageCount > 0 ? (
-          <p className="text-sm text-muted-foreground">
-            含 {imageCount} 张配图/公式截图，站内预览已省略
-          </p>
-        ) : null}
-      </div>
 
       {hasOutline && backup ? (
         <div className="mt-10">
           <DocToc headings={backup.outline} />
         </div>
       ) : null}
-
-      {backup ? (
-        <div className="mt-6">
-          <DocPreview
-            markdown={backup.previewMarkdown}
-            imageCount={backup.imageCount}
-          />
-        </div>
-      ) : (
-        <section className="mt-10 rounded-[28px] border-2 border-dashed border-border bg-muted/40 p-5 md:p-6">
-          <p className="font-heading text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-            纯文本备份
-          </p>
-          <h2 className="mt-1 font-heading text-xl tracking-tight">
-            尚未同步到站内
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-            这篇文档还没有纯文本备份。请先通过飞书阅读完整图文版；备份陆续写入后，这里会出现章节大纲与可检索正文。
-          </p>
-        </section>
-      )}
 
       {related.length > 0 ? (
         <section className="mt-12 border-t border-border/70 pt-8">
