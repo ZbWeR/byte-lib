@@ -38,13 +38,13 @@ export function SiteHeader({ pathname, onSearch }: SiteHeaderProps) {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "flex h-16 items-center justify-between px-6 transition-colors duration-300 md:px-10",
+          "flex h-14 items-center justify-between gap-2 px-4 transition-colors duration-300 sm:h-16 sm:px-6 md:px-10",
           !isHome && scrolled && "bg-background/90 backdrop-blur-md"
         )}
       >
         <Link
           href={HOME_PATH}
-          className="group font-heading text-base font-semibold tracking-[0.04em] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group min-w-0 truncate font-heading text-sm font-semibold tracking-[0.04em] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-base"
           aria-label="回到首页"
         >
           UESTC ·{" "}
@@ -67,11 +67,11 @@ export function SiteHeader({ pathname, onSearch }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <Link
             href={FRIENDS_PATH}
             className={cn(
-              "inline-flex h-10 items-center rounded-2xl px-3 font-heading text-sm font-semibold tracking-[0.04em] text-foreground/55 transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+              "inline-flex h-11 items-center rounded-2xl px-2.5 font-heading text-sm font-semibold tracking-[0.04em] text-foreground/55 transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:h-10 sm:px-3",
               pathname === FRIENDS_PATH && "text-foreground"
             )}
           >
@@ -86,13 +86,14 @@ export function SiteHeader({ pathname, onSearch }: SiteHeaderProps) {
                   variant="ghost"
                   size="icon-lg"
                   aria-label="搜索"
+                  className="size-11 sm:size-10"
                   onClick={onSearch}
                 />
               }
             >
               <HugeiconsIcon icon={Search01Icon} strokeWidth={2.2} />
             </TooltipTrigger>
-            <TooltipContent>
+            <TooltipContent className="max-sm:hidden">
               搜索
               <Kbd>⌘K</Kbd>
             </TooltipContent>

@@ -20,7 +20,9 @@ const NOTCH_DELTA = 80
 const NOTCH_GAP_MS = 90
 const IDLE_MS = 120
 const CLICK_SLOP_PX = 16
+const TOUCH_CLICK_SLOP_PX = 12
 const DRAG_STEP_PX = 60
+const TOUCH_DRAG_STEP_PX = 40
 const RUBBER_PX = 10
 const RUBBER_MS = 300
 
@@ -81,6 +83,7 @@ export function useStageNav({
   const rubberTimerRef = useRef(0)
   const dragStartXRef = useRef<number | null>(null)
   const dragTargetRef = useRef<EventTarget | null>(null)
+  const dragPointerTypeRef = useRef<string>("mouse")
   const draggingRef = useRef(false)
   const suppressClickRef = useRef(false)
   const capturedIdRef = useRef<number | null>(null)
@@ -280,6 +283,7 @@ export function useStageNav({
       }
       dragStartXRef.current = event.clientX
       dragTargetRef.current = event.target
+      dragPointerTypeRef.current = event.pointerType || "mouse"
       draggingRef.current = false
       suppressClickRef.current = false
     }
@@ -289,8 +293,12 @@ export function useStageNav({
         return
       }
       const dx = event.clientX - dragStartXRef.current
+      const slop =
+        dragPointerTypeRef.current === "touch"
+          ? TOUCH_CLICK_SLOP_PX
+          : CLICK_SLOP_PX
       if (!draggingRef.current) {
-        if (Math.abs(dx) <= CLICK_SLOP_PX) {
+        if (Math.abs(dx) <= slop) {
           return
         }
         draggingRef.current = true
@@ -310,13 +318,18 @@ export function useStageNav({
       const dx = event.clientX - dragStartXRef.current
       const target = dragTargetRef.current
       const wasDragging = draggingRef.current
+      const dragStep =
+        dragPointerTypeRef.current === "touch"
+          ? TOUCH_DRAG_STEP_PX
+          : DRAG_STEP_PX
       dragStartXRef.current = null
       dragTargetRef.current = null
+      dragPointerTypeRef.current = "mouse"
       draggingRef.current = false
       releaseCapture(event.pointerId)
 
       if (wasDragging) {
-        if (Math.abs(dx) > DRAG_STEP_PX) {
+        if (Math.abs(dx) > dragStep) {
           step(dx < 0 ? 1 : -1)
         }
         setShiftX(0, true)

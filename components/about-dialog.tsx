@@ -105,13 +105,14 @@ export function AboutTrigger() {
             variant="ghost"
             size="icon-lg"
             aria-label="关于我们"
+            className="size-11 sm:size-10"
             onClick={() => setOpen(true)}
           />
         }
       >
         <HugeiconsIcon icon={UserGroupIcon} strokeWidth={2} />
       </TooltipTrigger>
-      <TooltipContent>关于我们</TooltipContent>
+      <TooltipContent className="max-sm:hidden">关于我们</TooltipContent>
     </Tooltip>
   )
 }
