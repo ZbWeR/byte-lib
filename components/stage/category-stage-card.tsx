@@ -83,13 +83,12 @@ export function CategoryStageCard({
       data-offset={offset}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "stage-card-face absolute top-[calc(var(--card-top)+var(--card-h)/2)] left-1/2 h-[var(--card-h)] w-[var(--card-w)]",
+        "stage-card-face absolute top-[var(--card-top)] left-1/2 h-[var(--card-h)] w-[var(--card-w)]",
         t.abs >= 2 && "max-[900px]:hidden"
       )}
       style={
         {
           marginLeft: "calc(var(--card-w) / -2)",
-          marginTop: "calc(var(--card-h) / -2)",
           transform: `translateX(calc(${t.x} * var(--card-w))) scale(${t.scale}) rotateY(${t.rotateY}deg)`,
           opacity: t.opacity,
           zIndex: t.zIndex,
@@ -111,7 +110,7 @@ export function CategoryStageCard({
           } as CSSProperties
         }
         className={cn(
-          "relative flex min-h-full w-full animate-in cursor-pointer flex-col rounded-[28px] sticker bg-card px-5 py-5 text-left duration-500 fade-in-0 outline-none [animation-fill-mode:backwards] slide-in-from-bottom-3",
+          "relative flex min-h-full w-full animate-in cursor-pointer flex-col overflow-hidden rounded-[28px] sticker bg-card px-4 py-4 text-left duration-500 fade-in-0 outline-none [animation-fill-mode:backwards] slide-in-from-bottom-3 md:px-5 md:py-5",
           !reducedMotion &&
             "transition-[border-color,box-shadow] duration-[480ms] [transition-timing-function:var(--ease-soft)]",
           classes.sticker
@@ -126,7 +125,7 @@ export function CategoryStageCard({
           <div className="flex items-start justify-between gap-3">
             <div
               className={cn(
-                "grid size-10 place-items-center rounded-2xl border-2 border-white shadow-[0_0_0_2px_var(--sticker-ink)]",
+                "grid size-9 place-items-center rounded-2xl border-2 border-white shadow-[0_0_0_2px_var(--sticker-ink)] md:size-10",
                 classes.mono,
                 classes.text
               )}
@@ -143,25 +142,31 @@ export function CategoryStageCard({
             </p>
           </div>
 
-          <p className="mt-4 font-heading text-xs font-semibold tracking-[0.16em] text-sticker-blue uppercase">
+          <p className="mt-3 font-heading text-[0.7rem] font-semibold tracking-[0.16em] text-sticker-blue uppercase md:mt-4 md:text-xs">
             {category.nameEn}
           </p>
-          <h2 className="mt-1.5 font-heading text-3xl leading-[1.15] font-semibold tracking-tight">
+          <h2 className="mt-1 font-heading text-2xl leading-[1.15] font-semibold tracking-tight md:mt-1.5 md:text-3xl">
             {category.name}
           </h2>
-          <p className="mt-2 leading-relaxed text-foreground/75">
+          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-foreground/75 md:mt-2 md:line-clamp-none md:text-base">
             {category.tagline}
           </p>
         </Link>
 
-        <Separator className="mt-4 h-0.5 rounded-full bg-sticker-ink/15" />
+        <Separator className="mt-3 h-0.5 rounded-full bg-sticker-ink/15 md:mt-4" />
 
-        <p className="mt-3 font-heading text-xs font-semibold tracking-[0.14em] text-sticker-pink">
+        <p className="mt-2.5 font-heading text-xs font-semibold tracking-[0.14em] text-sticker-pink md:mt-3">
           热门资料
         </p>
-        <ul className="mt-2 flex flex-col gap-2">
-          {previewLinks.map((link) => (
-            <li key={link.id} className="flex min-w-0 items-center gap-2.5">
+        <ul className="mt-1.5 flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden md:mt-2 md:gap-2">
+          {previewLinks.map((link, i) => (
+            <li
+              key={link.id}
+              className={cn(
+                "flex min-w-0 items-center gap-2.5",
+                i >= 3 && "max-md:hidden"
+              )}
+            >
               <span
                 className={cn(
                   "size-2.5 shrink-0 rounded-full border-2 border-white shadow-[0_0_0_1.5px_var(--sticker-ink)]",
@@ -170,7 +175,7 @@ export function CategoryStageCard({
               />
               <Link
                 href={categoryPath(category.slug, link.id)}
-                className="min-w-0 truncate font-medium text-foreground outline-none hover:underline hover:decoration-2 hover:underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring"
+                className="min-w-0 truncate py-0.5 font-medium text-foreground outline-none hover:underline hover:decoration-2 hover:underline-offset-3 focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={(event) => event.stopPropagation()}
               >
                 {link.displayTitle ?? link.title}

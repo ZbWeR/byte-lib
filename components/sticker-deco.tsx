@@ -218,10 +218,10 @@ export function MemphisLayer({
         <ChipMark className="size-10 rotate-[-18deg]" />
       </span>
       <span
-        className="memphis-float absolute right-[4%] bottom-[22%] max-md:bottom-[12%] max-md:size-8"
+        className="memphis-float absolute right-[4%] bottom-[22%] max-md:right-[2%] max-md:bottom-[14%]"
         style={{ animationDelay: "1.6s" }}
       >
-        <CodeMark className="w-14 rotate-[12deg]" />
+        <CodeMark className="w-14 rotate-[12deg] max-md:w-9" />
       </span>
       <span
         className="memphis-wiggle absolute bottom-[16%] left-[10%] text-sticker-blue"

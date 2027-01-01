@@ -130,7 +130,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
       }}
       title="搜索"
       description="搜索课程标题、章节大纲与正文知识点"
-      className="sm:max-w-xl"
+      className="max-sm:top-[max(0.75rem,env(safe-area-inset-top))] max-sm:max-h-[min(36rem,calc(100dvh-1.5rem))] sm:max-w-xl"
     >
       <Command shouldFilter={false} className="rounded-3xl bg-transparent">
         <CommandInput
@@ -138,7 +138,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           value={query}
           onValueChange={setQuery}
         />
-        <CommandList className="max-h-80">
+        <CommandList className="max-h-[min(20rem,calc(100dvh-12rem))] sm:max-h-80">
           <CommandEmpty>
             <div className="flex flex-col items-center gap-2 px-4 py-4">
               <HugeiconsIcon
@@ -321,13 +321,13 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
           ) : null}
         </CommandList>
         <div className="flex items-center gap-3 border-t-2 border-sticker-ink/10 px-3 py-2 font-heading text-xs font-semibold text-muted-foreground">
-          <span className="flex items-center gap-1">
+          <span className="hidden items-center gap-1 sm:flex">
             <Kbd>↵</Kbd> 打开
           </span>
-          <span className="flex items-center gap-1">
+          <span className="hidden items-center gap-1 sm:flex">
             <Kbd>↑↓</Kbd> 选择
           </span>
-          <span className="flex items-center gap-1">
+          <span className="hidden items-center gap-1 sm:flex">
             <Kbd>esc</Kbd> 关闭
           </span>
           <span className="ml-auto flex items-center gap-2 font-mono tabular-nums">
